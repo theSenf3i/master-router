@@ -9,7 +9,7 @@ Gerado em: 2026-12-07
 
 ## 1. Resumo Quantitativo
 
-- **Entradas invocaveis (`/comando`):** 638 (523 skills de usuario/plugins + 16 skills built-in do Antigravity + 99 comandos convertidos do ECC)
+- **Entradas invocaveis (`/comando`):** 639 (524 skills de usuario/plugins + 16 skills built-in do Antigravity + 99 comandos convertidos do ECC)
 - **Agentes especializados (`plugins/*/agents/`):** 72
 - **Servidores MCP encontrados:** 4
 - **Regras por linguagem/stack (`ecc/rules/`):** 122 arquivos
@@ -18,7 +18,7 @@ Gerado em: 2026-12-07
 | Origem | Quantidade |
 |---|---:|
 | `ecc` | 427 |
-| `global` | 87 |
+| `global` | 88 |
 | `figma` | 18 |
 | `antigravity-builtin` | 16 |
 | `superpowers` | 15 |
@@ -56,7 +56,7 @@ Gerado em: 2026-12-07
   - [Execucao, Times, Fluxos e Orquestracao](#execucao-times-fluxos-e-orquestracao) (46)
   - [Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao](#disciplina-de-codigo-refatoracao-testes-debug-e-verificacao) (67)
   - [Git, PRs, Code Review e Seguranca](#git-prs-code-review-e-seguranca) (57)
-  - [GameDev e Roblox](#gamedev-e-roblox) (82)
+  - [GameDev e Roblox](#gamedev-e-roblox) (83)
   - [Animacao, Motion Graphics, Video e Reels](#animacao-motion-graphics-video-e-reels) (76)
   - [Frontend, Mobile, UI/UX, Design, Figma e Canva](#frontend-mobile-uiux-design-figma-e-canva) (67)
   - [Backend, Linguagens, Dados, Cloud, Redes e Terminal](#backend-linguagens-dados-cloud-redes-e-terminal) (70)
@@ -155,6 +155,7 @@ Quando varias skills se aplicam ao mesmo pedido, **skills de processo sempre vem
 | Finalizar branch, commit e PR | `/finishing-a-development-branch` | `/pr`, `/conventional-commit-review` |
 | Criar jogos (12 engines: Godot, Unity, Unreal, etc.) | `/router` | `/godot-*`, `/unity-*`, `/unreal-*`, `/threejs-*`, `/phaser-*` |
 | Godot 4 avancado (Terrain3D, Voxel, Jolt, Effekseer, Material Maker) | `/godot-pro-stack` | `/router`, `/godot-3d-essentials`, `/godot-shaders` |
+| Reutilizar modelos base 3D modulares (ruas, predios, NPCs, obras) | `/modular-3d-assets` | `/godot-pro-stack`, `/threejs-scene-setup`, `/router` |
 | Engine/sistemas C++ nativos (bgfx, Jolt, Recast, ozz, meshoptimizer, FastNoise) | `/cpp-gamedev-stack` | `/cpp-coding-standards`, `/cpp-testing` |
 | Criar jogos no Roblox (Luau / Studio) | `/roblox-game` | `/roblox-luau`, `/roblox-datastores` |
 | Criar reels/shorts animados por estilo pronto | `/zach-d-films`, `/stick-figure`, `/map-route`, `/breakdown`, `/graph` | `/low-poly`, `/minecraft`, `/kurzgesagt`, `/dan-koe`, `/minimalistic-graphics` |
@@ -414,7 +415,7 @@ Total nesta categoria: 57
 
 ### GameDev e Roblox
 
-Total nesta categoria: 82
+Total nesta categoria: 83
 
 - `/ai-behavior-trees-utility-ai` | **Origem:** `global` | **O que faz:** Engine-neutral behavior tree and utility AI code for NPCs in any language: Blackboard, reactive composites, decorators and response-curve scoring. Use when an enemy keeps chasing after losing sight, restarts its action every frame or flip-flops between choices. Not for FSMs, steering or pathfinding (`game-ai`) or Unreal BT, EQS and StateTree (`unreal-behavior-trees`). | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\ai-behavior-trees-utility-ai\SKILL.md`
 - `/audio-design` | **Origem:** `global` | **O que faz:** Engine-neutral game audio technique: bus layout, volume sliders in decibels, loudness, ducking music under dialogue, adaptive music and SFX variation, with Godot, Unity and FMOD/Wwise mappings. Use when mixing a game, making music react to combat, fixing repetitive footsteps or beat sync, or a mix that clips or pumps. Not for the Godot audio API (`godot-audio`). | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\audio-design\SKILL.md`
@@ -453,6 +454,7 @@ Total nesta categoria: 82
 - `/itch-publish` | **Origem:** `global` | **O que faz:** Publishes and updates games on itch.io with the butler CLI: butler push to user/game:channel, channel platform tags, HTML5 builds, --userversion and CI uploads. Use for "upload to itch", an HTML5 game that downloads instead of playing, a blank or 403 web build, or "invalid target". Not for Steam (`steam-publish`) or jam scope (`game-jam`). | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\itch-publish\SKILL.md`
 - `/level-design` | **Origem:** `global` | **O que faz:** Engine-neutral level design with Godot checks: player metrics from the real controller, key and ability gating with a soft-lock check, and pacing. Use when laying out a level or metroidvania gates, or players get lost or a key sits behind its own door. Not for generation (`procedural-gen`), painting tiles (`godot-tilemap`, `unity-tilemap-2d`) or jump tuning (`platformer`). | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\level-design\SKILL.md`
 - `/love2d-core` | **Origem:** `global` | **O que faz:** Builds and debugs LÖVE (Love2D) 11.x games in Lua: main.lua callbacks, conf.lua, fixed steps, crisp pixel-art scaling, love.filesystem saves and a scripted run. Use when main.lua calls love.*, or on blurry pixel art, the blue error screen or speed tied to frame rate. Not for Defold (`defold-core`) or engine-neutral saves and input (`save-systems`, `input-systems`). | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\love2d-core\SKILL.md`
+- `/modular-3d-assets` | **Origem:** `global` | **O que faz:** Business rules and modular 3D asset reuse workflow for Godot 4 and Three.js using the curated 88-item base library in C:\Users\arthu\Documents\.AI_skills_guide\Ferramentas\Godot models base\ (11 articulated NPC presets on a shared skeleton, 20 reusable animations, 57 modular scenery blocks including tiling roads, buildings, vehicles, and setProgress(0..1) construction animations). Use before modeling any 3D city, road, building, NPC, prop, or explainer animation from scratch to maximize token economy and enforce instancing/modular reuse. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\modular-3d-assets\SKILL.md`
 - `/phaser-arcade-physics` | **Origem:** `global` | **O que faz:** Phaser 4 Arcade Physics movement and collision: bodies, velocity, gravity, colliders vs overlaps, groups and bullet pools. Use for a Phaser platformer or top-down controller, or a sprite that ignores physics, onFloor() always false or bodies passing through walls. Not for scenes and the loader (`phaser-core`), coyote time (`platformer`) or tunnelling theory (`physics-tuning`). | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\phaser-arcade-physics\SKILL.md`
 - `/phaser-core` | **Origem:** `global` | **O que faz:** Sets up and debugs Phaser 4 games (and pinned Phaser 3.90): Game config, Scene lifecycle, the loader, scene transitions and Phaser 3 to 4 migration. Use when code imports phaser, or on a black screen, assets undefined in create, or a HUD scene behind the game. Not for colliders (`phaser-arcade-physics`), HUD layout (`game-ui-ux`) or PixiJS (`pixijs-rendering`). | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\phaser-core\SKILL.md`
 - `/physics-tuning` | **Origem:** `global` | **O que faz:** Engine-neutral physics tuning with Godot checks: fixed timestep and interpolation, CCD against tunnelling, damping, solver iterations and collision layer matrices. Use when bodies jitter, fast objects pass through walls or physics feels floaty or wrong. Not for engine physics APIs (`godot-physics`, `unity-physics`, `roblox-physics`, `phaser-arcade-physics`) or jump feel (`platformer`). | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\physics-tuning\SKILL.md`

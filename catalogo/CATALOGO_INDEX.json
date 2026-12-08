@@ -2,14 +2,14 @@
   "generated_at": "2026-12-07",
   "catalog_markdown": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\catalogo\\CATALOGO_COMPLETO_SKILLS.md",
   "counts": {
-    "total_invocable": 638,
+    "total_invocable": 639,
     "by_kind": {
-      "skill": 523,
+      "skill": 524,
       "builtin-skill": 16,
       "command": 99
     },
     "by_source": {
-      "global": 87,
+      "global": 88,
       "antigravity-builtin": 16,
       "ad-video-skills": 3,
       "andrej-karpathy-skills": 1,
@@ -39,7 +39,7 @@
     },
     "by_category": {
       "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente": 81,
-      "GameDev e Roblox": 82,
+      "GameDev e Roblox": 83,
       "Frontend, Mobile, UI/UX, Design, Figma e Canva": 67,
       "Animacao, Motion Graphics, Video e Reels": 76,
       "Planejamento, Escopo, Conselho e Arquitetura": 52,
@@ -116,6 +116,7 @@
       "godot": "Usar os 16 /godot-* do pacote global GameDev (via /router) como fonte primaria; /godot-patterns e /godot-testing do ECC apenas como complemento.",
       "roblox": "Usar /roblox-game (global) como fonte primaria completa; complementar com /roblox-* (GameDev) quando precisar de detalhe pontual.",
       "gamedev_pro_stack": "Para extensoes avancadas do Godot 4 (Terrain3D, godot_voxel, JoltPhysics, Effekseer, Material Maker) usar /godot-pro-stack; para stack C++ nativa de engine (bgfx, JoltPhysics, Recast/Detour, ozz-animation, meshoptimizer, FastNoiseLite) usar /cpp-gamedev-stack, sempre consultando os repos locais em C:\\Users\\arthu\\Documents\\gamedev-libs\\ via /graphify antes de ler arquivos crus.",
+      "modular_3d_reuse": "Antes de modelar do zero qualquer cidade, rua, predio, casa, arvore, veiculo, prop, animacao de construcao ou NPC em Godot 4 ou Three.js, acionar /modular-3d-assets e consultar C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas\\Godot models base\\catalog\\RESUMO.md para reutilizar blocos modulares via instanciamento/tiling.",
       "animation_and_video": "Reels/shorts prontos por estilo visual (3D cartoon, stick figure, map route, breakdown, low-poly, minecraft, kurzgesagt, dan-koe, graph) -> plugin animation-skills; producao de motion graphics, anuncios, explainers, Manim, Remotion, WebGL e web motion (GSAP/SVG/Lottie) -> pacotes iart-ai; /manim (manim-skills) e /remotion-video (motion-design-skills) tem prioridade sobre /manim-video e /remotion-video-creation (ECC); /lower-thirds de lower-thirds-skills para alpha/OBS/Premiere vs tiktok-video-skills para formato vertical curto.",
       "ecc_skill_vs_command_duplicates": "Nos 13 nomes que existem em ecc/skills e ecc/commands, nunca carregar ambos no mesmo turno: usar o arquivo de commands/ quando o fluxo for comando direto e skills/ quando for playbook de engenharia.",
       "manual_only_skills": "/i-have-adhd tem disable-model-invocation: true e NUNCA deve ser ativada sem pedido explicito do usuario."
@@ -520,6 +521,16 @@
       "manual_only": false,
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\love2d-core\\SKILL.md",
+      "category": "GameDev e Roblox"
+    },
+    {
+      "name": "modular-3d-assets",
+      "kind": "skill",
+      "source": "global",
+      "description": "Business rules and modular 3D asset reuse workflow for Godot 4 and Three.js using the curated 88-item base library in C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas\\Godot models base\\ (11 articulated NPC presets on a shared skeleton, 20 reusable animations, 57 modular scenery blocks including tiling roads, buildings, vehicles, and setProgress(0..1) construction animations). Use before modeling any 3D city, road, building, NPC, prop, or explainer animation from scratch to maximize token economy and enforce instancing/modular reuse.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\modular-3d-assets\\SKILL.md",
       "category": "GameDev e Roblox"
     },
     {

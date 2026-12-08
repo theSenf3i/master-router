@@ -368,6 +368,8 @@ Ultima atualizacao: 2026-12-07
   - **O que faz:** orienta integracao 3D avancada no Godot 4 com `Terrain3D` (terreno clipmap GDExtension), `godot_voxel` (mundos voxel/Transvoxel), `JoltPhysics` (fisica 3D), `Effekseer` (VFX `.efkefc`) e `Material Maker` (materiais PBR procedurais e shaders), consultando os repos locais com Graphify.
 - **`/cpp-gamedev-stack`**
   - **O que faz:** orienta desenvolvimento nativo de engine/sistemas em C++ usando `JoltPhysics`, `recastnavigation` (Recast/Detour/Crowd), `ozz-animation` (SIMD/IK/`gltf2ozz`), `meshoptimizer` (cache/LOD/meshlets), `FastNoiseLite` e `bgfx` (DX/Vulkan/Metal/OpenGL + `shaderc`).
+- **`/modular-3d-assets`**
+  - **O que faz:** impoe reutilizacao modular em Godot 4 e Three.js usando a biblioteca base em `C:\Users\arthu\Documents\.AI_skills_guide\Ferramentas\Godot models base\` (11 NPCs no mesmo esqueleto, 20 animacoes e 57 blocos de cenario como ruas de 20 m encaixaveis, predios, veiculos e obras com `setProgress(0..1)`), evitando modelar do zero e economizando tokens.
 
 ---
 

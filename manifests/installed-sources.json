@@ -84,6 +84,11 @@
       "name": "add-coisa-top",
       "source": "local authored skill (skills/add-coisa-top)",
       "install": "copy skills/add-coisa-top to ~/.gemini/config/skills/add-coisa-top"
+    },
+    {
+      "name": "modular-3d-assets",
+      "source": "local authored skill (skills/modular-3d-assets)",
+      "install": "copy skills/modular-3d-assets to ~/.gemini/config/skills/modular-3d-assets"
     }
   ],
   "reference_tools": [
@@ -102,6 +107,11 @@
         "https://github.com/Auburn/FastNoiseLite",
         "https://github.com/bkaradzic/bgfx"
       ]
+    },
+    {
+      "group": "Godot models base",
+      "local_dir": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas\\Godot models base",
+      "description": "Curated 88-item modular 3D library (11 NPCs on shared skeleton, 20 animations, 57 modular scenery blocks with tiling roads and setProgress construction animations)."
     }
   ]
 }

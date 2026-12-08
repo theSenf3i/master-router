@@ -160,6 +160,7 @@ def categorize(item: dict) -> str:
         "add-coisa-top": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
         "godot-pro-stack": "GameDev e Roblox",
         "cpp-gamedev-stack": "GameDev e Roblox",
+        "modular-3d-assets": "GameDev e Roblox",
         "i-have-adhd": "Estilo de Resposta, Produtividade, Conteudo e Negocios",
         "professor-raiz": "Estilo de Resposta, Produtividade, Conteudo e Negocios",
         "karpathy-guidelines": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao",
@@ -747,6 +748,7 @@ ROUTING_POLICY = {
         "godot": "Usar os 16 /godot-* do pacote global GameDev (via /router) como fonte primaria; /godot-patterns e /godot-testing do ECC apenas como complemento.",
         "roblox": "Usar /roblox-game (global) como fonte primaria completa; complementar com /roblox-* (GameDev) quando precisar de detalhe pontual.",
         "gamedev_pro_stack": "Para extensoes avancadas do Godot 4 (Terrain3D, godot_voxel, JoltPhysics, Effekseer, Material Maker) usar /godot-pro-stack; para stack C++ nativa de engine (bgfx, JoltPhysics, Recast/Detour, ozz-animation, meshoptimizer, FastNoiseLite) usar /cpp-gamedev-stack, sempre consultando os repos locais em C:\\Users\\arthu\\Documents\\gamedev-libs\\ via /graphify antes de ler arquivos crus.",
+        "modular_3d_reuse": "Antes de modelar do zero qualquer cidade, rua, predio, casa, arvore, veiculo, prop, animacao de construcao ou NPC em Godot 4 ou Three.js, acionar /modular-3d-assets e consultar C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas\\Godot models base\\catalog\\RESUMO.md para reutilizar blocos modulares via instanciamento/tiling.",
         "animation_and_video": "Reels/shorts prontos por estilo visual (3D cartoon, stick figure, map route, breakdown, low-poly, minecraft, kurzgesagt, dan-koe, graph) -> plugin animation-skills; producao de motion graphics, anuncios, explainers, Manim, Remotion, WebGL e web motion (GSAP/SVG/Lottie) -> pacotes iart-ai; /manim (manim-skills) e /remotion-video (motion-design-skills) tem prioridade sobre /manim-video e /remotion-video-creation (ECC); /lower-thirds de lower-thirds-skills para alpha/OBS/Premiere vs tiktok-video-skills para formato vertical curto.",
         "ecc_skill_vs_command_duplicates": "Nos 13 nomes que existem em ecc/skills e ecc/commands, nunca carregar ambos no mesmo turno: usar o arquivo de commands/ quando o fluxo for comando direto e skills/ quando for playbook de engenharia.",
         "manual_only_skills": "/i-have-adhd tem disable-model-invocation: true e NUNCA deve ser ativada sem pedido explicito do usuario.",
@@ -891,6 +893,7 @@ def render_markdown(items: list[dict], agents: list[dict], mcps: list[dict], rul
     lines.append("| Finalizar branch, commit e PR | `/finishing-a-development-branch` | `/pr`, `/conventional-commit-review` |")
     lines.append("| Criar jogos (12 engines: Godot, Unity, Unreal, etc.) | `/router` | `/godot-*`, `/unity-*`, `/unreal-*`, `/threejs-*`, `/phaser-*` |")
     lines.append("| Godot 4 avancado (Terrain3D, Voxel, Jolt, Effekseer, Material Maker) | `/godot-pro-stack` | `/router`, `/godot-3d-essentials`, `/godot-shaders` |")
+    lines.append("| Reutilizar modelos base 3D modulares (ruas, predios, NPCs, obras) | `/modular-3d-assets` | `/godot-pro-stack`, `/threejs-scene-setup`, `/router` |")
     lines.append("| Engine/sistemas C++ nativos (bgfx, Jolt, Recast, ozz, meshoptimizer, FastNoise) | `/cpp-gamedev-stack` | `/cpp-coding-standards`, `/cpp-testing` |")
     lines.append("| Criar jogos no Roblox (Luau / Studio) | `/roblox-game` | `/roblox-luau`, `/roblox-datastores` |")
     lines.append("| Criar reels/shorts animados por estilo pronto | `/zach-d-films`, `/stick-figure`, `/map-route`, `/breakdown`, `/graph` | `/low-poly`, `/minecraft`, `/kurzgesagt`, `/dan-koe`, `/minimalistic-graphics` |")
