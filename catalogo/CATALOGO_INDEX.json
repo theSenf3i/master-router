@@ -2,14 +2,14 @@
   "generated_at": "2026-12-07",
   "catalog_markdown": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\catalogo\\CATALOGO_COMPLETO_SKILLS.md",
   "counts": {
-    "total_invocable": 639,
+    "total_invocable": 640,
     "by_kind": {
-      "skill": 524,
+      "skill": 525,
       "builtin-skill": 16,
       "command": 99
     },
     "by_source": {
-      "global": 88,
+      "global": 89,
       "antigravity-builtin": 16,
       "ad-video-skills": 3,
       "andrej-karpathy-skills": 1,
@@ -38,7 +38,7 @@
       "youtube-video-skills": 2
     },
     "by_category": {
-      "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente": 81,
+      "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente": 82,
       "GameDev e Roblox": 83,
       "Frontend, Mobile, UI/UX, Design, Figma e Canva": 67,
       "Animacao, Motion Graphics, Video e Reels": 76,
@@ -55,9 +55,9 @@
   },
   "routing_policy": {
     "always_check_graphify": {
-      "rule": "Em qualquer projeto ou repositorio, especialmente projetos medios ou grandes, verificar primeiro se graphify-out/graph.json existe.",
-      "if_exists": "Usar /graphify (def, callers, callees, chain, query, outline) antes de abrir arquivos crus ou rodar grep amplo.",
-      "if_missing": "SEMPRE sugerir ao usuario rodar /graphify . antes de explorar o repositorio inteiro, para economizar tokens e mapear dependencias com precisao."
+      "rule": "Em qualquer projeto ou repositorio, especialmente projetos medios ou grandes, verificar primeiro se graphify-out/graph.json existe. NUNCA acionar build do /graphify sozinho.",
+      "if_exists": "Pode consultar /graphify (def, callers, callees, chain, query, outline) quando util, sem rebuild automatico.",
+      "if_missing": "Apenas RECOMENDAR em 1 linha curta ao usuario rodar '/graphify .' antes de explorar o repositorio inteiro, para economizar tokens."
     },
     "complexity_tiers": {
       "tier_1_simple": {
@@ -522,6 +522,16 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\love2d-core\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "master-router",
+      "kind": "skill",
+      "source": "global",
+      "description": "Use at the start of any non-trivial request, multi-domain task, or when unsure which installed skills, commands, agents, or MCP servers to combine across Superpowers, ECC, Karpathy, GameDev, Roblox, Modular 3D Assets, Animation/Video, Figma, or Canva.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\master-router\\SKILL.md",
+      "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
     },
     {
       "name": "modular-3d-assets",

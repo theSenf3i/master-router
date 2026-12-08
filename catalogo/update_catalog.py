@@ -157,6 +157,7 @@ def categorize(item: dict) -> str:
 
     # Explicit overrides for high-signal items
     explicit = {
+        "master-router": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
         "add-coisa-top": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
         "godot-pro-stack": "GameDev e Roblox",
         "cpp-gamedev-stack": "GameDev e Roblox",
@@ -690,9 +691,9 @@ def slugify(title: str) -> str:
 
 ROUTING_POLICY = {
     "always_check_graphify": {
-        "rule": "Em qualquer projeto ou repositorio, especialmente projetos medios ou grandes, verificar primeiro se graphify-out/graph.json existe.",
-        "if_exists": "Usar /graphify (def, callers, callees, chain, query, outline) antes de abrir arquivos crus ou rodar grep amplo.",
-        "if_missing": "SEMPRE sugerir ao usuario rodar /graphify . antes de explorar o repositorio inteiro, para economizar tokens e mapear dependencias com precisao.",
+        "rule": "Em qualquer projeto ou repositorio, especialmente projetos medios ou grandes, verificar primeiro se graphify-out/graph.json existe. NUNCA acionar build do /graphify sozinho.",
+        "if_exists": "Pode consultar /graphify (def, callers, callees, chain, query, outline) quando util, sem rebuild automatico.",
+        "if_missing": "Apenas RECOMENDAR em 1 linha curta ao usuario rodar '/graphify .' antes de explorar o repositorio inteiro, para economizar tokens.",
     },
     "complexity_tiers": {
         "tier_1_simple": {
@@ -874,6 +875,7 @@ def render_markdown(items: list[dict], agents: list[dict], mcps: list[dict], rul
     lines.append("")
     lines.append("| Objetivo / Situacao | Comando / Skill Principal | Complementos / Alternativas |")
     lines.append("|---|---|---|")
+    lines.append("| Escolher e ativar automaticamente as melhores skills/agentes para qualquer pedido | `/master-router` | Consulta `CATALOGO_INDEX.json` via `route_lookup.py` |")
     lines.append("| Entender repositorio / economizar tokens | `/graphify` (sempre checar/sugerir) | `/codebase-onboarding`, `/code-tour`, agente `code-explorer` |")
     lines.append("| Decisao complexa, tradeoffs, go/no-go | `/council` | `/council-multi-model`, agente `architect` |")
     lines.append("| Tarefa grande precisando de time multi-agente | `/dev-team` ou `/team-agent-orchestration` | `/subagent-driven-development`, `/dispatching-parallel-agents`, `/run-workflow` |")

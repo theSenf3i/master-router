@@ -9,11 +9,12 @@ Personal collection of skills, catalogs, routing indexes, and setup references f
 
 ## What is inside
 
+- [`master-router/`](./master-router/) — main router skill (`/master-router`) with deterministic lookup (`scripts/route_lookup.py`) over the JSON index.
 - [`GUIA_SKILLS_COMANDOS.md`](./GUIA_SKILLS_COMANDOS.md) — quick, direct, expository command guide for everyday use.
-- [`catalogo/CATALOGO_COMPLETO_SKILLS.md`](./catalogo/CATALOGO_COMPLETO_SKILLS.md) — full inventory (637+ skills/commands, 72 agents, MCP servers, rules, and routing protocol).
+- [`catalogo/CATALOGO_COMPLETO_SKILLS.md`](./catalogo/CATALOGO_COMPLETO_SKILLS.md) — full inventory (640+ skills/commands, 72 agents, MCP servers, rules, and routing protocol).
 - [`catalogo/CATALOGO_INDEX.json`](./catalogo/CATALOGO_INDEX.json) — machine-readable index for fast, low-token routing (`master-router`).
 - [`catalogo/update_catalog.py`](./catalogo/update_catalog.py) — deterministic generator and 100% coverage auditor reading directly from disk.
-- [`skills/`](./skills/) — versioned custom skills (`godot-pro-stack`, `cpp-gamedev-stack`, and `add-coisa-top`).
+- [`skills/`](./skills/) — versioned custom skills (`godot-pro-stack`, `cpp-gamedev-stack`, `modular-3d-assets`, and `add-coisa-top`).
 - [`manifests/installed-sources.json`](./manifests/installed-sources.json) — reproducible manifest of installed plugins, skill packs, and local reference libraries.
 - `Ferramentas/` — local default directory for downloaded tools/libraries (gitignored to keep the repository lightweight).
 

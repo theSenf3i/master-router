@@ -89,6 +89,11 @@
       "name": "modular-3d-assets",
       "source": "local authored skill (skills/modular-3d-assets)",
       "install": "copy skills/modular-3d-assets to ~/.gemini/config/skills/modular-3d-assets"
+    },
+    {
+      "name": "master-router",
+      "source": "local authored skill (master-router/)",
+      "install": "copy master-router to ~/.gemini/config/skills/master-router"
     }
   ],
   "reference_tools": [

@@ -13,6 +13,19 @@ Ultima atualizacao: 2026-12-07
 
 ---
 
+## 0. Master Router (`/master-router`) — Ponto de Entrada Principal
+
+- **Instalacao:** `C:\Users\arthu\.gemini\config\skills\master-router\` (versionada em `C:\Users\arthu\Documents\.AI_skills_guide\master-router\`)
+- **Motor de busca:** `scripts/route_lookup.py` sobre `CATALOGO_INDEX.json` (nao carrega o catalogo inteiro no contexto)
+
+- **`/master-router <seu pedido>`**
+  - **O que faz:** classifica a complexidade da tarefa (Tier 1, 2 ou 3), busca deterministicamente as melhores skills, agentes e MCPs instalados, imprime um aviso ultra-curto (1-2 linhas) listando o que ativou, **carrega via `read_file` e executa imediatamente** (Opcao A).
+  - **Escala automatica:** em tarefas grandes ou complexas (Tier 3), aciona `/council`, time paralelo (`/subagent-driven-development`, `/dispatching-parallel-agents`, `/dev-team`) e critica rigorosa (`/gan-style-harness`, `/code-review`, `/agent-self-evaluation`, `/verification-before-completion`) para entregar 100% pronto na primeira.
+  - **Regras de protecao:** nunca aciona `/graphify` sozinho (apenas recomenda em 1 linha quando faz sentido em projetos medios/grandes) e nunca liga `/i-have-adhd` sem pedido explicito.
+  - **Exemplo:** `/master-router cria uma cidade 3D no Godot 4 com ruas modulares, predios e sistema de inventario`
+
+---
+
 ## 1. Superpowers (`v7.0.2`)
 
 - **Origem:** `https://github.com/obra/superpowers`

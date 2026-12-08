@@ -9,11 +9,12 @@ Acervo pessoal de skills, catalogos, indices de roteamento e configuracoes para 
 
 ## O que tem aqui
 
+- [`master-router/`](./master-router/) — skill roteadora principal (`/master-router`) com buscador deterministico (`scripts/route_lookup.py`) sobre o indice JSON.
 - [`GUIA_SKILLS_COMANDOS.md`](./GUIA_SKILLS_COMANDOS.md) — guia rapido, direto e expositivo com os principais comandos instalados.
-- [`catalogo/CATALOGO_COMPLETO_SKILLS.md`](./catalogo/CATALOGO_COMPLETO_SKILLS.md) — inventario completo (637+ skills/comandos, 72 agentes, MCPs, regras e protocolo de roteamento).
+- [`catalogo/CATALOGO_COMPLETO_SKILLS.md`](./catalogo/CATALOGO_COMPLETO_SKILLS.md) — inventario completo (640+ skills/comandos, 72 agentes, MCPs, regras e protocolo de roteamento).
 - [`catalogo/CATALOGO_INDEX.json`](./catalogo/CATALOGO_INDEX.json) — indice estruturado para consulta rapida pela IA (`master-router`) com baixo custo de tokens.
 - [`catalogo/update_catalog.py`](./catalogo/update_catalog.py) — script deterministico que regenera e valida 100% do catalogo a partir dos arquivos reais em disco.
-- [`skills/`](./skills/) — skills autorais versionadas (`godot-pro-stack`, `cpp-gamedev-stack` e `add-coisa-top`).
+- [`skills/`](./skills/) — skills autorais versionadas (`godot-pro-stack`, `cpp-gamedev-stack`, `modular-3d-assets` e `add-coisa-top`).
 - [`manifests/installed-sources.json`](./manifests/installed-sources.json) — lista reproduzivel de plugins, pacotes de skills e bibliotecas de referencia.
 - `Ferramentas/` — pasta padrao local para ferramentas/bibliotecas baixadas (ignorada no Git para manter o repositorio leve).
 

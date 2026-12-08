@@ -9,7 +9,7 @@ Gerado em: 2026-12-07
 
 ## 1. Resumo Quantitativo
 
-- **Entradas invocaveis (`/comando`):** 639 (524 skills de usuario/plugins + 16 skills built-in do Antigravity + 99 comandos convertidos do ECC)
+- **Entradas invocaveis (`/comando`):** 640 (525 skills de usuario/plugins + 16 skills built-in do Antigravity + 99 comandos convertidos do ECC)
 - **Agentes especializados (`plugins/*/agents/`):** 72
 - **Servidores MCP encontrados:** 4
 - **Regras por linguagem/stack (`ecc/rules/`):** 122 arquivos
@@ -18,7 +18,7 @@ Gerado em: 2026-12-07
 | Origem | Quantidade |
 |---|---:|
 | `ecc` | 427 |
-| `global` | 88 |
+| `global` | 89 |
 | `figma` | 18 |
 | `antigravity-builtin` | 16 |
 | `superpowers` | 15 |
@@ -60,7 +60,7 @@ Gerado em: 2026-12-07
   - [Animacao, Motion Graphics, Video e Reels](#animacao-motion-graphics-video-e-reels) (76)
   - [Frontend, Mobile, UI/UX, Design, Figma e Canva](#frontend-mobile-uiux-design-figma-e-canva) (67)
   - [Backend, Linguagens, Dados, Cloud, Redes e Terminal](#backend-linguagens-dados-cloud-redes-e-terminal) (70)
-  - [IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente](#ia-agentes-memoria-pesquisa-e-configuracao-do-ambiente) (81)
+  - [IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente](#ia-agentes-memoria-pesquisa-e-configuracao-do-ambiente) (82)
   - [Estilo de Resposta, Produtividade, Conteudo e Negocios](#estilo-de-resposta-produtividade-conteudo-e-negocios) (40)
 - [6. Agentes Especializados (72)](#6-agentes-especializados-72)
 - [7. Servidores MCP Configurados (4)](#7-servidores-mcp-configurados-4)
@@ -136,6 +136,7 @@ Quando varias skills se aplicam ao mesmo pedido, **skills de processo sempre vem
 
 | Objetivo / Situacao | Comando / Skill Principal | Complementos / Alternativas |
 |---|---|---|
+| Escolher e ativar automaticamente as melhores skills/agentes para qualquer pedido | `/master-router` | Consulta `CATALOGO_INDEX.json` via `route_lookup.py` |
 | Entender repositorio / economizar tokens | `/graphify` (sempre checar/sugerir) | `/codebase-onboarding`, `/code-tour`, agente `code-explorer` |
 | Decisao complexa, tradeoffs, go/no-go | `/council` | `/council-multi-model`, agente `architect` |
 | Tarefa grande precisando de time multi-agente | `/dev-team` ou `/team-agent-orchestration` | `/subagent-driven-development`, `/dispatching-parallel-agents`, `/run-workflow` |
@@ -731,7 +732,7 @@ Total nesta categoria: 70
 
 ### IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente
 
-Total nesta categoria: 81
+Total nesta categoria: 82
 
 - `/add-coisa-top` | **Origem:** `global` | **O que faz:** Ingests, classifies, installs, indexes, documents, and syncs any new skill, plugin, MCP server, CLI tool, program, or code library into Antigravity and the theSenf3i/my-skills GitHub repository. Uses C:\Users\arthu\Documents\.AI_skills_guide\Ferramentas as default path for tools/libraries unless the user specifies another directory. Always inspects first and waits for confirmation before installing. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\add-coisa-top\SKILL.md`
 - `/agent-harness-construction` | **Origem:** `ecc` | **O que faz:** Design and optimize AI agent action spaces, tool definitions, and observation formatting for higher completion rates. Use when defining or revising an agent's tool set, action space, or observation format. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\skills\agent-harness-construction\SKILL.md`
@@ -785,6 +786,7 @@ Total nesta categoria: 81
 - `/knowledge-ops` | **Origem:** `ecc` | **O que faz:** Knowledge base management, ingestion, sync, and retrieval across multiple storage layers (local files, MCP memory, vector stores, Git repos). Use when the user wants to save, organize, sync, deduplicate, or search across their knowledge systems. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\skills\knowledge-ops\SKILL.md`
 - `/learn` [comando] | **Origem:** `ecc` | **O que faz:** Extract reusable patterns from the current session and save them as candidate skills or guidance. Use to review a session on demand and persist an approved skill file; continuous-learning-v2 is a separate, configurable Stop/PreToolUse/PostToolUse hook-observation and instinct-evolution system (background observer disabled by default) and is not an automatic equivalent of this command. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\commands\learn.md`
 - `/market-research` | **Origem:** `ecc` | **O que faz:** Conduct market research, competitive analysis, investor due diligence, and industry intelligence with source attribution and decision-oriented summaries. Use when the user wants market sizing, competitor comparisons, fund research, technology scans, or research that informs business decisions. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\skills\market-research\SKILL.md`
+- `/master-router` | **Origem:** `global` | **O que faz:** Use at the start of any non-trivial request, multi-domain task, or when unsure which installed skills, commands, agents, or MCP servers to combine across Superpowers, ECC, Karpathy, GameDev, Roblox, Modular 3D Assets, Animation/Video, Figma, or Canva. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\master-router\SKILL.md`
 - `/migrate-agent-settings` [built-in] | **Origem:** `antigravity-builtin` | **O que faz:** Migrates the user's MCP servers, skills, slash commands, subagents, and instruction files from other coding agents (Claude Code, Codex, Cursor, Gemini CLI) into one new Antigravity plugin. Use when the user wants to bring over, import, or migrate their setup or config from another agent or tool. Don't use for installing Marketplace plugins or authoring a new plugin from scratch (use the plugin skill). | **Arquivo:** `C:\Users\arthu\.gemini\antigravity\builtin\skills\migrate-agent-settings\SKILL.md`
 - `/migrate-workflows` [built-in] | **Origem:** `antigravity-builtin` | **O que faz:** Automatically migrate legacy workflows to modern skills across global and workspace configurations. Scans for existing workflows, creates target SKILL.md files, and safely archives old workflow files. | **Arquivo:** `C:\Users\arthu\.gemini\antigravity\builtin\skills\migrate-workflows\SKILL.md`
 - `/model-route` [comando] | **Origem:** `ecc` | **O que faz:** Recommend the best model tier for the current task based on complexity, risk, and budget. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\commands\model-route.md`
