@@ -398,7 +398,96 @@ Ultima atualizacao: 2026-12-07
 
 ---
 
-## 12. Antigravity CLI (`agy v1.5.25`)
+## 12. Matt Pocock Skills (`40 skills`)
+
+- **Origem:** `https://github.com/mattpocock/skills`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\skills\` (instalado via `npx -y skills add mattpocock/skills -g -a antigravity -s '*' --copy -y`)
+- **Objetivo:** conjunto pratico de skills de engenharia de software, arquitetura modular, especificacao, TDD, diagnostico de bugs e produtividade.
+
+### Planejamento, especificacao e entrevista tecnica
+
+- **`/setup-matt-pocock-skills`:** configura a integracao do ecossistema Matt Pocock no projeto (issue tracker, labels de triagem e configuracao inicial).
+- **`/grill-me` / `/grilling` / `/grill-with-docs`:** entrevista tecnica rigorosa para pressionar e validar decisoes de design/plano antes de implementar (com suporte a consultar documentacao no `/grill-with-docs`).
+- **`/to-spec` / `/to-tickets`:** transforma ideias/requisitos em especificacao tecnica (`/to-spec`) ou quebra em tickets executaveis (`/to-tickets`).
+- **`/triage` / `/wayfinder` / `/wizard` / `/research` / `/prototype`:** triagem de tarefas (`/triage`), orientacao de proximo passo (`/wayfinder`), guiamento passo a passo (`/wizard`), pesquisa em fontes primarias (`/research`) e prototipagem descartavel para validar uma hipotese (`/prototype`).
+
+### Engenharia, arquitetura, testes e Git
+
+- **`/tdd`:** conduz desenvolvimento test-first no ciclo red-green-refactor com foco em testes de integracao.
+- **`/implement` / `/implement-spec`:** implementa uma tarefa ou uma especificacao fechada de ponta a ponta.
+- **`/codebase-design` / `/improve-codebase-architecture` / `/setup-ts-deep-modules`:** analisa fronteiras de modulos e refatora para modulos profundos, testaveis e faceis de navegar por IA.
+- **`/domain-modeling`:** define vocabulario de dominio, glossario (`GLOSSARY.md`) e registros de decisao arquitetural (ADRs).
+- **`/diagnosing-bugs`:** loop sistematico de diagnostico para bugs dificeis e regressoes de performance.
+- **`/code-review` / `/pr`:** revisao tecnica de codigo (`/code-review`) e geracao de descricao clara de Pull Request (`/pr`).
+- **`/setup-pre-commit` / `/git-guardrails-claude-code` / `/migrate-to-shoehorn`:** configura Husky + lint-staged + typecheck/testes no commit (`/setup-pre-commit`), hooks para bloquear comandos Git destrutivos (`/git-guardrails-claude-code`) e migracao de `as` em testes TypeScript para `@total-typescript/shoehorn` (`/migrate-to-shoehorn`).
+
+### Produtividade, documentacao e escrita
+
+- **`/perfect-docs` / `/writing-for-agents`:** melhora documentacao tecnica (`/perfect-docs`) e arquivos voltados a agentes como `SKILL.md`, `AGENTS.md` e `CLAUDE.md` (`/writing-for-agents`).
+- **`/ask-matt` / `/chief-of-staff` / `/claude-handoff` / `/loop-me` / `/retro` / `/software-factory`:** apoio de decisao, handoff de contexto entre sessoes, retrospectivas e iteracao guiada.
+- **`/writing-beats` / `/writing-fragments` / `/writing-shape` / `/scaffold-exercises`:** estruturacao de escrita tecnica/editorial e geracao de estrutura de exercicios.
+
+---
+
+## 13. Design Frontend Anti-Slop: Impeccable (`v4.13.1`) e Hallmark (`v2.0.0`)
+
+### Impeccable (`v4.13.1`)
+- **Origem:** `https://github.com/pbakaus/impeccable`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\plugins\impeccable`
+- **Objetivo:** elevar qualidade visual e tecnica de interfaces existentes ou novas (web, dashboards, componentes, iOS/Android) e eliminar padroes genericos de IA com detector deterministico.
+- **`/impeccable <subcomando> [alvo]`**
+  - **Setup e sistema:** `init` (cria `PRODUCT.md`), `document` (gera `DESIGN.md` do projeto), `shape` (planeja UX/UI antes do codigo), `extract` (extrai tokens/componentes reutilizaveis).
+  - **Avaliacao:** `critique` (revisao de UX com pontuacao heuristica), `audit` (checagem tecnica de acessibilidade, performance, temas e responsividade).
+  - **Refinamento visual:** `polish` (acabamento final pre-entrega), `bolder` (deixa design mais marcante), `quieter` (reduz ruido visual), `distill` (simplifica ao essencial), `harden` (erros, i18n e casos extremos), `onboard` (fluxos de primeiro uso e empty states), `animate`, `colorize`, `delight`, `layout`, `typeset`, `adapt`, `clarify`, `optimize`.
+  - **Exemplo:** `/impeccable critique a tela de pricing` ou `/impeccable polish src/components/Header.tsx`
+
+### Hallmark (`v2.0.0`)
+- **Origem:** `https://github.com/nutlope/hallmark`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\plugins\hallmark`
+- **Objetivo:** criar paginas e sites novos que parecam desenhados por humanos (50 temas, regras rigidas de layout/tipografia/acessibilidade e verificacao automatica com `sloplint`).
+- **`/hallmark <descricao>`:** projeta e constroi uma pagina ou site novo aplicando o piso de qualidade anti-slop.
+- **`/hallmark redesign <caminho>`:** redesenha completamente uma pagina existente preservando conteudo, rotas e logica.
+- **`/hallmark audit <caminho>`:** gera apenas o relatorio de auditoria visual e tecnica sem alterar o codigo.
+
+---
+
+## 14. Ponytail (`v5.3.3`)
+
+- **Origem:** `https://github.com/dietrichgebert/ponytail`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\plugins\ponytail`
+- **Objetivo:** modo "lazy senior dev" para cortar excesso de codigo, over-engineering e consumo de tokens, mantendo testes na logica de risco.
+
+- **`/ponytail [lite|full|ultra|off]`**
+  - **O que faz:** ativa o modo enxuto para toda a sessao (escreve a menor mudanca completa que resolve o problema, sem wrappers ou configuracoes nao pedidas, mantendo testes em logica critica). Niveis: `lite` (implementa o pedido e aponta opcao menor), `full` (padrao), `ultra` (questiona escopo antes de construir). Para desligar: digite `stop ponytail` ou `normal mode`.
+- **`/ponytail-audit`:** audita codigo existente apontando excesso de abstracao, bloat e codigo morto removivel.
+- **`/ponytail-review`:** revisa um diff/PR sob a otica de minimalismo e risco real.
+- **`/ponytail-debt`:** lista todos os comentarios `shortcut:` (e `ponytail:`) do repositorio como um livro-razao de divida tecnica, sem alterar arquivos.
+- **`/ponytail-gain`:** exibe os ganhos medidos de benchmark do Ponytail (reducao de codigo, tokens e tempo).
+- **`/ponytail-help`:** referencia rapida dos niveis e comandos do Ponytail.
+
+---
+
+## 15. Security Audit — Cloudflare (`security-audit`)
+
+- **Origem:** `https://github.com/cloudflare/security-audit-skill`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\skills\security-audit` (instalado via `npx -y skills add cloudflare/security-audit-skill -g -a antigravity -s '*' --copy -y`)
+- **Regra de uso:** **ALTAMENTE RECOMENDADA em tudo que envolver mais de um usuario ou qualquer risco/exposicao na internet** (autenticacao, autorizacao, APIs publicas, backend, multiplayer, dados de terceiros, pagamentos, webhooks, deploys em nuvem).
+
+- **`/security-audit`**
+  - **O que faz:** transforma o agente em um auditor de seguranca estruturado em 6 fases com verificacao independente:
+    1. **Reconhecimento:** mapeia arquitetura, fronteiras de confianca, superficies de entrada e cria `architecture.md` e `coverage-ledger.json`.
+    2. **Hunting guiado por cobertura:** investiga classes de ataque (web/auth, client-side, supply-chain, cloud, RPC/mensageria, isolamento de dados, LLM/AI, memoria/binarios, DoS/quotas).
+    3. **Validacao de candidatos:** testa e tenta refutar cada achado com um verificador isolado.
+    4. **Saida estruturada:** registra vereditos (`confirmed`, `needs_validation`, `rejected`) em `findings.json` validados contra schema.
+    5. **Verificacao independente:** reconfere evidencias diretamente no codigo-fonte antes do relatorio final.
+    6. **Relatorios:** gera `REPORT.md`, `FINDINGS-DETAIL.md` e `NEEDS-VALIDATION.md`.
+  - **Exemplos:**
+    - `/security-audit faz uma auditoria completa de seguranca neste backend e na autenticacao`
+    - `/security-audit revisa permissoes, isolamento entre usuarios e endpoints expostos antes do deploy`
+
+---
+
+## 16. Antigravity CLI (`agy v1.5.25`)
 
 - **Executavel:** `C:\Users\arthu\AppData\Local\agy\bin\agy.exe`
 - **Objetivo:** operar sessoes, plugins, MCPs e configuracoes do Antigravity direto pelo terminal.

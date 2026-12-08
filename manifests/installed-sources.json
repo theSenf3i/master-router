@@ -52,6 +52,21 @@
         "iart-ai/webgl-animation-skills",
         "iart-ai/youtube-video-skills"
       ]
+    },
+    {
+      "name": "impeccable",
+      "source": "https://github.com/pbakaus/impeccable",
+      "install": "agy plugin install https://github.com/pbakaus/impeccable"
+    },
+    {
+      "name": "hallmark",
+      "source": "https://github.com/nutlope/hallmark",
+      "install": "agy plugin install https://github.com/nutlope/hallmark"
+    },
+    {
+      "name": "ponytail",
+      "source": "https://github.com/dietrichgebert/ponytail",
+      "install": "agy plugin install https://github.com/dietrichgebert/ponytail"
     }
   ],
   "global_skills": [
@@ -94,6 +109,17 @@
       "name": "master-router",
       "source": "local authored skill (master-router/)",
       "install": "copy master-router to ~/.gemini/config/skills/master-router"
+    },
+    {
+      "name": "mattpocock-skills",
+      "source": "https://github.com/mattpocock/skills",
+      "install": "npx -y skills add mattpocock/skills -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "security-audit",
+      "source": "https://github.com/cloudflare/security-audit-skill",
+      "install": "npx -y skills add cloudflare/security-audit-skill -g -a antigravity -s '*' --copy -y",
+      "note": "Altamente recomendada em tudo que envolver mais de um usuario ou risco/exposicao na internet."
     }
   ],
   "reference_tools": [

@@ -568,6 +568,20 @@ def collect_all() -> tuple[list[dict], list[dict], list[dict], list[dict]]:
     if plugins_dir.exists():
         for plugin in sorted(p for p in plugins_dir.iterdir() if p.is_dir()):
             skills_dir = plugin / "skills"
+            if not skills_dir.exists():
+                for manifest_rel in (".antigravity-plugin/plugin.json", ".claude-plugin/plugin.json", "plugin.json"):
+                    manifest_path = plugin / manifest_rel
+                    if manifest_path.is_file():
+                        try:
+                            manifest_data = json.loads(manifest_path.read_text(encoding="utf-8", errors="replace"))
+                            custom_skills = manifest_data.get("skills")
+                            if isinstance(custom_skills, str) and custom_skills.strip():
+                                candidate = (plugin / custom_skills.strip()).resolve()
+                                if candidate.is_dir():
+                                    skills_dir = candidate
+                                    break
+                        except Exception:
+                            pass
             if skills_dir.exists():
                 for skill_md in sorted(skills_dir.glob("*/SKILL.md")):
                     raw = skill_md.read_text(encoding="utf-8", errors="replace")

@@ -2,14 +2,14 @@
   "generated_at": "2026-12-07",
   "catalog_markdown": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\catalogo\\CATALOGO_COMPLETO_SKILLS.md",
   "counts": {
-    "total_invocable": 640,
+    "total_invocable": 689,
     "by_kind": {
-      "skill": 525,
+      "skill": 574,
       "builtin-skill": 16,
       "command": 99
     },
     "by_source": {
-      "global": 89,
+      "global": 130,
       "antigravity-builtin": 16,
       "ad-video-skills": 3,
       "andrej-karpathy-skills": 1,
@@ -22,13 +22,16 @@
       "explainer-video-skills": 5,
       "figma": 18,
       "freelance-motion-skills": 5,
+      "hallmark": 1,
       "i-have-adhd": 1,
+      "impeccable": 1,
       "javascript-animation-skills": 2,
       "kinetic-typography-skills": 1,
       "lower-thirds-skills": 1,
       "manim-skills": 1,
       "map-animation-skills": 1,
       "motion-design-skills": 9,
+      "ponytail": 6,
       "superpowers": 15,
       "talking-head-skills": 1,
       "text-message-video-skills": 1,
@@ -38,16 +41,16 @@
       "youtube-video-skills": 2
     },
     "by_category": {
-      "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente": 82,
+      "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente": 86,
       "GameDev e Roblox": 83,
+      "Estilo de Resposta, Produtividade, Conteudo e Negocios": 74,
+      "Git, PRs, Code Review e Seguranca": 64,
+      "Planejamento, Escopo, Conselho e Arquitetura": 54,
       "Frontend, Mobile, UI/UX, Design, Figma e Canva": 67,
       "Animacao, Motion Graphics, Video e Reels": 76,
-      "Planejamento, Escopo, Conselho e Arquitetura": 52,
-      "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao": 67,
-      "Estilo de Resposta, Produtividade, Conteudo e Negocios": 40,
-      "Execucao, Times, Fluxos e Orquestracao": 46,
-      "Backend, Linguagens, Dados, Cloud, Redes e Terminal": 70,
-      "Git, PRs, Code Review e Seguranca": 57
+      "Execucao, Times, Fluxos e Orquestracao": 47,
+      "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao": 68,
+      "Backend, Linguagens, Dados, Cloud, Redes e Terminal": 70
     },
     "agents": 72,
     "mcp_servers": 4,
@@ -144,6 +147,16 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "ask-matt",
+      "kind": "skill",
+      "source": "global",
+      "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\ask-matt\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "audio-design",
       "kind": "skill",
       "source": "global",
@@ -184,6 +197,46 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "chief-of-staff",
+      "kind": "skill",
+      "source": "global",
+      "description": "Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\chief-of-staff\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "claude-handoff",
+      "kind": "skill",
+      "source": "global",
+      "description": "Hand the current conversation off to a fresh background agent that picks up the work immediately.",
+      "manual_only": true,
+      "arg_hint": "What will the next session be used for?",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\claude-handoff\\SKILL.md",
+      "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
+    },
+    {
+      "name": "code-review",
+      "kind": "skill",
+      "source": "global",
+      "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\".",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\code-review\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "codebase-design",
+      "kind": "skill",
+      "source": "global",
+      "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\codebase-design\\SKILL.md",
+      "category": "Planejamento, Escopo, Conselho e Arquitetura"
+    },
+    {
       "name": "cpp-gamedev-stack",
       "kind": "skill",
       "source": "global",
@@ -214,6 +267,16 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "diagnosing-bugs",
+      "kind": "skill",
+      "source": "global",
+      "description": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\diagnosing-bugs\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "dialogue-systems",
       "kind": "skill",
       "source": "global",
@@ -222,6 +285,16 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\dialogue-systems\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "domain-modeling",
+      "kind": "skill",
+      "source": "global",
+      "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\domain-modeling\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "ebitengine-game",
@@ -302,6 +375,16 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\generative-illustration\\SKILL.md",
       "category": "Animacao, Motion Graphics, Video e Reels"
+    },
+    {
+      "name": "git-guardrails-claude-code",
+      "kind": "skill",
+      "source": "global",
+      "description": "Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\git-guardrails-claude-code\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
     },
     {
       "name": "godot-2d-movement",
@@ -484,6 +567,76 @@
       "category": "Planejamento, Escopo, Conselho e Arquitetura"
     },
     {
+      "name": "grill-me",
+      "kind": "skill",
+      "source": "global",
+      "description": "A relentless interview to sharpen a plan or design.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\grill-me\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "grill-with-docs",
+      "kind": "skill",
+      "source": "global",
+      "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\grill-with-docs\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "grilling",
+      "kind": "skill",
+      "source": "global",
+      "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\grilling\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "handoff",
+      "kind": "skill",
+      "source": "global",
+      "description": "Compact the current conversation into a handoff document for another agent to pick up.",
+      "manual_only": true,
+      "arg_hint": "What will the next session be used for?",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\handoff\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "implement",
+      "kind": "skill",
+      "source": "global",
+      "description": "Implement a piece of work based on a spec or set of tickets.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\implement\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "implement-spec",
+      "kind": "skill",
+      "source": "global",
+      "description": "Implement the result of /to-spec and /to-tickets in code.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\implement-spec\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "kind": "skill",
+      "source": "global",
+      "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\improve-codebase-architecture\\SKILL.md",
+      "category": "Planejamento, Escopo, Conselho e Arquitetura"
+    },
+    {
       "name": "input-systems",
       "kind": "skill",
       "source": "global",
@@ -514,6 +667,16 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "loop-me",
+      "kind": "skill",
+      "source": "global",
+      "description": "Grill me about specs for the workflows I want to build, within this workspace.",
+      "manual_only": true,
+      "arg_hint": "A workflow to design, or nothing to go find one",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\loop-me\\SKILL.md",
+      "category": "Execucao, Times, Fluxos e Orquestracao"
+    },
+    {
       "name": "love2d-core",
       "kind": "skill",
       "source": "global",
@@ -534,6 +697,16 @@
       "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
     },
     {
+      "name": "migrate-to-shoehorn",
+      "kind": "skill",
+      "source": "global",
+      "description": "Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\migrate-to-shoehorn\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "modular-3d-assets",
       "kind": "skill",
       "source": "global",
@@ -542,6 +715,16 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\modular-3d-assets\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "perfect-docs",
+      "kind": "skill",
+      "source": "global",
+      "description": "The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links, redirects for every moved URL. Use when writing, restructuring or auditing a docs site, deciding where a piece of documentation belongs, or adding a check that keeps docs true to the code.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\perfect-docs\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "performance-optimization",
@@ -604,6 +787,16 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "pr",
+      "kind": "skill",
+      "source": "global",
+      "description": "Use when writing a PR body.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\pr\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
       "name": "procedural-gen",
       "kind": "skill",
       "source": "global",
@@ -622,6 +815,16 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\professor-raiz\\SKILL.md",
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "prototype",
+      "kind": "skill",
+      "source": "global",
+      "description": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\prototype\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
     },
     {
       "name": "prototype-fast",
@@ -652,6 +855,26 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\pygame-core\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "research",
+      "kind": "skill",
+      "source": "global",
+      "description": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\research\\SKILL.md",
+      "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
+    },
+    {
+      "name": "retro",
+      "kind": "skill",
+      "source": "global",
+      "description": "Conduct a retrospective on a coding session.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\retro\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "roblox-characters",
@@ -784,6 +1007,56 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "scaffold-exercises",
+      "kind": "skill",
+      "source": "global",
+      "description": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\scaffold-exercises\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "security-audit",
+      "kind": "skill",
+      "source": "global",
+      "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, or pen tests. Run the complete workflow only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\security-audit\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "setup-matt-pocock-skills",
+      "kind": "skill",
+      "source": "global",
+      "description": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\setup-matt-pocock-skills\\SKILL.md",
+      "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
+    },
+    {
+      "name": "setup-pre-commit",
+      "kind": "skill",
+      "source": "global",
+      "description": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\setup-pre-commit\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "setup-ts-deep-modules",
+      "kind": "skill",
+      "source": "global",
+      "description": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\setup-ts-deep-modules\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "shader-programming",
       "kind": "skill",
       "source": "global",
@@ -792,6 +1065,16 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\shader-programming\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "software-factory",
+      "kind": "skill",
+      "source": "global",
+      "description": "Shared language for designing a software factory: the tasks it runs and the services it plugs into.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\software-factory\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "steam-publish",
@@ -812,6 +1095,26 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\survival-crafting\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "tdd",
+      "kind": "skill",
+      "source": "global",
+      "description": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\tdd\\SKILL.md",
+      "category": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao"
+    },
+    {
+      "name": "teach",
+      "kind": "skill",
+      "source": "global",
+      "description": "Teach the user a new skill or concept, within this workspace.",
+      "manual_only": true,
+      "arg_hint": "What would you like to learn about?",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\teach\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "threejs-gltf-loading",
@@ -844,6 +1147,36 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "to-questionnaire",
+      "kind": "skill",
+      "source": "global",
+      "description": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\to-questionnaire\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "to-spec",
+      "kind": "skill",
+      "source": "global",
+      "description": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\to-spec\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "to-tickets",
+      "kind": "skill",
+      "source": "global",
+      "description": "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\to-tickets\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "tower-defense",
       "kind": "skill",
       "source": "global",
@@ -852,6 +1185,16 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\tower-defense\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "triage",
+      "kind": "skill",
+      "source": "global",
+      "description": "Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\triage\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "unity-animation",
@@ -1012,6 +1355,76 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\visual-novel\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "wait-what",
+      "kind": "skill",
+      "source": "global",
+      "description": "Stop. That last message did not land: re-pitch it.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\wait-what\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "wayfinder",
+      "kind": "skill",
+      "source": "global",
+      "description": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\wayfinder\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "wizard",
+      "kind": "skill",
+      "source": "global",
+      "description": "Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\wizard\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "writing-beats",
+      "kind": "skill",
+      "source": "global",
+      "description": "Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\writing-beats\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "writing-for-agents",
+      "kind": "skill",
+      "source": "global",
+      "description": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\writing-for-agents\\SKILL.md",
+      "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
+    },
+    {
+      "name": "writing-fragments",
+      "kind": "skill",
+      "source": "global",
+      "description": "Writing, explore: mine raw fragments, no structure yet.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\writing-fragments\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "writing-shape",
+      "kind": "skill",
+      "source": "global",
+      "description": "Writing, exploit: shape raw material into an article, paragraph by paragraph.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\writing-shape\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "agy-customizations",
@@ -6014,6 +6427,16 @@
       "category": "Animacao, Motion Graphics, Video e Reels"
     },
     {
+      "name": "hallmark",
+      "kind": "skill",
+      "source": "hallmark",
+      "description": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`.",
+      "manual_only": false,
+      "arg_hint": "<prompt> | redesign <path> | audit <path>",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\hallmark\\skills\\hallmark\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "i-have-adhd",
       "kind": "skill",
       "source": "i-have-adhd",
@@ -6021,6 +6444,16 @@
       "manual_only": true,
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\i-have-adhd\\skills\\i-have-adhd\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "impeccable",
+      "kind": "skill",
+      "source": "impeccable",
+      "description": "Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).",
+      "manual_only": false,
+      "arg_hint": "[shape · audit|critique · animate|bolder|colorize|delight|layout|overdrive|quieter|typeset · adapt|clarify|distill · harden|onboard|optimize|polish · init|document|extract|live|generate] [target]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\impeccable\\.claude\\skills\\impeccable\\SKILL.md",
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
@@ -6172,6 +6605,66 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\motion-design-skills\\skills\\shot-composition\\SKILL.md",
       "category": "Animacao, Motion Graphics, Video e Reels"
+    },
+    {
+      "name": "ponytail",
+      "kind": "skill",
+      "source": "ponytail",
+      "description": "Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies) and when the user says \"ponytail\", \"be lazy\", \"simplest solution\", \"yagni\", or complains about over-engineering or bloat. Levels: lite, full (default), ultra.",
+      "manual_only": false,
+      "arg_hint": "[lite|full|ultra|off]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\ponytail\\skills\\ponytail\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "ponytail-audit",
+      "kind": "skill",
+      "source": "ponytail",
+      "description": "Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot report, changes nothing. Use for \"audit this codebase\", \"review the whole repo\", \"find bloat\", \"what can I delete\", /ponytail-audit.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\ponytail\\skills\\ponytail-audit\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "ponytail-debt",
+      "kind": "skill",
+      "source": "ponytail",
+      "description": "List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger. One-shot report, changes nothing. Use for \"ponytail debt\", \"what did ponytail defer\", \"list the shortcuts\", /ponytail-debt.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\ponytail\\skills\\ponytail-debt\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "ponytail-gain",
+      "kind": "skill",
+      "source": "ponytail",
+      "description": "Show ponytail's measured savings (code, cost, speed) from the benchmark. One-shot display. Use for /ponytail-gain, \"what does ponytail save\", \"ponytail impact\".",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\ponytail\\skills\\ponytail-gain\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "ponytail-help",
+      "kind": "skill",
+      "source": "ponytail",
+      "description": "Quick reference for ponytail levels, skills and commands. One-shot display. Use for /ponytail-help, \"ponytail help\", \"how do I use ponytail\".",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\ponytail\\skills\\ponytail-help\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "ponytail-review",
+      "kind": "skill",
+      "source": "ponytail",
+      "description": "Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. Reads the connected code, not only the diff. Each finding is explained in plain English. Use for \"review this\", \"code review\", \"review the last commit\", \"review my PR\", \"is this over-engineered\", /ponytail-review.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\ponytail\\skills\\ponytail-review\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
     },
     {
       "name": "brainstorming",
