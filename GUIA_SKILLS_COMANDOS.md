@@ -540,17 +540,13 @@ Ultima atualizacao: 2026-12-08
 
 ---
 
-## 19. Servidores MCP Adicionais (`task-master-ai` e `serena`)
+## 19. Servidor MCP Adicional (`task-master-ai`)
 
 - **Arquivo de configuracao:** `C:\Users\arthu\.gemini\config\mcp_config.json` (junto com `windows-mcp`).
 
 - **`task-master-ai` (`eyaltoledano/claude-task-master`, v0.43.1)**
   - **O que faz:** expoe ferramentas MCP para quebrar PRDs em tarefas e subtarefas, gerenciar dependencias, prioridades e acompanhar o progresso do projeto diretamente pelo agente.
   - **Comando configurado:** `npx -y task-master-ai`
-
-- **`serena` (`oraios/serena`, v2.1.1)**
-  - **O que faz:** expoe ferramentas MCP semanticas baseadas em Language Servers (LSP) para buscar definicoes, referencias e editar/refatorar codigo por simbolos (em vez de ler arquivos inteiros), reduzindo tokens em repositorios grandes.
-  - **Comando configurado:** `uvx --from git+https://github.com/oraios/serena serena start-mcp-server`
 
 ---
 

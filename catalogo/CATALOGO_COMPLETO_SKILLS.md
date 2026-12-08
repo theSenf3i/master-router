@@ -11,7 +11,7 @@ Gerado em: 2026-12-07
 
 - **Entradas invocaveis (`/comando`):** 809 (694 skills de usuario/plugins + 16 skills built-in do Antigravity + 99 comandos convertidos do ECC)
 - **Agentes especializados (`plugins/*/agents/`):** 84
-- **Servidores MCP encontrados:** 6
+- **Servidores MCP encontrados:** 5
 - **Regras por linguagem/stack (`ecc/rules/`):** 123 arquivos
 - **Nomes compartilhados entre pacotes (18):** `code-review`, `design-system`, `ecc-guide`, `issue-review`, `lower-thirds`, `marketing-campaign`, `orch-add-feature`, `orch-build-mvp`, `orch-change-feature`, `orch-fix-defect`, `orch-refine-code`, `plan-canvas`, `pr`, `rust-review`, `security-scan`, `skill-host-compat`, `token-card`, `ui-canvas`
 
@@ -69,7 +69,7 @@ Gerado em: 2026-12-07
   - [IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente](#ia-agentes-memoria-pesquisa-e-configuracao-do-ambiente) (89)
   - [Estilo de Resposta, Produtividade, Conteudo e Negocios](#estilo-de-resposta-produtividade-conteudo-e-negocios) (157)
 - [6. Agentes Especializados (84)](#6-agentes-especializados-84)
-- [7. Servidores MCP Configurados (6)](#7-servidores-mcp-configurados-6)
+- [7. Servidores MCP Configurados (5)](#7-servidores-mcp-configurados-5)
 - [Apendice A - Regras Ativas](#apendice-a---regras-ativas)
 - [Apendice B - Manutencao e Atualizacao](#apendice-b---manutencao-e-atualizacao)
 
@@ -1130,14 +1130,13 @@ Agentes prontos instalados em plugins (uteis para delegacao em conselho, revisao
 
 ---
 
-## 7. Servidores MCP Configurados (6)
+## 7. Servidores MCP Configurados (5)
 
 | Servidor | Origem | Transporte | Alvo | Status | Arquivo |
 |---|---|---|---|---|---|
 | `canva` | `canva` | `streamable-http` | `https://mcp.canva.com/mcp` | `ativo-no-antigravity` | `C:\Users\arthu\.gemini\config\plugins\canva\mcp_config.json` |
 | `chrome-devtools` | `ecc` | `stdio` | `npx -y chrome-devtools-mcp@1.10.1` | `referencia-claude-code-nao-carregado-automaticamente` | `C:\Users\arthu\.gemini\config\plugins\ecc\.mcp.json` |
 | `figma` | `figma` | `streamable-http` | `https://mcp.figma.com/mcp` | `ativo-no-antigravity` | `C:\Users\arthu\.gemini\config\plugins\figma\mcp_config.json` |
-| `serena` | `global` | `stdio` | `uvx --from git+https://github.com/oraios/serena serena start-mcp-server` | `ativo-no-antigravity` | `C:\Users\arthu\.gemini\config\mcp_config.json` |
 | `task-master-ai` | `global` | `stdio` | `npx -y task-master-ai` | `ativo-no-antigravity` | `C:\Users\arthu\.gemini\config\mcp_config.json` |
 | `windows-mcp` | `global` | `stdio` | `uvx windows-mcp serve --transport stdio` | `ativo-no-antigravity` | `C:\Users\arthu\.gemini\config\mcp_config.json` |
 

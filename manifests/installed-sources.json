@@ -148,12 +148,6 @@
       "source": "https://github.com/eyaltoledano/claude-task-master",
       "config": "C:\\Users\\arthu\\.gemini\\config\\mcp_config.json",
       "command": "npx -y task-master-ai"
-    },
-    {
-      "name": "serena",
-      "source": "https://github.com/oraios/serena",
-      "config": "C:\\Users\\arthu\\.gemini\\config\\mcp_config.json",
-      "command": "uvx --from git+https://github.com/oraios/serena serena start-mcp-server"
     }
   ],
   "cli_tools": [

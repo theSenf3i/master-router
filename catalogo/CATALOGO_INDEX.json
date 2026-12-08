@@ -56,7 +56,7 @@
       "Execucao, Times, Fluxos e Orquestracao": 47
     },
     "agents": 84,
-    "mcp_servers": 6,
+    "mcp_servers": 5,
     "rules": 123
   },
   "routing_policy": {
@@ -8764,14 +8764,6 @@
       "source": "global",
       "transport": "stdio",
       "target": "npx -y task-master-ai",
-      "status": "ativo-no-antigravity",
-      "path": "C:\\Users\\arthu\\.gemini\\config\\mcp_config.json"
-    },
-    {
-      "name": "serena",
-      "source": "global",
-      "transport": "stdio",
-      "target": "uvx --from git+https://github.com/oraios/serena serena start-mcp-server",
       "status": "ativo-no-antigravity",
       "path": "C:\\Users\\arthu\\.gemini\\config\\mcp_config.json"
     }
