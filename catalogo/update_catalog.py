@@ -10,6 +10,105 @@ BUILTIN_SKILLS_ROOT = Path(r"C:\Users\arthu\.gemini\antigravity\builtin\skills")
 CATALOG_DIR = Path(r"C:\Users\arthu\Documents\.AI_skills_guide\catalogo")
 OUTPUT_MD = CATALOG_DIR / "CATALOGO_COMPLETO_SKILLS.md"
 OUTPUT_JSON = CATALOG_DIR / "CATALOGO_INDEX.json"
+OUTPUT_GRAPH = CATALOG_DIR / "SKILL_GRAPH.json"
+
+CARD_MODE_SKILLS = {
+    "karpathy-guidelines",
+    "verification-before-completion",
+    "agent-self-evaluation",
+    "code-review",
+    "brainstorming",
+    "plan",
+    "test-driven-development",
+    "refactor-clean",
+    "antislop",
+    "antislop-ui",
+    "antislop-code",
+    "antislop-copywriting",
+    "antislop-human",
+    "antislop-layoutmobile",
+    "ponytail",
+    "slides",
+    "audio-design",
+    "frontend-design-direction",
+    "make-interfaces-feel-better",
+    "conventional-commit-review",
+    "pr",
+}
+
+FULL_MODE_SKILLS = {
+    "add-coisa-top",
+    "remotion-video",
+    "manim",
+    "fps-shooter",
+    "modular-3d-assets",
+    "godot-pro-stack",
+    "cpp-gamedev-stack",
+    "roblox-game",
+    "router",
+    "graphify",
+    "api-design",
+    "security-audit",
+    "council",
+    "gan-style-harness",
+    "explainer-video",
+}
+
+CURATED_EDGES: list[tuple[str, str, str, int]] = [
+    # FPS / GameDev
+    ("fps-shooter", "game-feel", "composes_with", 25),
+    ("fps-shooter", "audio-design", "composes_with", 22),
+    ("fps-shooter", "game-ui-ux", "composes_with", 18),
+    # Roblox full-potency cluster
+    ("roblox-game", "roblox-luau", "composes_with", 26),
+    ("roblox-game", "roblox-networking", "composes_with", 24),
+    ("roblox-game", "roblox-datastores", "composes_with", 22),
+    ("roblox-game", "roblox-ui", "composes_with", 20),
+    ("roblox-game", "roblox-physics", "composes_with", 20),
+    ("roblox-game", "roblox-characters", "composes_with", 18),
+    ("roblox-game", "roblox-simulator-economy", "composes_with", 16),
+    ("roblox-game", "roblox-studio-workflow", "composes_with", 16),
+    ("roblox-game", "audio-design", "composes_with", 16),
+    # Godot cluster
+    ("godot-pro-stack", "godot-gdscript", "composes_with", 22),
+    ("godot-pro-stack", "godot-3d-essentials", "composes_with", 20),
+    ("godot-pro-stack", "godot-audio", "composes_with", 18),
+    ("modular-3d-assets", "godot-pro-stack", "composes_with", 22),
+    # Video / Motion
+    ("remotion-video", "explainer-video", "composes_with", 25),
+    ("remotion-video", "motion-art-direction", "composes_with", 22),
+    ("remotion-video", "soundtrack", "composes_with", 18),
+    ("explainer-video", "motion-art-direction", "composes_with", 20),
+    # Frontend / Design / Slides
+    ("frontend-design-direction", "make-interfaces-feel-better", "composes_with", 25),
+    ("frontend-design-direction", "antislop", "composes_with", 22),
+    ("frontend-design-direction", "antislop-ui", "composes_with", 18),
+    ("slides", "antislop", "composes_with", 20),
+    ("slides", "make-interfaces-feel-better", "composes_with", 18),
+    # Backend / API / Security
+    ("api-design", "security-review", "composes_with", 22),
+    ("api-design", "code-review", "composes_with", 18),
+    ("api-design", "backend-patterns", "composes_with", 20),
+    # Audio
+    ("audio-design", "soundtrack", "composes_with", 18),
+    # Supersedes (prune inferior duplicates)
+    ("manim", "manim-video", "supersedes", 35),
+    ("remotion-video", "remotion-video-creation", "supersedes", 35),
+    ("godot-gdscript", "godot-patterns", "supersedes", 20),
+    ("godot-gdscript-headless-testing", "godot-testing", "supersedes", 20),
+]
+
+CURATED_CARDS: dict[str, str] = {
+    "karpathy-guidelines": "Disciplina cirurgica: explicite premissas; escreva o minimo de codigo sem abstracoes especulativas; mexa apenas no necessario; defina criterio verificavel e rode o teste.",
+    "verification-before-completion": "Prova real obrigatoria antes de concluir: identifique o comando verificador, execute por completo, leia toda a saida/exit code e so declare sucesso com evidencia fresca.",
+    "code-review": "Revisao em 2 eixos: aderencia aos padroes do projeto + fidelidade total aos requisitos/edge cases; reporte severidade e corrija bugs reais antes de entregar.",
+    "agent-self-evaluation": "Autoavaliacao antes da entrega em 5 eixos (correcao, completude, simplicidade, verificacao, aderencia ao pedido); corrija qualquer eixo <= 3 antes de responder.",
+    "frontend-design-direction": "Direcao visual autoral: hierarquia tipografica clara, paleta intencional sem gradientes genericos de IA, espacamento consistente, contraste acessivel e responsividade real.",
+    "make-interfaces-feel-better": "Polimento de UI: estados hover/focus/active/disabled/empty, areas de clique generosas, transicoes rapidas (150-250ms), alinhamento optico e zero overflow.",
+    "antislop": "Zero slop visual ou textual: sem copy corporativo generico, sem cards/icones decorativos inuteis, contraste legivel e layout limpo mobile-first.",
+    "slides": "Deck HTML interativo: 1 ideia por slide, navegacao teclado/botoes, zero overflow vertical/horizontal, tipografia grande e diagramas/graficos claros.",
+    "audio-design": "Audio tecnico: mixagem sem clipping (gain/limiter), envelopes ADSR limpos, variacao dinamica, controles play/stop confiaveis e zero dependencias externas quebradas.",
+}
 
 
 def unescape_yaml_string(val: str) -> str:
@@ -1007,6 +1106,119 @@ def render_markdown(items: list[dict], agents: list[dict], mcps: list[dict], rul
     return "\n".join(lines)
 
 
+def extract_micro_card(name: str, body: str, description: str) -> tuple[str, int]:
+    lines = body.splitlines()
+    line_count = len(lines)
+    if name in CURATED_CARDS:
+        return CURATED_CARDS[name], line_count
+
+    bullets: list[str] = []
+    in_code = False
+    skip_section = False
+    for raw in lines:
+        s = raw.strip()
+        if s.startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code or not s:
+            continue
+        if s.startswith("#"):
+            hdr = s.lstrip("# ").lower()
+            skip_section = any(k in hdr for k in ("when to use", "overview", "red flags", "anti-patterns", "example"))
+            continue
+        if skip_section:
+            continue
+        if s.startswith(("- ", "* ", "1. ", "2. ", "3. ", "4. ", "5. ")):
+            cleaned = re.sub(r"\s+", " ", s.lstrip("-*0123456789. ")).strip()
+            if 12 <= len(cleaned) <= 130 and not cleaned.startswith("http"):
+                bullets.append(cleaned)
+        if len(bullets) >= 4:
+            break
+    if bullets:
+        card = f"{description[:140]} | Regras: " + "; ".join(bullets[:4])
+    else:
+        card = description[:260]
+    return card[:420], line_count
+
+
+def build_skill_graph(items: list[dict], agents: list[dict], mcps: list[dict]) -> dict:
+    # Deduplicate preferring non-command skill entries
+    by_name: dict[str, dict] = {}
+    for item in items:
+        name = item["name"]
+        if name not in by_name or (by_name[name]["kind"] == "command" and item["kind"] != "command"):
+            by_name[name] = item
+
+    known_names = set(by_name.keys())
+    nodes: dict[str, dict] = {}
+    edges_map: dict[tuple[str, str, str], int] = {}
+
+    slash_ref_re = re.compile(r"(?<![A-Za-z0-9_/-])/([a-z][a-z0-9-]{2,36})\b")
+
+    for name, item in sorted(by_name.items()):
+        p = Path(item["path"])
+        body = ""
+        if p.exists():
+            try:
+                _, body = parse_frontmatter(p.read_text(encoding="utf-8", errors="ignore"))
+            except Exception:
+                body = ""
+        card, line_count = extract_micro_card(name, body, item["description"])
+
+        if name in CARD_MODE_SKILLS:
+            read_mode = "card"
+        elif name in FULL_MODE_SKILLS:
+            read_mode = "full"
+        else:
+            read_mode = "card" if line_count <= 130 else "full"
+
+        nodes[name] = {
+            "name": name,
+            "kind": item["kind"],
+            "source": item["source"],
+            "category": item["category"],
+            "path": item["path"],
+            "description": item["description"],
+            "manual_only": bool(item.get("manual_only")),
+            "read_mode": read_mode,
+            "line_count": line_count,
+            "card": card,
+        }
+
+        # Extract cross-skill references from markdown body
+        refs = set(slash_ref_re.findall(body))
+        for ref in refs:
+            if ref in known_names and ref != name and ref not in ("master-router", "graphify"):
+                key = (name, ref, "references")
+                edges_map[key] = max(edges_map.get(key, 0), 12)
+
+    # Add curated high-signal edges
+    for src, dst, etype, weight in CURATED_EDGES:
+        if src in nodes and dst in nodes:
+            edges_map[(src, dst, etype)] = max(edges_map.get((src, dst, etype), 0), weight)
+
+    edges = [
+        {"from": src, "to": dst, "type": etype, "weight": weight}
+        for (src, dst, etype), weight in sorted(edges_map.items())
+    ]
+
+    return {
+        "generated_at": "2026-12-08",
+        "counts": {
+            "nodes": len(nodes),
+            "edges": len(edges),
+            "card_mode": sum(1 for n in nodes.values() if n["read_mode"] == "card"),
+            "full_mode": sum(1 for n in nodes.values() if n["read_mode"] == "full"),
+            "agents": len(agents),
+            "mcp_servers": len(mcps),
+        },
+        "nodes": nodes,
+        "edges": edges,
+        "agents": agents,
+        "mcp_servers": mcps,
+    }
+
+
 def main() -> None:
     CATALOG_DIR.mkdir(parents=True, exist_ok=True)
     items, agents, mcps, rules = collect_all()
@@ -1019,7 +1231,7 @@ def main() -> None:
         rules_by_stack[r["stack"]].append(r["file"])
 
     index_payload = {
-        "generated_at": "2026-12-07",
+        "generated_at": "2026-12-08",
         "catalog_markdown": str(OUTPUT_MD),
         "counts": {
             "total_invocable": len(items),
@@ -1038,10 +1250,14 @@ def main() -> None:
     }
     OUTPUT_JSON.write_text(json.dumps(index_payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
+    graph_payload = build_skill_graph(items, agents, mcps)
+    OUTPUT_GRAPH.write_text(json.dumps(graph_payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
     print(
         json.dumps(
             {
                 "counts": index_payload["counts"],
+                "graph": graph_payload["counts"],
                 "empty_item_descriptions": [i["path"] for i in items if not i["description"] or i["description"] == "Sem descricao no arquivo."],
                 "empty_agent_descriptions": [a["path"] for a in agents if not a["description"] or a["description"] == "Sem descricao no arquivo."],
                 "escaped_quote_glitches": [i["name"] for i in items if '\\"' in i["description"]],

@@ -8,6 +8,7 @@ import unicodedata
 from pathlib import Path
 
 INDEX_PATH = Path(r"C:\Users\arthu\Documents\.AI_skills_guide\catalogo\CATALOGO_INDEX.json")
+GRAPH_PATH = Path(r"C:\Users\arthu\Documents\.AI_skills_guide\catalogo\SKILL_GRAPH.json")
 
 STOPWORDS = {
     "a", "o", "e", "de", "do", "da", "dos", "das", "em", "no", "na", "nos", "nas",
@@ -18,88 +19,195 @@ STOPWORDS = {
 }
 
 DOMAIN_SIGNALS: list[tuple[str, list[str], list[str], list[str]]] = [
-    # (label, keywords, boosted_skills, boosted_agents)
+    # (label, keywords_pt_and_en, boosted_skills, boosted_agents)
     (
         "add-item",
-        ["add-coisa-top", "instalar skill", "baixar skill", "adicionar skill", "novo repo", "nova ferramenta", "instalar plugin", "colocar no catalogo"],
+        [
+            "add-coisa-top", "instalar skill", "baixar skill", "adicionar skill", "novo repo",
+            "nova ferramenta", "instalar plugin", "colocar no catalogo", "adicionar ferramenta",
+            "install skill", "add skill", "install plugin", "add tool", "add mcp", "register tool",
+            "ingest repo", "add to catalog",
+        ],
         ["add-coisa-top"],
         [],
     ),
     (
         "modular-3d",
-        ["rua", "ruas", "predio", "predios", "cidade", "npc", "npcs", "modelo 3d", "modelos 3d", "cenario 3d", "obra", "construindo", "construcao", "veiculo", "arvore", "modular 3d", "godot models base"],
+        [
+            "rua", "ruas", "predio", "predios", "cidade", "npc", "npcs", "modelo 3d", "modelos 3d",
+            "cenario 3d", "obra", "construindo", "construcao", "veiculo", "veiculos", "arvore",
+            "modular 3d", "godot models base", "3d city", "3d building", "3d buildings", "3d road",
+            "modular assets", "3d props", "street props", "3d town", "lowpoly city",
+        ],
         ["modular-3d-assets"],
         [],
     ),
     (
         "godot-pro",
-        ["terrain3d", "godot_voxel", "voxel", "jolt", "effekseer", "material-maker", "material maker", "gdextension"],
+        [
+            "terrain3d", "godot_voxel", "voxel", "jolt", "effekseer", "material-maker",
+            "material maker", "gdextension", "godot terrain", "godot voxel",
+        ],
         ["godot-pro-stack", "router"],
         [],
     ),
     (
         "godot",
-        ["godot", "gdscript", "tilemap", "characterbody", "shader godot", "tscn", "gdshader"],
-        ["router", "godot-gdscript", "godot-nodes-scenes", "godot-3d-essentials"],
+        [
+            "godot", "godot 4", "gdscript", "tilemap", "characterbody", "characterbody3d",
+            "characterbody2d", "shader godot", "tscn", "gdshader", "node3d", "control node",
+        ],
+        ["router", "godot-gdscript", "godot-nodes-scenes", "godot-3d-essentials", "godot-audio"],
         [],
     ),
     (
         "cpp-gamedev",
-        ["bgfx", "recast", "detour", "ozz-animation", "ozz", "meshoptimizer", "fastnoiselite", "joltphysics", "engine c++", "game engine c++"],
+        [
+            "bgfx", "recast", "detour", "ozz-animation", "ozz", "meshoptimizer", "fastnoiselite",
+            "joltphysics", "engine c++", "game engine c++", "c++ game", "cpp game", "native engine",
+        ],
         ["cpp-gamedev-stack", "cpp-coding-standards", "cpp-testing"],
         [],
     ),
     (
         "roblox",
-        ["roblox", "luau", "datastore", "remoteevent", "roblox studio", "obby", "tycoon", "simulator"],
-        ["roblox-game"],
+        [
+            "roblox", "luau", "datastore", "datastores", "remoteevent", "remotefunction",
+            "roblox studio", "obby", "tycoon", "simulator", "starterplayer", "replicatedstorage",
+            "serverscriptservice", "roblox game", "jogo roblox", "jogo no roblox", "script roblox",
+            "roblox ui", "roblox physics", "roblox character",
+        ],
+        [
+            "roblox-game", "roblox-luau", "roblox-networking", "roblox-datastores",
+            "roblox-ui", "roblox-physics", "roblox-characters",
+        ],
+        [],
+    ),
+    (
+        "fps-shooter",
+        [
+            "fps", "shooter", "primeira pessoa", "1a pessoa", "first person", "first-person",
+            "doom", "quake", "wolfenstein", "raycast", "raycaster", "raycasting", "tiro",
+            "jogo de tiro", "arma", "weapon", "hitscan", "crosshair", "mira",
+        ],
+        ["fps-shooter", "game-feel", "audio-design", "game-ui-ux"],
         [],
     ),
     (
         "gamedev",
-        ["jogo", "game", "unity", "unreal", "phaser", "pixijs", "threejs", "three.js", "bevy", "pygame", "love2d", "defold", "ebitengine", "platformer", "roguelike", "rpg", "fps", "game jam", "steam", "itch"],
-        ["router"],
+        [
+            "jogo", "joguinho", "game", "minigame", "mini-game", "mini game", "unity", "unreal",
+            "phaser", "pixijs", "threejs", "three.js", "bevy", "pygame", "love2d", "defold",
+            "ebitengine", "platformer", "plataforma", "roguelike", "rpg", "game jam", "steam",
+            "itch", "arcade", "puzzle", "tower defense", "card game", "visual novel", "survival",
+            "canvas game", "browser game", "jogo no navegador", "gamedev", "game dev",
+        ],
+        ["router", "game-feel", "game-ui-ux"],
+        [],
+    ),
+    (
+        "audio-sound",
+        [
+            "som", "sons", "audio", "trilha", "trilhas", "musica", "musicas", "efeito sonoro",
+            "efeitos sonoros", "sfx", "soundtrack", "sound design", "web audio", "synthesizer",
+            "sintetizador", "bgm", "ambient sound", "ambiente", "orquestra", "orchestra",
+            "suspense", "frenetico", "natureza", "sound effect", "sound effects", "music",
+            "mixer", "loudness", "wav", "mp3 audio", "procedural audio",
+        ],
+        ["audio-design", "soundtrack"],
+        [],
+    ),
+    (
+        "slides-presentation",
+        [
+            "apresentacao", "apresentacao interativa", "slides", "slide", "deck", "pitch deck",
+            "powerpoint", "pptx", "keynote", "presentation", "slide deck", "talk slides",
+        ],
+        ["slides", "antislop", "make-interfaces-feel-better"],
         [],
     ),
     (
         "animation-reels",
-        ["zach-d-films", "zach-3d-films", "stick-figure", "map-route", "breakdown", "kurzgesagt", "low-poly", "minecraft", "dan-koe", "reel", "reels", "shorts", "tiktok", "video explicativo"],
+        [
+            "zach-d-films", "zach-3d-films", "stick-figure", "map-route", "breakdown",
+            "kurzgesagt", "low-poly", "minecraft", "dan-koe", "reel", "reels", "shorts",
+            "tiktok", "video explicativo", "short video", "short-form", "youtube shorts",
+        ],
         ["zach-d-films", "stick-figure", "short-form-video", "explainer-video"],
         [],
     ),
     (
         "motion-video",
-        ["manim", "remotion", "gsap", "lottie", "lower-thirds", "kinetic typography", "audiogram", "talking-head", "motion graphics", "video", "animacao", "animação", "after effects", "infografico", "chart-animation"],
-        ["explainer-video", "motion-art-direction", "gsap-web", "manim", "remotion-video"],
+        [
+            "manim", "remotion", "gsap", "lottie", "lower-thirds", "kinetic typography",
+            "audiogram", "talking-head", "motion graphics", "video", "animacao", "animation",
+            "after effects", "infografico", "infographic", "chart-animation", "promo video",
+            "product demo", "explainer", "video de apresentacao", "launch video", "mp4", "webm",
+        ],
+        ["explainer-video", "motion-art-direction", "remotion-video", "manim"],
         [],
     ),
     (
-        "design-figma-canva",
-        ["figma", "canva", "design system", "ui", "ux", "interface", "landing page", "frontend", "react", "next", "nextjs", "vue", "nuxt", "tailwind", "css", "flutter"],
-        ["frontend-design-direction", "make-interfaces-feel-better", "react-patterns", "figma-use", "canva-cli"],
+        "design-frontend-web",
+        [
+            "site", "website", "landing page", "landing", "pagina web", "webpage", "web page",
+            "portfolio", "homepage", "home page", "dashboard", "painel", "figma", "canva",
+            "design system", "ui", "ux", "interface", "frontend", "front-end", "react", "next",
+            "nextjs", "vue", "nuxt", "tailwind", "css", "html", "responsive", "responsivo",
+            "redesign", "polimento", "polish", "frutiger aero", "glassmorphism",
+        ],
+        ["frontend-design-direction", "make-interfaces-feel-better", "antislop", "react-patterns"],
         ["a11y-architect"],
     ),
     (
+        "mobile-app",
+        [
+            "app", "aplicativo", "web app", "webapp", "mobile app", "flutter", "react native",
+            "swiftui", "ios app", "android app", "pwa", "calculadora", "calculator", "banco",
+            "banking app", "todo app", "saas",
+        ],
+        ["frontend-design-direction", "make-interfaces-feel-better", "test-driven-development"],
+        [],
+    ),
+    (
         "planning-scope",
-        ["plano", "planejar", "escopo", "prd", "arquitetura", "roadmap", "blueprint", "ideia", "brainstorm", "decisao", "tradeoff"],
+        [
+            "plano", "planejar", "planejamento", "escopo", "prd", "arquitetura", "architecture",
+            "roadmap", "blueprint", "ideia", "brainstorm", "brainstorming", "decisao", "decision",
+            "tradeoff", "trade-off", "spec", "specification", "design doc", "plan",
+        ],
         ["brainstorming", "plan-prd", "plan", "blueprint", "council"],
         ["architect", "code-architect"],
     ),
     (
         "debug-fix",
-        ["bug", "erro", "quebrou", "falha", "crash", "exception", "stacktrace", "debug", "consertar", "corrigir", "nao funciona", "build fail"],
+        [
+            "bug", "erro", "error", "quebrou", "broken", "falha", "fail", "failing", "crash",
+            "exception", "stacktrace", "debug", "diagnose", "diagnosticar", "consertar",
+            "corrigir", "fix", "nao funciona", "not working", "build fail", "regression",
+        ],
         ["systematic-debugging", "build-fix", "orch-fix-defect"],
         ["build-error-resolver"],
     ),
     (
         "security-review",
-        ["seguranca", "security", "owasp", "auth", "autenticacao", "jwt", "vulnerabilidade", "auditoria", "code review", "revisar pr", "revisao"],
-        ["security-review", "security-scan", "code-review", "review-pr"],
+        [
+            "seguranca", "security", "owasp", "auth", "autenticacao", "authentication", "jwt",
+            "oauth", "vulnerabilidade", "vulnerability", "auditoria", "audit", "pentest",
+            "code review", "revisar pr", "revisao", "hardening", "csrf", "xss", "sql injection",
+        ],
+        ["security-review", "security-audit", "code-review", "review-pr"],
         ["code-reviewer", "security-reviewer"],
     ),
     (
         "backend-data",
-        ["api", "rest", "backend", "postgres", "postgresql", "mysql", "redis", "prisma", "django", "fastapi", "nestjs", "springboot", "docker", "kubernetes", "terraform", "deploy", "ci/cd"],
+        [
+            "api", "rest", "graphql", "endpoint", "backend", "back-end", "server", "servidor",
+            "postgres", "postgresql", "mysql", "sqlite", "redis", "prisma", "django", "fastapi",
+            "express", "nestjs", "springboot", "docker", "kubernetes", "terraform", "deploy",
+            "ci/cd", "pytest", "microservice", "microservico", "webhook", "conversor", "converter",
+            "youtube", "yt-dlp", "database", "banco de dados",
+        ],
         ["backend-patterns", "api-design", "postgres-patterns", "docker-patterns"],
         ["architect"],
     ),
@@ -135,10 +243,19 @@ def has_phrase(text: str, phrase: str) -> bool:
     return re.search(rf"(?<![a-z0-9]){re.escape(p)}(?![a-z0-9])", text) is not None
 
 
+TIER2_REQUIRED_MARKERS = [
+    "api", "rest", "endpoint", "jwt", "auth", "autenticacao", "banco", "postgres", "mysql",
+    "fastapi", "django", "react", "nextjs", "godot", "unity", "unreal", "roblox", "shooter",
+    "jogo", "game", "video", "remotion", "manim", "docker", "kubernetes", "refatorar", "refactor",
+    "bug", "erro", "debug", "testes", "pytest", "tdd", "seguranca", "security",
+]
+
+
 def detect_tier(query: str) -> tuple[int, str]:
     q = normalize(query)
     t3_hits = [m for m in TIER3_MARKERS if has_phrase(q, m)]
     t1_hits = [m for m in TIER1_MARKERS if has_phrase(q, m)]
+    t2_hits = [m for m in TIER2_REQUIRED_MARKERS if has_phrase(q, m)]
     word_count = len(q.split())
 
     if len(t3_hits) >= 1 or word_count >= 28:
@@ -146,6 +263,8 @@ def detect_tier(query: str) -> tuple[int, str]:
         return 3, reason
     if t1_hits and word_count <= 14:
         return 1, f"sinais={','.join(t1_hits[:2])}"
+    if word_count <= 12 and not t2_hits:
+        return 1, f"pedido curto ({word_count} palavras)"
     return 2, "escopo padrao/medio"
 
 
@@ -165,14 +284,24 @@ def detect_workspace_graphify(cwd: Path | None) -> str:
     return "OPCIONAL -> recomendar '/graphify .' apenas se o projeto crescer (NUNCA acionar sozinho)"
 
 
+GENERIC_NAME_PARTS = {
+    "build", "create", "make", "skill", "skills", "security", "patterns", "testing",
+    "review", "design", "video", "game", "app", "web", "code", "agent", "ops",
+    "workflow", "guide", "audit", "check", "fix", "helper", "tool", "tools",
+}
+
+
 def score_entries(
     query: str,
     data: dict,
     category_filter: str | None = None,
-    top_n: int = 10,
+    top_n: int = 0,
+    min_score: int = 28,
 ) -> dict:
-    q_norm = normalize(query)
-    q_tokens = set(tokenize(query))
+    # Strip references to master-router itself so 'router' never falsely triggers GameDev /router
+    clean_query = re.sub(r"/?master[-_\s]?router", " ", query, flags=re.IGNORECASE)
+    q_norm = normalize(clean_query)
+    q_tokens = set(tokenize(clean_query))
 
     matched_domains: list[str] = []
     boosted_skills: dict[str, int] = {}
@@ -191,16 +320,13 @@ def score_entries(
             for a in ags:
                 boosted_agents[a] = max(boosted_agents.get(a, 0), 30 + hits * 10)
 
-    # Always-relevant core process skills by tier
+    # Always-relevant core process skills by tier (lean by default)
     if tier == 1:
         core_pipeline = ["karpathy-guidelines", "verification-before-completion"]
     elif tier == 2:
         core_pipeline = [
             "karpathy-guidelines",
-            "plan",
-            "test-driven-development",
             "code-review",
-            "agent-self-evaluation",
             "verification-before-completion",
         ]
     else:
@@ -234,6 +360,8 @@ def score_entries(
             continue
         if name_norm == "graphify":
             continue
+        if name_norm == "router" and not ({"gamedev", "godot", "godot-pro", "fps-shooter"} & set(matched_domains)):
+            continue
         if entry.get("manual_only") and name_norm not in q_norm:
             continue
 
@@ -247,8 +375,8 @@ def score_entries(
             score += 80
         else:
             name_parts = set(re.split(r"[-_]", name_norm))
-            overlap_name = q_tokens & name_parts
-            score += len(overlap_name) * 18
+            specific_overlap = (q_tokens & name_parts) - GENERIC_NAME_PARTS
+            score += len(specific_overlap) * 20
 
         desc_tokens = set(tokenize(entry["description"]))
         overlap_desc = q_tokens & desc_tokens
@@ -261,34 +389,84 @@ def score_entries(
             score -= 25
         if entry["source"] == "ecc" and name in ("godot-patterns", "godot-testing") and "godot" in matched_domains:
             score -= 15
-        if name.startswith("roblox-") and name != "roblox-game" and "roblox" in matched_domains:
-            score -= 10
         if entry["kind"] == "command" and entry["source"] == "ecc":
             score -= 2  # prefer skill playbook over duplicate command unless directly named
 
         if score > 0:
             scored_skills.append((score, entry))
 
-    scored_skills.sort(key=lambda x: (-x[0], x[1]["name"]))
-    top_skills: list[dict] = []
+    # Graph 1-hop expansion + supersedes pruning when SKILL_GRAPH.json is present
+    graph_nodes: dict[str, dict] = {}
+    graph_edges: list[dict] = []
+    if GRAPH_PATH.exists():
+        gdata = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
+        graph_nodes = gdata.get("nodes", {})
+        graph_edges = gdata.get("edges", [])
+
+    score_map: dict[str, int] = {}
+    entry_map: dict[str, dict] = {}
     for sc, entry in scored_skills:
-        if entry["name"] in seen_names:
+        nm = entry["name"]
+        if nm not in score_map or sc > score_map[nm]:
+            score_map[nm] = sc
+            entry_map[nm] = entry
+
+    # Expand 1 hop from top 5 anchors via graph edges (full domain cluster potency)
+    anchors = [nm for nm, sc in sorted(score_map.items(), key=lambda x: -x[1])[:5] if sc >= min_score]
+    superseded: set[str] = set()
+    graph_added: dict[str, str] = {}
+    for edge in graph_edges:
+        src, dst, etype, weight = edge["from"], edge["to"], edge["type"], edge["weight"]
+        if src in anchors:
+            if etype == "supersedes":
+                superseded.add(dst)
+            elif etype in ("composes_with", "references") and dst in graph_nodes:
+                if graph_nodes[dst].get("manual_only") and normalize(dst) not in q_norm:
+                    continue
+                if dst == "router" and not ({"gamedev", "godot", "godot-pro", "fps-shooter"} & set(matched_domains)):
+                    continue
+                boost = weight if etype == "composes_with" else max(weight // 2, 4)
+                if dst not in score_map:
+                    score_map[dst] = boost
+                    entry_map[dst] = graph_nodes[dst]
+                    graph_added[dst] = f"{src}->{etype}"
+                else:
+                    score_map[dst] += boost
+
+    for sname in superseded:
+        if sname in score_map:
+            score_map[sname] -= 40
+
+    ranked = sorted(
+        ((sc, entry_map[nm]) for nm, sc in score_map.items() if sc >= min_score),
+        key=lambda x: (-x[0], x[1]["name"]),
+    )
+
+    max_results = top_n if top_n > 0 else 18
+    top_skills: list[dict] = []
+    for sc, entry in ranked:
+        nm = entry["name"]
+        if nm in seen_names or nm in core_pipeline:
             continue
-        seen_names.add(entry["name"])
+        seen_names.add(nm)
+        gnode = graph_nodes.get(nm, {})
         top_skills.append(
             {
-                "name": entry["name"],
+                "name": nm,
                 "score": sc,
                 "source": entry["source"],
                 "kind": entry["kind"],
                 "category": entry["category"],
                 "path": entry["path"],
+                "read_mode": gnode.get("read_mode", "full"),
+                "card": gnode.get("card", entry.get("description", "")[:260]),
+                "via_graph": graph_added.get(nm, ""),
             }
         )
-        if len(top_skills) >= top_n:
+        if len(top_skills) >= max_results:
             break
 
-    # Resolve core pipeline paths
+    # Resolve core pipeline paths + cards
     by_name: dict[str, dict] = {}
     for entry in data["entries"]:
         if entry["name"] not in by_name or entry["kind"] != "command":
@@ -297,8 +475,15 @@ def score_entries(
     pipeline_resolved = []
     for pname in core_pipeline:
         if pname in by_name:
+            gnode = graph_nodes.get(pname, {})
             pipeline_resolved.append(
-                {"name": pname, "source": by_name[pname]["source"], "path": by_name[pname]["path"]}
+                {
+                    "name": pname,
+                    "source": by_name[pname]["source"],
+                    "path": by_name[pname]["path"],
+                    "read_mode": gnode.get("read_mode", "card"),
+                    "card": gnode.get("card", by_name[pname].get("description", "")[:240]),
+                }
             )
 
     # Score agents
@@ -343,7 +528,8 @@ def main() -> None:
     parser.add_argument("query", help="User task description")
     parser.add_argument("--cwd", default="", help="Optional active workspace path to check graphify-out/graph.json")
     parser.add_argument("--category", default=None, help="Optional category substring filter")
-    parser.add_argument("--top", type=int, default=8, help="Max domain skills to return")
+    parser.add_argument("--top", type=int, default=0, help="Max domain skills (0 = all relevant above min-score, up to 18)")
+    parser.add_argument("--min-score", type=int, default=28, help="Minimum score threshold to avoid false positives")
     parser.add_argument("--json", action="store_true", help="Emit JSON output")
     args = parser.parse_args()
 
@@ -352,7 +538,7 @@ def main() -> None:
         sys.exit(1)
 
     data = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
-    result = score_entries(args.query, data, category_filter=args.category, top_n=args.top)
+    result = score_entries(args.query, data, category_filter=args.category, top_n=args.top, min_score=args.min_score)
     result["graphify_status"] = detect_workspace_graphify(Path(args.cwd) if args.cwd else None)
 
     if args.json:
@@ -364,13 +550,20 @@ def main() -> None:
     print(f"GRAPHIFY: {result['graphify_status']}")
     print("CORE_PIPELINE:")
     for item in result["core_pipeline"]:
-        print(f"  - /{item['name']} ({item['source']}) -> {item['path']}")
+        if item["read_mode"] == "card":
+            print(f"  - /{item['name']} [card]: {item['card']}")
+        else:
+            print(f"  - /{item['name']} [full-read] -> {item['path']}")
     print("DOMAIN_SKILLS:")
     for item in result["domain_skills"]:
-        print(f"  - /{item['name']} [{item['score']}] ({item['source']}) -> {item['path']}")
-    if result["agents"]:
+        via = f" via:{item['via_graph']}" if item.get("via_graph") else ""
+        if item["read_mode"] == "card":
+            print(f"  - /{item['name']} [{item['score']}|card{via}]: {item['card']}")
+        else:
+            print(f"  - /{item['name']} [{item['score']}|full-read{via}] -> {item['path']}")
+    if result["agents"] and result["tier"] >= 2:
         print("AGENTS:")
-        for ag in result["agents"]:
+        for ag in result["agents"][:2 if result["tier"] == 2 else 5]:
             print(f"  - {ag['name']} [{ag['score']}] -> {ag['path']}")
     if result["mcps"]:
         print("MCPS:")

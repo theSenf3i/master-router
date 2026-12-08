@@ -19,7 +19,8 @@ Skill de ingestao completa para adicionar novas skills, plugins, servidores MCP,
 - **Skills globais Antigravity:** `C:\Users\arthu\.gemini\config\skills\`
 - **Plugins Antigravity:** `C:\Users\arthu\.gemini\config\plugins\`
 - **MCP global Antigravity:** `C:\Users\arthu\.gemini\config\mcp_config.json`
-- **Script gerador do catalogo:** `C:\Users\arthu\Documents\.AI_skills_guide\catalogo\update_catalog.py`
+- **Script gerador do catalogo e grafo:** `C:\Users\arthu\Documents\.AI_skills_guide\catalogo\update_catalog.py`
+- **Grafo de skills (consumido pelo `/master-router`):** `C:\Users\arthu\Documents\.AI_skills_guide\catalogo\SKILL_GRAPH.json`
 - **Manifesto de fontes:** `C:\Users\arthu\Documents\.AI_skills_guide\manifests\installed-sources.json`
 - **Guia rapido (Desktop + copia no repo):** `C:\Users\arthu\Desktop\GUIA_SKILLS_COMANDOS.md` e `C:\Users\arthu\Documents\.AI_skills_guide\GUIA_SKILLS_COMANDOS.md`
 - **Antigravity CLI:** `C:\Users\arthu\AppData\Local\agy\bin\agy.exe`
@@ -61,15 +62,16 @@ Apos confirmacao:
    - Execute `graphify update .` dentro da pasta clonada para gerar o grafo AST local (`graphify-out/graph.json`) e economizar tokens.
    - Se fizer sentido para uso recorrente, crie ou atualize uma skill de referencia enxuta em `C:\Users\arthu\.gemini\config\skills\<nome>\SKILL.md` e espelhe em `C:\Users\arthu\Documents\.AI_skills_guide\skills\<nome>\`.
 
-### Etapa 4 — Atualizacao Obrigatoria da Documentacao
+### Etapa 4 — Atualizacao Obrigatoria da Documentacao e do Grafo
 
 1. Atualize `C:\Users\arthu\Documents\.AI_skills_guide\manifests\installed-sources.json` registrando nome, URL/origem, caminho local (se aplicavel) e comando de instalacao.
-2. Execute o gerador permanente do catalogo:
+2. Se o novo item tiver relacoes fortes de composicao ou substituicao com skills existentes (ex.: `composes_with` ou `supersedes`), adicione a aresta em `CURATED_EDGES` (e classifique em `CARD_MODE_SKILLS` ou `FULL_MODE_SKILLS` se necessario) dentro de `C:\Users\arthu\Documents\.AI_skills_guide\catalogo\update_catalog.py`.
+3. Execute o gerador permanente do catalogo e do grafo de skills:
    ```powershell
    py "C:\Users\arthu\Documents\.AI_skills_guide\catalogo\update_catalog.py"
    ```
-   Confirme na saida que `empty_item_descriptions` e `escaped_quote_glitches` estao vazios e que o novo item aparece no total.
-3. Atualize `C:\Users\arthu\Desktop\GUIA_SKILLS_COMANDOS.md` no padrao direto, expositivo, objetivo e sem emojis (explicando claramente o que cada comando/ferramenta faz) e sincronize a copia em `C:\Users\arthu\Documents\.AI_skills_guide\GUIA_SKILLS_COMANDOS.md`.
+   Confirme na saida que `empty_item_descriptions` e `escaped_quote_glitches` estao vazios, que o novo item aparece no total e que `graph.nodes` e `graph.edges` em `SKILL_GRAPH.json` foram regenerados com sucesso.
+4. Atualize `C:\Users\arthu\Desktop\GUIA_SKILLS_COMANDOS.md` no padrao direto, expositivo, objetivo e sem emojis (explicando claramente o que cada comando/ferramenta faz) e sincronize a copia em `C:\Users\arthu\Documents\.AI_skills_guide\GUIA_SKILLS_COMANDOS.md`.
 
 ### Etapa 5 — Commit e Push para `theSenf3i/my-skills`
 

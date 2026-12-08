@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07",
+  "generated_at": "2026-12-08",
   "catalog_markdown": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\catalogo\\CATALOGO_COMPLETO_SKILLS.md",
   "counts": {
     "total_invocable": 809,
@@ -1153,7 +1153,7 @@
       "name": "master-router",
       "kind": "skill",
       "source": "global",
-      "description": "Use at the start of any non-trivial request, multi-domain task, or when unsure which installed skills, commands, agents, or MCP servers to combine across Superpowers, ECC, Karpathy, GameDev, Roblox, Modular 3D Assets, Animation/Video, Figma, or Canva.",
+      "description": "Bilingual (PT-BR / EN) graph-powered master router for Antigravity. Extracts technical keywords from any non-trivial request, traverses SKILL_GRAPH.json with no artificial skill cap for maximum potency, applies inline [card] micro-rules to save tokens, and loads [full-read] technical skills only where deep guidance is needed.",
       "manual_only": false,
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\master-router\\SKILL.md",
