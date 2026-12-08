@@ -1,0 +1,402 @@
+# Guia de Skills e Comandos (Antigravity)
+
+Referencia direta e objetiva das skills e comandos instalados neste ambiente.
+
+Ultima atualizacao: 2026-12-07
+
+---
+
+## Como acionar skills no Antigravity
+
+- **Acionamento automatico:** descreva a tarefa normalmente. O agente verifica os metadados das skills instaladas e carrega a que corresponde ao pedido.
+- **Acionamento manual:** digite `/nome-da-skill` seguido do seu pedido no chat para forcar a execucao imediata daquela skill.
+
+---
+
+## 1. Superpowers (`v7.0.2`)
+
+- **Origem:** `https://github.com/obra/superpowers`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\plugins\superpowers`
+- **Objetivo:** impor disciplina de engenharia antes e durante a escrita de codigo (alinhamento, planejamento, testes primeiro, revisao e verificacao).
+
+### Fluxo padrao de uso
+
+```text
+/brainstorming -> /writing-plans -> /executing-plans (ou /subagent-driven-development)
+  -> /test-driven-development -> /verification-before-completion -> /finishing-a-development-branch
+```
+
+### Planejamento e execucao
+
+- **`/brainstorming`**
+  - **O que faz:** conduz uma conversa curta de perguntas e opcoes para definir requisitos, escopo e arquitetura antes de gerar codigo.
+  - **Exemplo:** `/brainstorming quero criar um sistema de inventario com slots e peso para meu jogo`
+
+- **`/writing-plans`**
+  - **O que faz:** converte os requisitos em um plano de implementacao detalhado, definindo arquivos, etapas e testes antes de editar o projeto.
+  - **Exemplo:** `/writing-plans monta o plano de implementacao para a tela de login com JWT`
+
+- **`/executing-plans`**
+  - **O que faz:** executa um plano de implementacao ja definido diretamente na sessao atual, seguindo as etapas em sequencia.
+  - **Exemplo:** `/executing-plans executa o plano de implementacao que definimos`
+
+- **`/subagent-driven-development`**
+  - **O que faz:** distribui tarefas independentes de um plano para subagentes e executa revisao em duas etapas (aderencia a especificacao e qualidade de codigo).
+  - **Exemplo:** `/subagent-driven-development executa as tarefas independentes do plano usando subagentes`
+
+- **`/dispatching-parallel-agents`**
+  - **O que faz:** dispara duas ou mais tarefas independentes ao mesmo tempo quando nao ha dependencia sequencial nem estado compartilhado entre elas.
+  - **Exemplo:** `/dispatching-parallel-agents investiga esses 3 erros em modulos separados ao mesmo tempo`
+
+### Qualidade, testes e debug
+
+- **`/test-driven-development`**
+  - **O que faz:** aplica o ciclo RED-GREEN-REFACTOR: escreve primeiro um teste que falha, implementa o minimo para passar e depois refatora.
+  - **Exemplo:** `/test-driven-development implementa o calculo de frete usando TDD`
+
+- **`/systematic-debugging`**
+  - **O que faz:** investiga bugs em 4 fases para encontrar a causa raiz antes de propor ou aplicar qualquer correcao.
+  - **Exemplo:** `/systematic-debugging o servidor cai com erro 500 quando o payload vem sem campo email`
+
+- **`/verification-before-completion`**
+  - **O que faz:** exige a execucao real de testes, builds ou comandos de validacao e a leitura da saida antes de declarar qualquer tarefa como concluida.
+  - **Exemplo:** `/verification-before-completion confere se todos os testes e o build estao passando de verdade`
+
+### Git, branches e revisao
+
+- **`/using-git-worktrees`**
+  - **O que faz:** cria uma worktree ou workspace Git isolado para desenvolver uma feature sem alterar a branch principal em uso.
+  - **Exemplo:** `/using-git-worktrees cria uma worktree isolada para trabalhar na feature de pagamentos`
+
+- **`/requesting-code-review`**
+  - **O que faz:** executa uma revisao tecnica das alteracoes feitas contra os requisitos antes de integrar ou abrir PR.
+  - **Exemplo:** `/requesting-code-review revisa minhas mudancas atuais antes de fechar a branch`
+
+- **`/receiving-code-review`**
+  - **O que faz:** avalia comentarios de revisao de codigo com criterio tecnico e verificacao antes de aplicar mudancas sugeridas.
+  - **Exemplo:** `/receiving-code-review analisa esses comentarios do PR e aplica apenas o que fizer sentido`
+
+- **`/finishing-a-development-branch`**
+  - **O que faz:** apos os testes passarem, apresenta e executa a decisao final da branch (merge local, criar PR, manter ou descartar) e limpa a worktree.
+  - **Exemplo:** `/finishing-a-development-branch tudo testado, prepara para integrar na main`
+
+### Meta e diagnostico
+
+- **`/using-superpowers`**
+  - **O que faz:** instrui o agente a verificar e carregar as skills aplicaveis logo no inicio da conversa antes de responder ou agir.
+  - **Exemplo:** `/using-superpowers siga as skills aplicaveis para esta tarefa`
+
+- **`/writing-skills`**
+  - **O que faz:** orienta a criacao, edicao e validacao de novos arquivos `SKILL.md` para padronizar fluxos recorrentes.
+  - **Exemplo:** `/writing-skills cria uma skill nova para padronizar meus deploys`
+
+- **`/diagnosing-superpowers`**
+  - **O que faz:** inspeciona o historico da sessao para identificar por que uma skill falhou, nao disparou ou desviou do plano.
+  - **Exemplo:** `/diagnosing-superpowers analisa o que deu errado nesta sessao`
+
+---
+
+## 2. Andrej Karpathy Skills (`v1.0.0`)
+
+- **Origem:** `https://github.com/multica-ai/andrej-karpathy-skills`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\plugins\andrej-karpathy-skills`
+- **Objetivo:** reduzir erros comuns de LLMs ao programar (excesso de abstracoes, mudancas fora do escopo e suposicoes silenciosas).
+
+- **`/karpathy-guidelines`**
+  - **O que faz:** aplica quatro diretrizes ao escrever, revisar ou refatorar codigo:
+    1. **Think Before Coding:** explicitar suposicoes, ambiguidades e tradeoffs antes de codar.
+    2. **Simplicity First:** escrever o minimo de codigo necessario, sem abstracoes ou configuracoes especulativas.
+    3. **Surgical Changes:** alterar apenas o necessario para o pedido, sem refatorar codigo ou comentarios vizinhos nao relacionados (removendo apenas imports/variaveis que a propria mudanca tornou orfaos).
+    4. **Goal-Driven Execution:** transformar tarefas em criterios verificaveis (testes/checagens) e iterar ate atender.
+  - **Exemplo:** `/karpathy-guidelines refatora a funcao de autenticacao sem alterar arquivos vizinhos`
+
+---
+
+## 3. I Have ADHD (`v0.5.0`)
+
+- **Instalacao:** `C:\Users\arthu\.gemini\config\plugins\i-have-adhd`
+- **Ativacao:** manual (`disable-model-invocation: true` — nao dispara sozinho; precisa ser chamado com `/i-have-adhd`).
+
+- **`/i-have-adhd`**
+  - **O que faz:** ativa um modo de resposta persistente para toda a sessao que formata a saida para facilitar foco e execucao imediata:
+    - Comeca direto com a proxima acao concreta (sem introducao, recap ou despedida).
+    - Numera etapas com uma acao objetiva por passo.
+    - Reafirma o estado atual entre turnos (ex.: passo atual de total).
+    - Fornece estimativas de tempo concretas e destaca claramente o que ja foi concluido.
+    - Suprime tangentes e limita listas visiveis a no maximo 5 itens por grupo.
+  - **Como desligar:** envie `stop adhd mode` ou `normal mode` no chat.
+  - **Exemplo:** `/i-have-adhd me ajuda a configurar o deploy desse projeto passo a passo`
+
+---
+
+## 4. Graphify (`v0.9.127`)
+
+- **Origem:** `https://github.com/Graphify-Labs/graphify`
+- **Skill:** `C:\Users\arthu\.gemini\config\skills\graphify\SKILL.md`
+- **CLI:** `C:\Users\arthu\.local\bin\graphify.exe`
+- **Objetivo:** transformar codigo, docs, PDFs, imagens e videos em um grafo de conhecimento persistente (`graphify-out/`) para consultar arquitetura e dependencias consumindo menos tokens.
+
+### Comandos no chat (via skill)
+
+- **`/graphify .`** (ou `/graphify <pasta>`)
+  - **O que faz:** analisa o diretorio alvo (AST local para codigo e extracao semantica para docs/midia) e gera `graphify-out/graph.json`, `GRAPH_REPORT.md` e `graph.html`.
+- **`/graphify <pasta> --update`**
+  - **O que faz:** reprocessa apenas os arquivos novos ou alterados desde a ultima geracao e atualiza o grafo existente.
+- **`/graphify <pasta> --mode deep`**
+  - **O que faz:** executa uma extracao mais profunda, gerando mais conexoes inferidas (`INFERRED`) entre conceitos e arquivos.
+- **`/graphify query "<pergunta>"`**
+  - **O que faz:** busca no grafo um subgrafo relevante para responder a uma pergunta sobre como algo funciona ou se conecta no projeto.
+- **`/graphify path "<origem>" "<destino>"`**
+  - **O que faz:** encontra e exibe o caminho mais curto entre dois conceitos, simbolos ou modulos no grafo.
+- **`/graphify explain "<conceito>"`**
+  - **O que faz:** explica um no ou componente especifico usando suas conexoes e localizacoes registradas no grafo.
+
+### Comandos no terminal (PowerShell / CMD)
+
+- **`graphify update .`**
+  - **O que faz:** atualiza o grafo localmente usando apenas AST (rapido e sem custo de API) apos alteracoes no codigo.
+- **`graphify def <nome>`**
+  - **O que faz:** mostra exatamente onde um simbolo (funcao, classe, variavel) esta definido com arquivo e linha.
+- **`graphify callers <nome>`**
+  - **O que faz:** lista quem chama uma funcao ou simbolo especifico, permitindo medir impacto antes de editar.
+- **`graphify callees <nome>`**
+  - **O que faz:** lista todas as funcoes ou simbolos chamados por um determinado simbolo.
+- **`graphify chain <origem> <destino>`**
+  - **O que faz:** mostra a cadeia de chamadas passo a passo de um ponto de origem ate um destino, com arquivo e linha por salto.
+- **`graphify outline <arquivo>`**
+  - **O que faz:** exibe o resumo dos simbolos de um arquivo com seus numeros de linha, evitando abrir o arquivo inteiro.
+- **`graphify antigravity install`**
+  - **O que faz:** instala dentro do projeto atual as regras e workflows do Graphify (`.agents/rules/graphify.md` e `.agents/workflows/graphify.md`) para o Antigravity consultar o grafo automaticamente.
+
+---
+
+## 5. Awesome GameDev Agent Skills (`80 skills`)
+
+- **Origem:** `https://github.com/gamedev-skills/awesome-gamedev-agent-skills`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\skills\` (instalado via `npx skills add gamedev-skills/awesome-gamedev-agent-skills -g -a antigravity -s '*' --copy -y`)
+- **Objetivo:** fornecer playbooks especializados para desenvolvimento de jogos em 12 engines, alem de disciplinas tecnicas, generos e workflows de publicacao.
+
+### Ponto de entrada principal
+
+- **`/router`**
+  - **O que faz:** detecta automaticamente a engine do projeto (por arquivos como `project.godot`, `Packages/manifest.json`, `.uproject`, etc.), classifica a tarefa e seleciona apenas as 2 ou 3 skills necessarias antes de gerar codigo.
+  - **Quando usar:** no inicio de qualquer tarefa de gamedev quando voce nao quiser escolher manualmente os nomes das skills especificas.
+  - **Exemplo:** `/router adiciona pulo duplo e coyote time no meu personagem 2D no Godot`
+
+### Skills por engine (chamada direta via `/nome-da-skill`)
+
+- **Godot 4.7 (`16 skills`):**
+  - **O que faz:** cobre GDScript (`/godot-gdscript`), estrutura de nos e cenas (`/godot-nodes-scenes`), sinais e grupos (`/godot-signals-groups`), movimentacao 2D (`/godot-2d-movement`), TileMap (`/godot-tilemap`), fisica (`/godot-physics`), UI Control (`/godot-ui-control`), animacao (`/godot-animation`), shaders (`/godot-shaders`), 3D (`/godot-3d-essentials`), Resources (`/godot-resources`), audio (`/godot-audio`), multiplayer (`/godot-multiplayer`), exportacao (`/godot-export`), C# no Godot (`/godot-csharp`) e testes headless (`/godot-gdscript-headless-testing`).
+
+- **Unity 6.3 LTS (`9 skills`):**
+  - **O que faz:** cobre C# (`/unity-csharp-scripting`), Input System (`/unity-input-system`), fisica 2D/3D (`/unity-physics`), animacao (`/unity-animation`), ScriptableObjects (`/unity-scriptableobjects`), Tilemap 2D (`/unity-tilemap-2d`), NavMesh (`/unity-navmesh`), pipeline de build (`/unity-build-pipeline`) e otimizacao de tamanho de build (`/unity-build-size`).
+
+- **Unreal Engine 5.8 (`6 skills`):**
+  - **O que faz:** cobre Blueprints (`/unreal-blueprints`), C++ gameplay (`/unreal-cpp-gameplay`), Enhanced Input (`/unreal-enhanced-input`), Behavior Trees/EQS/StateTree (`/unreal-behavior-trees`), Niagara (`/unreal-niagara`) e empacotamento (`/unreal-packaging`).
+
+- **Web Engines (`6 skills`):**
+  - **O que faz:** cobre Phaser 4 (`/phaser-core`, `/phaser-arcade-physics`), PixiJS v8 (`/pixijs-rendering`) e three.js r187 (`/threejs-scene-setup`, `/threejs-gltf-loading`, `/threejs-materials-lighting`).
+
+- **Outras Engines (`12 skills`):**
+  - **O que faz:** cobre Ebitengine (`/ebitengine-game`), Bevy (`/bevy-ecs`), pygame-ce (`/pygame-core`), LOVE 2D (`/love2d-core`), Defold (`/defold-core`) e Roblox (`/roblox-luau`, `/roblox-datastores`, `/roblox-ui`, `/roblox-networking`, `/roblox-characters`, `/roblox-physics`, `/roblox-studio-workflow`, `/roblox-simulator-economy`).
+
+### Disciplinas transversais (`15 skills`)
+
+- **`/create-game-assets`:** planeja, gera ou valida assets visuais (style guides, sprites, pixel art, tilesets, icones, texturas) com checagem de qualidade e licenca.
+- **`/game-ai` e `/ai-behavior-trees-utility-ai`:** projeta IA de inimigos/NPCs (FSM, steering, A*, Behavior Trees e Utility AI).
+- **`/game-feel`:** aplica juice mecanico (screen shake, hit-stop, tweens, squash and stretch, knockback).
+- **`/camera-systems`:** implementa e ajusta cameras (deadzone, look-ahead, orbita 3D, split-screen, correcao de jitter).
+- **`/input-systems`:** estrutura acoes de controle, deadzones de analogico, input buffer e remapeamento de teclas.
+- **`/physics-tuning`:** ajusta timestep fixo, colisoes e prevencao de tunneling.
+- **`/game-ui-ux`:** define layout responsivo de HUD e menus, ancoras, navegacao por controle e acessibilidade.
+- **`/dialogue-systems`:** constroi dialogos ramificados com Ink, Yarn Spinner ou grafo JSON.
+- **`/save-systems`:** implementa persistencia, serializacao, slots de save e versionamento.
+- **`/audio-design`:** organiza buses de audio, volume em decibeis, ducking e variacao de SFX.
+- **`/shader-programming`:** escreve e depura shaders visuais e efeitos de pos-processamento.
+- **`/procedural-gen`:** cria geracao procedural (ruido, dungeons, WFC, spawns com seed).
+- **`/level-design`:** estrutura pacing de fases, blockout, fluxo e legibilidade.
+- **`/performance-optimization`:** diagnostica gargalos de CPU/GPU, draw calls, GC e memoria.
+
+### Generos (`9 skills`)
+
+- **`/platformer`**, **`/roguelike`**, **`/rpg`**, **`/fps-shooter`**, **`/tower-defense`**, **`/card-game`**, **`/visual-novel`**, **`/survival-crafting`**, **`/puzzle`**
+  - **O que fazem:** aplicam padroes de arquitetura e mecanicas especificas de cada genero (ex.: coyote time no `/platformer`, combate e inventario no `/rpg`, geracao de runs no `/roguelike`).
+
+### Workflows de producao e publicacao (`5 skills`)
+
+- **`/prototype-fast`:** cria um prototipo rapido e descartavel para validar se uma mecanica e divertida.
+- **`/game-jam`:** organiza escopo, cortes de feature e checklist de entrega para game jams com prazo curto.
+- **`/game-docs`:** gera e mantem um GDD enxuto sincronizado com o codigo.
+- **`/itch-publish`:** empacota e publica builds no itch.io via `butler`.
+- **`/steam-publish`:** configura scripts `app_build`, depots e envio na Steam via `steamcmd`.
+
+### Gerenciamento pelo terminal (`npx skills`)
+
+- **`npx skills ls -g -a antigravity`:** lista as skills globais instaladas no Antigravity via `skills`.
+- **`npx skills update -g`:** atualiza todas as skills globais instaladas por esse gerenciador.
+
+---
+
+## 6. Everything Claude Code — ECC (`v2.2.3`)
+
+- **Origem:** `https://github.com/affaan-m/ECC`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\plugins\ecc`
+- **Conteudo instalado:** 328 skills + 99 comandos (convertidos para skills) + 23 regras por linguagem/stack (`common`, `typescript`, `python`, `golang`, `rust`, `cpp`, `csharp`, `java`, `kotlin`, `swift`, `dart`, `php`, `perl`, `ruby`, `react`, `react-native`, `vue`, `nuxt`, `angular`, `web`, `arkts`, `fsharp`).
+- **Referencia completa local:** `C:\Users\arthu\.gemini\config\plugins\ecc\COMMANDS-QUICK-REF.md`
+
+### Planejamento e orquestracao
+
+- **`/ecc-guide`:** responde duvidas sobre o proprio ECC lendo os arquivos instalados (qual skill ou comando usar para cada tarefa).
+- **`/plan`:** cria um plano tecnico de implementacao antes de editar codigo.
+- **`/plan-prd` / `/plan-canvas`:** gera PRD estruturado (`/plan-prd`) ou abre o plano em canvas visual interativo no navegador para revisao (`/plan-canvas`).
+- **`/orch-add-feature`:** orquestra a criacao de uma feature nova do zero (pesquisa, plano, TDD, revisao e commit).
+- **`/orch-change-feature`:** altera uma feature existente para um novo comportamento desejado, atualizando testes e implementacao.
+- **`/orch-fix-defect`:** reproduz um bug com teste que falha, corrige ate passar, revisa e prepara o commit.
+- **`/orch-refine-code`:** refatora estrutura preservando o comportamento atual com testes verdes antes e depois.
+- **`/orch-build-mvp` / `/orch-pipeline`:** conduz a construcao ponta a ponta de um MVP (`/orch-build-mvp`) ou encadeia fases completas de entrega (`/orch-pipeline`).
+- **`/multi-plan` / `/multi-execute` / `/multi-workflow`:** divide planejamento e execucao entre frentes paralelas (frontend, backend e workflows).
+
+### Revisao, qualidade e seguranca
+
+- **`/code-review`:** revisa alteracoes locais procurando bugs, regressao e violacoes de padrao antes do commit.
+- **`/review-pr`:** analisa um Pull Request completo (diff, riscos, cobertura e impacto).
+- **`/build-fix`:** diagnostica e corrige erros de compilacao/build iterativamente ate zerar falhas.
+- **`/refactor-clean`:** identifica e remove codigo morto, imports nao usados e duplicacoes seguras.
+- **`/quality-gate`:** executa verificacao de qualidade (lint, tipos, testes e regras) antes de concluir a entrega.
+- **`/verification-loop`:** roda um loop completo de verificacao pos-edicao para provar que tudo compila e passa.
+- **`/security-scan` / `/security-review`:** varre o projeto buscando credenciais expostas, dependencias vulneraveis e falhas de seguranca (autenticacao, input, APIs).
+- **`/test-coverage`:** analisa a cobertura de testes e aponta caminhos criticos sem cobertura.
+- **`/tdd-workflow`:** guia desenvolvimento orientado a testes (teste falhando -> codigo minimo -> refatoracao -> meta de cobertura).
+
+### Git, PRs e documentacao
+
+- **`/pr`:** prepara e abre Pull Request com resumo claro baseado no diff real.
+- **`/conventional-commit-review`:** revisa mudancas staged e gera mensagem no padrao Conventional Commits.
+- **`/update-docs` / `/update-codemaps`:** atualiza documentacao (`/update-docs`) e mapas de arquitetura do repositorio (`/update-codemaps`) conforme o codigo atual.
+
+### Sessao, memoria, aprendizado e custos
+
+- **`/save-session` / `/resume-session`:** salva o estado atual da sessao de trabalho e retoma o contexto depois sem perder decisoes.
+- **`/checkpoint`:** cria um ponto de verificacao seguro durante tarefas longas.
+- **`/strategic-compact`:** sugere o momento ideal para compactar o contexto entre fases da tarefa.
+- **`/learn` / `/learn-eval` / `/evolve`:** extrai padroes aprendidos da sessao (`/learn`), avalia qualidade (`/learn-eval`) e evolui habilidades/instintos (`/evolve`).
+- **`/instinct-status` / `/instinct-export` / `/instinct-import`:** consulta, exporta e importa instintos/padroes aprendidos entre ambientes.
+- **`/cost-report` / `/token-card`:** gera relatorio de consumo de tokens/custo (`/cost-report`) ou cartao de estatisticas de uso (`/token-card`).
+- **`/configure-ecc` / `/agent-sort`:** configura e organiza o ECC para o projeto atual, separando apenas o que o repositorio realmente precisa (`/agent-sort`).
+
+### Comandos especificos por linguagem/stack
+
+- **Python / FastAPI / Django:** `/python-review`, `/fastapi-review`, `/python-patterns`, `/python-testing`, `/django-patterns`, `/django-tdd`
+- **React / Vue / Frontend:** `/react-build`, `/react-review`, `/react-test`, `/vue-review`, `/frontend-patterns`, `/e2e-testing`
+- **Go / Rust / C++ / Kotlin / Flutter:** `/go-build`, `/go-review`, `/go-test`, `/rust-build`, `/rust-review`, `/rust-test`, `/cpp-build`, `/cpp-review`, `/cpp-test`, `/kotlin-build`, `/kotlin-review`, `/kotlin-test`, `/flutter-build`, `/flutter-review`, `/flutter-test`
+
+---
+
+## 7. Roblox Game (`roblox-game`)
+
+- **Origem:** `https://github.com/brockmartin/roblox-game-skill`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\skills\roblox-game` (instalado via `npx skills add brockmartin/roblox-game-skill -g -a antigravity --copy -y`)
+- **Objetivo:** skill completa para desenvolvimento de jogos no Roblox em Luau, com 16 arquivos de referencia, 7 templates de genero e 7 workflows guiados. Detecta automaticamente se ha servidor MCP do Roblox Studio conectado (modos Full, Standard ou Offline).
+
+- **`/roblox-game`**
+  - **O que faz:** atua como roteador central para tarefas no Roblox, carregando sob demanda a referencia, template ou workflow correspondente ao pedido:
+    - **Criar jogo por genero (`templates/` + `workflows/new-game.md`):** Simulator, Tycoon, Obby, RPG, Horror e Battle Royale, alem da estrutura base universal (`game-scaffold.md`).
+    - **Depurar e revisar codigo (`workflows/debug-loop.md`, `workflows/code-review.md`):** executa ciclo iterativo de correcao e revisao com nota de qualidade (A-F).
+    - **Auditoria de seguranca (`workflows/security-audit.md` + `references/security-hardening.md`):** valida RemoteEvents, controle de autoridade no servidor, rate limiting e protecao de economia/moeda.
+    - **Auditoria de performance (`workflows/performance-audit.md`):** analisa contagem de Parts, scripts, vazamentos de memoria (conexoes nao desconectadas) e trafego de rede.
+    - **Auditoria de monetizacao e publicacao (`workflows/monetization-audit.md`, `workflows/publish-checklist.md`):** revisa GamePasses, DevProducts (`ProcessReceipt`) e checklist de pre-lancamento.
+    - **Sistemas especificos (`references/`):** DataStore/ProfileService, combate, inventario, GUI, animacao/VFX, multiplayer, Rojo/ferramentas externas e testes.
+  - **Exemplos:**
+    - `/roblox-game cria a estrutura de um pet simulator com 3 zonas e DataStore seguro`
+    - `/roblox-game faz uma auditoria de seguranca nos meus RemoteEvents`
+    - `/roblox-game otimiza esse jogo para rodar bem no mobile`
+
+---
+
+## 8. Claude Animation Skills (`animation-skills`, 11 skills)
+
+- **Origem:** `https://github.com/artemnovitckii/claude-animation-skills`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\plugins\animation-skills`
+- **Objetivo:** gerar videos animados prontos para Reels/Shorts (1080x1920, 30 fps) via codigo (GSAP, three.js, HyperFrames, Playwright), com checagem de safe area. No Windows, `/zach-d-films` possui setup PowerShell (`kit\setup.ps1`) e requer `ffmpeg`, `Node.js` e `Python`.
+
+### Motores completos de explainer (com voz e legendas sincronizadas)
+
+- **`/zach-d-films`** e **`/zach-3d-films`:** cria shorts explicativos 3D em estilo cartoon "what if" usando three.js, com camera lenta, efeitos de impacto e legendas sincronizadas com narracao.
+- **`/stick-figure`:** cria explainer reels em estilo stick-figure 2D colorido com transicoes rapidas, legendas curtas e trilha/SFX gerados por codigo.
+
+### Skills rapidas por especificacao JSON
+
+- **`/map-route`:** gera mapa 3D minimalista com rota se desenhando, camera seguindo o trajeto, pin, contagem de ETA e cartao de destino.
+- **`/breakdown`:** cria vista explodida 3D desmontando camadas de um objeto com linhas indicadoras e rotulos.
+- **`/graph`:** anima grafico de linha minimalista com numero principal crescendo em sincronia com a curva.
+- **`/minimalistic-graphics`:** cria arte linear minimalista preto e branco com degraus animados e frase curta.
+- **`/dan-koe`:** gera arvore linear preto e branco ramificando escolhas passo a passo.
+- **`/kurzgesagt`:** cria cena vetorial flat espacial com planetas luminosos, estrelas e rotulos em escala.
+- **`/low-poly`:** renderiza cena 3D low-poly estilo PS1 com dithering, vertices tremidos e legendas curtas.
+- **`/minecraft`:** monta cena voxel bloco por bloco com texturas desenhadas em codigo.
+
+---
+
+## 9. iart.ai Motion & Video Skills (`19 pacotes / 56 skills`)
+
+- **Origem:** `https://www.iart.ai/skills` (`https://github.com/iart-ai/*`)
+- **Instalacao:** 18 plugins em `C:\Users\arthu\.gemini\config\plugins\` + 1 skill global (`generative-illustration`) em `C:\Users\arthu\.gemini\config\skills\generative-illustration`.
+- **Objetivo:** biblioteca modular de motion graphics, animacao web, video programatico, WebGL, Manim e gestao de projetos de motion design.
+
+### Video comercial, social e conteudo
+
+- **Anuncios (`ad-video-skills`):** `/ad-creative-video` (criativos A/B de anuncio), `/launch-video` (video de lancamento), `/testimonial-video` (depoimentos animados).
+- **Ecommerce (`ecommerce-video-skills`):** `/product-demo-video` (demo de produto), `/promo-video` (promocoes/precos), `/photo-slideshow` (slideshow animado a partir de fotos).
+- **Explainers (`explainer-video-skills`):** `/explainer-video`, `/diagram-animation`, `/isometric-animation`, `/whiteboard-animation`, `/wrapped-video` (retrospectiva anual).
+- **Dados e mapas (`data-animation-skills`, `map-animation-skills`):** `/chart-animation` (graficos precisos a partir de CSV), `/animated-infographic`, `/presentation-video`, `/map-animation`.
+- **TikTok, Reels e YouTube (`tiktok-video-skills`, `youtube-video-skills`, `b-roll-skills`, `talking-head-skills`, `text-message-video-skills`, `lower-thirds-skills`):** `/short-form-video`, `/caption-animation`, `/countdown-video`, `/lower-thirds` (WebM alpha/ProRes ou vertical), `/audiogram`, `/youtube-intro-outro`, `/talking-head`, `/talking-head-b-roll`, `/text-message-animation` (simulacao de chat WhatsApp/iMessage).
+
+### Motion design, Web, 3D, Manim e Freelance
+
+- **Fundamentos e motores (`motion-design-skills`, `javascript-animation-skills`, `kinetic-typography-skills`, `manim-skills`):** `/animation-principles`, `/motion-art-direction`, `/color-motion`, `/shot-composition`, `/beat-sync-editing`, `/logo-animation`, `/motion-background`, `/after-effects`, `/remotion-video`, `/javascript-animation`, `/soundtrack`, `/kinetic-typography`, `/manim` (equacoes e graficos estilo 3Blue1Brown).
+- **Web e WebGL (`web-animation-skills`, `webgl-animation-skills`, global):** `/gsap-web`, `/svg-animation`, `/lottie-animation`, `/micro-interaction`, `/page-transition-animation`, `/60fps-animation`, `/accessible-animation`, `/ascii-animation`, `/glassmorphism`, `/threejs-animation`, `/shader-glsl`, `/particle-system`, `/generative-illustration`.
+- **Gestao freelance (`freelance-motion-skills`):** `/creative-brief`, `/motion-pricing`, `/client-revisions`, `/brand-motion-guidelines`, `/video-delivery-specs`.
+
+---
+
+## 10. Stack Avancada de GameDev (`godot-pro-stack` e `cpp-gamedev-stack`)
+
+- **Bibliotecas clonadas localmente (`--depth 1`):** `C:\Users\arthu\Documents\gamedev-libs\` (`JoltPhysics`, `Terrain3D`, `Effekseer`, `godot_voxel`, `recastnavigation`, `material-maker`, `ozz-animation`, `meshoptimizer`, `FastNoiseLite`, `bgfx`).
+- **Skills globais criadas:** `C:\Users\arthu\.gemini\config\skills\godot-pro-stack\` e `C:\Users\arthu\.gemini\config\skills\cpp-gamedev-stack\`.
+
+- **`/godot-pro-stack`**
+  - **O que faz:** orienta integracao 3D avancada no Godot 4 com `Terrain3D` (terreno clipmap GDExtension), `godot_voxel` (mundos voxel/Transvoxel), `JoltPhysics` (fisica 3D), `Effekseer` (VFX `.efkefc`) e `Material Maker` (materiais PBR procedurais e shaders), consultando os repos locais com Graphify.
+- **`/cpp-gamedev-stack`**
+  - **O que faz:** orienta desenvolvimento nativo de engine/sistemas em C++ usando `JoltPhysics`, `recastnavigation` (Recast/Detour/Crowd), `ozz-animation` (SIMD/IK/`gltf2ozz`), `meshoptimizer` (cache/LOD/meshlets), `FastNoiseLite` e `bgfx` (DX/Vulkan/Metal/OpenGL + `shaderc`).
+
+---
+
+## 11. Antigravity CLI (`agy v1.5.25`)
+
+- **Executavel:** `C:\Users\arthu\AppData\Local\agy\bin\agy.exe`
+- **Objetivo:** operar sessoes, plugins, MCPs e configuracoes do Antigravity direto pelo terminal.
+
+- **`agy`**
+  - **O que faz:** inicia uma sessao interativa do Antigravity no terminal atual.
+- **`agy -p "<prompt>"`**
+  - **O que faz:** executa um unico prompt em modo nao interativo e imprime a resposta no terminal.
+- **`agy -c`**
+  - **O que faz:** retoma a conversa mais recente no terminal.
+- **`agy plugin list`** (ou `agy plugin list --json`)
+  - **O que faz:** lista todos os plugins instalados, status (ativo/desativado), versao, origem e skills registradas.
+- **`agy plugin install <url-ou-nome>`**
+  - **O que faz:** instala um plugin a partir do Marketplace, de um repositorio GitHub ou de uma pasta local.
+- **`agy plugin enable <nome>` / `agy plugin disable <nome>`**
+  - **O que faz:** ativa ou desativa um plugin instalado sem apagar seus arquivos.
+- **`agy plugin uninstall <nome>`**
+  - **O que faz:** remove um plugin instalado e limpa seu registro.
+- **`agy plugin validate <caminho>`**
+  - **O que faz:** valida `plugin.json`, skills, MCPs e hooks de um plugin antes de usar ou publicar.
+- **`agy mcp list`**
+  - **O que faz:** lista os servidores MCP configurados e seus estados.
+- **`agy agents` / `agy models`**
+  - **O que faz:** lista os agentes disponiveis e os modelos disponiveis na conta.
+- **`agy conversations`**
+  - **O que faz:** gerencia conversas salvas (`list`, `clean`, `compact`).
+- **`agy update` / `agy usage`**
+  - **O que faz:** atualiza o binario do `agy` CLI (`update`) ou exibe o uso atual de cota da conta (`usage`).

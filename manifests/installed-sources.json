@@ -1,0 +1,102 @@
+{
+  "updated_at": "2026-12-07",
+  "repo": "https://github.com/theSenf3i/my-skills",
+  "default_tools_dir": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas",
+  "plugins": [
+    {
+      "name": "superpowers",
+      "source": "https://github.com/obra/superpowers",
+      "install": "agy plugin install https://github.com/obra/superpowers"
+    },
+    {
+      "name": "andrej-karpathy-skills",
+      "source": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "install": "agy plugin install https://github.com/multica-ai/andrej-karpathy-skills"
+    },
+    {
+      "name": "i-have-adhd",
+      "source": "installed via agy CLI",
+      "install": "agy plugin list"
+    },
+    {
+      "name": "ecc",
+      "source": "https://github.com/affaan-m/ECC",
+      "install": "agy plugin install https://github.com/affaan-m/ECC"
+    },
+    {
+      "name": "animation-skills",
+      "source": "https://github.com/artemnovitckii/claude-animation-skills",
+      "install": "agy plugin install https://github.com/artemnovitckii/claude-animation-skills"
+    },
+    {
+      "name": "iart-ai-motion-packs",
+      "source": "https://www.iart.ai/skills",
+      "packs": [
+        "iart-ai/ad-video-skills",
+        "iart-ai/b-roll-skills",
+        "iart-ai/data-animation-skills",
+        "iart-ai/ecommerce-video-skills",
+        "iart-ai/explainer-video-skills",
+        "iart-ai/freelance-motion-skills",
+        "iart-ai/generative-illustration-skills",
+        "iart-ai/javascript-animation-skills",
+        "iart-ai/kinetic-typography-skills",
+        "iart-ai/lower-thirds-skills",
+        "iart-ai/manim-skills",
+        "iart-ai/map-animation-skills",
+        "iart-ai/motion-design-skills",
+        "iart-ai/talking-head-skills",
+        "iart-ai/text-message-video-skills",
+        "iart-ai/tiktok-video-skills",
+        "iart-ai/web-animation-skills",
+        "iart-ai/webgl-animation-skills",
+        "iart-ai/youtube-video-skills"
+      ]
+    }
+  ],
+  "global_skills": [
+    {
+      "name": "graphify",
+      "source": "https://github.com/Graphify-Labs/graphify",
+      "install": "uv tool install graphifyy && graphify install --platform antigravity"
+    },
+    {
+      "name": "awesome-gamedev-agent-skills",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "install": "npx -y skills add gamedev-skills/awesome-gamedev-agent-skills -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "roblox-game",
+      "source": "https://github.com/brockmartin/roblox-game-skill",
+      "install": "npx -y skills add brockmartin/roblox-game-skill -g -a antigravity --copy -y"
+    },
+    {
+      "name": "godot-pro-stack",
+      "source": "local authored skill (skills/godot-pro-stack)",
+      "install": "copy skills/godot-pro-stack to ~/.gemini/config/skills/godot-pro-stack"
+    },
+    {
+      "name": "cpp-gamedev-stack",
+      "source": "local authored skill (skills/cpp-gamedev-stack)",
+      "install": "copy skills/cpp-gamedev-stack to ~/.gemini/config/skills/cpp-gamedev-stack"
+    }
+  ],
+  "reference_tools": [
+    {
+      "group": "gamedev-libs",
+      "local_dir": "C:\\Users\\arthu\\Documents\\gamedev-libs",
+      "repos": [
+        "https://github.com/jrouwe/JoltPhysics",
+        "https://github.com/TokisanGames/Terrain3D",
+        "https://github.com/effekseer/Effekseer",
+        "https://github.com/Zylann/godot_voxel",
+        "https://github.com/recastnavigation/recastnavigation",
+        "https://github.com/RodZill4/material-maker",
+        "https://github.com/guillaumeblanc/ozz-animation",
+        "https://github.com/zeux/meshoptimizer",
+        "https://github.com/Auburn/FastNoiseLite",
+        "https://github.com/bkaradzic/bgfx"
+      ]
+    }
+  ]
+}

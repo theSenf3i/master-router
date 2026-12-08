@@ -1,0 +1,1035 @@
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+
+CONFIG_ROOT = Path(r"C:\Users\arthu\.gemini\config")
+BUILTIN_SKILLS_ROOT = Path(r"C:\Users\arthu\.gemini\antigravity\builtin\skills")
+CATALOG_DIR = Path(r"C:\Users\arthu\Documents\.AI_skills_guide\catalogo")
+OUTPUT_MD = CATALOG_DIR / "CATALOGO_COMPLETO_SKILLS.md"
+OUTPUT_JSON = CATALOG_DIR / "CATALOGO_INDEX.json"
+
+
+def unescape_yaml_string(val: str) -> str:
+    val = val.strip()
+    if len(val) >= 2 and val[0] == '"' and val[-1] == '"':
+        inner = val[1:-1]
+        inner = (
+            inner.replace('\\"', '"')
+            .replace("\\n", " ")
+            .replace("\\t", " ")
+            .replace("\\\\", "\\")
+        )
+        return inner.strip()
+    if len(val) >= 2 and val[0] == "'" and val[-1] == "'":
+        return val[1:-1].replace("''", "'").strip()
+    return val
+
+
+def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return {}, text
+
+    end_idx = None
+    for idx in range(1, len(lines)):
+        if lines[idx].strip() == "---":
+            end_idx = idx
+            break
+
+    if end_idx is None:
+        return {}, text
+
+    fm_lines = lines[1:end_idx]
+    body = "\n".join(lines[end_idx + 1 :])
+    data: dict[str, str] = {}
+
+    i = 0
+    while i < len(fm_lines):
+        line = fm_lines[i]
+        m = re.match(r"^([A-Za-z0-9_-]+)\s*:\s*(.*)$", line)
+        if not m:
+            i += 1
+            continue
+        key, val = m.group(1), m.group(2).strip()
+        if val in (">", "|-", "|", ">-"):
+            block: list[str] = []
+            i += 1
+            while i < len(fm_lines) and (
+                fm_lines[i].startswith("  ")
+                or fm_lines[i].startswith("\t")
+                or fm_lines[i].strip() == ""
+            ):
+                if fm_lines[i].strip():
+                    block.append(fm_lines[i].strip())
+                i += 1
+            data[key] = " ".join(block).strip()
+            continue
+        data[key] = unescape_yaml_string(val)
+        i += 1
+
+    return data, body
+
+
+def clean_desc(text: str) -> str:
+    text = text.replace('\\"', '"').replace("\\'", "'")
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def fallback_description(body: str) -> str:
+    para: list[str] = []
+    in_code = False
+    for raw in body.splitlines():
+        s = raw.strip()
+        if s.startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code:
+            continue
+        if not s:
+            if para:
+                break
+            continue
+        if s.startswith("#") or s.startswith("---") or s.startswith(">"):
+            continue
+        para.append(s)
+    text = clean_desc(" ".join(para))
+    return text[:280] + ("..." if len(text) > 280 else "") if text else "Sem descricao no arquivo."
+
+
+CATEGORIES_ORDER = [
+    "Planejamento, Escopo, Conselho e Arquitetura",
+    "Execucao, Times, Fluxos e Orquestracao",
+    "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao",
+    "Git, PRs, Code Review e Seguranca",
+    "GameDev e Roblox",
+    "Animacao, Motion Graphics, Video e Reels",
+    "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+    "Backend, Linguagens, Dados, Cloud, Redes e Terminal",
+    "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+    "Estilo de Resposta, Produtividade, Conteudo e Negocios",
+]
+
+
+ANIMATION_SOURCES = {
+    "animation-skills",
+    "ad-video-skills",
+    "b-roll-skills",
+    "data-animation-skills",
+    "ecommerce-video-skills",
+    "explainer-video-skills",
+    "freelance-motion-skills",
+    "javascript-animation-skills",
+    "kinetic-typography-skills",
+    "lower-thirds-skills",
+    "manim-skills",
+    "map-animation-skills",
+    "motion-design-skills",
+    "talking-head-skills",
+    "text-message-video-skills",
+    "tiktok-video-skills",
+    "web-animation-skills",
+    "webgl-animation-skills",
+    "youtube-video-skills",
+}
+
+
+def categorize(item: dict) -> str:
+    name = item["name"].lower()
+    source = item["source"].lower()
+
+    if source in ANIMATION_SOURCES or name in (
+        "generative-illustration",
+        "remotion-video-creation",
+        "manim-video",
+        "video-editing",
+        "short-video-distribution",
+        "tasteforge-video",
+        "videodb",
+        "motion-advanced",
+        "motion-foundations",
+        "motion-patterns",
+    ):
+        return "Animacao, Motion Graphics, Video e Reels"
+
+    # Explicit overrides for high-signal items
+    explicit = {
+        "godot-pro-stack": "GameDev e Roblox",
+        "cpp-gamedev-stack": "GameDev e Roblox",
+        "i-have-adhd": "Estilo de Resposta, Produtividade, Conteudo e Negocios",
+        "professor-raiz": "Estilo de Resposta, Produtividade, Conteudo e Negocios",
+        "karpathy-guidelines": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao",
+        "coding-standards": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao",
+        "refactor-clean": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao",
+        "inherit-legacy-style": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao",
+        "delivery-gate": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao",
+        "module-regression": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao",
+        "performance-optimization": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao",
+        "quality-nonconformance": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao",
+        "using-superpowers": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "diagnosing-superpowers": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "council": "Planejamento, Escopo, Conselho e Arquitetura",
+        "council-multi-model": "Planejamento, Escopo, Conselho e Arquitetura",
+        "recursive-decision-ledger": "Planejamento, Escopo, Conselho e Arquitetura",
+        "module-governance": "Planejamento, Escopo, Conselho e Arquitetura",
+        "platform-factory": "Planejamento, Escopo, Conselho e Arquitetura",
+        "ai-first-engineering": "Planejamento, Escopo, Conselho e Arquitetura",
+        "brownfield-retrospective": "Planejamento, Escopo, Conselho e Arquitetura",
+        "docs-governance": "Planejamento, Escopo, Conselho e Arquitetura",
+        "living-docs-governance": "Planejamento, Escopo, Conselho e Arquitetura",
+        "update-codemaps": "Planejamento, Escopo, Conselho e Arquitetura",
+        "update-docs": "Planejamento, Escopo, Conselho e Arquitetura",
+        "dart-flutter-patterns": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+        "motion-advanced": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+        "motion-foundations": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+        "motion-patterns": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+        "generative_ui": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+        "ui-plugin-navigation": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+        "flox-environments": "Backend, Linguagens, Dados, Cloud, Redes e Terminal",
+        "terminal-ops": "Backend, Linguagens, Dados, Cloud, Redes e Terminal",
+        "terminal-opener": "Backend, Linguagens, Dados, Cloud, Redes e Terminal",
+        "workspace-surface-audit": "Backend, Linguagens, Dados, Cloud, Redes e Terminal",
+        "setup-pm": "Backend, Linguagens, Dados, Cloud, Redes e Terminal",
+        "opensource-pipeline": "Git, PRs, Code Review e Seguranca",
+        "permissioned-github": "Git, PRs, Code Review e Seguranca",
+        "ito-baskets": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "ito-compute": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "ito-inference": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "ito-training": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "regex-vs-llm-structured-text": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "native_swarm": "Execucao, Times, Fluxos e Orquestracao",
+        "swarm": "Execucao, Times, Fluxos e Orquestracao",
+        "swarm_monitor": "Execucao, Times, Fluxos e Orquestracao",
+        "swarm_narrator": "Execucao, Times, Fluxos e Orquestracao",
+        "swarm_pane": "Execucao, Times, Fluxos e Orquestracao",
+        "run-workflow": "Execucao, Times, Fluxos e Orquestracao",
+        "automation": "Execucao, Times, Fluxos e Orquestracao",
+        "automation-audit-ops": "Execucao, Times, Fluxos e Orquestracao",
+        "agy-customizations": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "antigravity_guide": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "antigravity-guide": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "plugin": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "migrate-agent-settings": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "migrate-workflows": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "conversations": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "mcp-app-development": "Backend, Linguagens, Dados, Cloud, Redes e Terminal",
+        "auto-update": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "aside": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "ck": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "leanrea": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao",
+        "i18n-sync": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+        "bengali-nlp": "Backend, Linguagens, Dados, Cloud, Redes e Terminal",
+        "healthcare-cdss-patterns": "Backend, Linguagens, Dados, Cloud, Redes e Terminal",
+        "healthcare-emr-patterns": "Backend, Linguagens, Dados, Cloud, Redes e Terminal",
+    }
+    if name in explicit:
+        return explicit[name]
+
+    if source in ("figma", "canva") or any(
+        k in name
+        for k in (
+            "frontend",
+            "react",
+            "vue",
+            "nuxt",
+            "angular",
+            "ui-",
+            "design-system",
+            "make-interfaces",
+            "liquid-glass",
+            "swiftui",
+            "compose-multiplatform",
+            "accessibility",
+            "css",
+            "tailwind",
+            "vite",
+            "nextjs",
+            "remotion",
+            "manim",
+            "ios-icon",
+            "brand-",
+            "flutter",
+            "motion-",
+        )
+    ):
+        return "Frontend, Mobile, UI/UX, Design, Figma e Canva"
+
+    if any(
+        k in name
+        for k in (
+            "godot",
+            "unity",
+            "unreal",
+            "phaser",
+            "pixijs",
+            "threejs",
+            "ebitengine",
+            "bevy",
+            "pygame",
+            "love2d",
+            "defold",
+            "roblox",
+            "game-",
+            "create-game-assets",
+            "dialogue-systems",
+            "save-systems",
+            "audio-design",
+            "shader-programming",
+            "physics-tuning",
+            "level-design",
+            "input-systems",
+            "camera-systems",
+            "ai-behavior-trees",
+            "procedural-gen",
+            "platformer",
+            "roguelike",
+            "rpg",
+            "fps-shooter",
+            "tower-defense",
+            "card-game",
+            "visual-novel",
+            "survival-crafting",
+            "puzzle",
+            "prototype-fast",
+            "itch-publish",
+            "steam-publish",
+            "blender-",
+        )
+    ) or name == "router":
+        return "GameDev e Roblox"
+
+    if any(
+        k in name
+        for k in (
+            "brainstorming",
+            "plan",
+            "blueprint",
+            "prd",
+            "prp-",
+            "epic-",
+            "architecture",
+            "hexagonal",
+            "android-clean",
+            "codebase-onboarding",
+            "code-tour",
+            "graphify",
+            "change-impact",
+            "contract-first",
+            "api-design",
+            "design",
+            "product-",
+            "intent-driven",
+            "context-and-decisions",
+            "council",
+        )
+    ):
+        return "Planejamento, Escopo, Conselho e Arquitetura"
+
+    if any(
+        k in name
+        for k in (
+            "orch-",
+            "executing-plans",
+            "subagent-driven",
+            "dispatching-parallel",
+            "multi-",
+            "feature-dev",
+            "dev-team",
+            "devfleet",
+            "dmux-",
+            "team-",
+            "loop-",
+            "autonomous-",
+            "continuous-agent",
+            "ralphinho",
+            "santa-",
+            "gan-",
+            "dynamic-workflow",
+            "parallel-execution",
+            "operator-approval",
+            "project-init",
+            "pm2",
+        )
+    ):
+        return "Execucao, Times, Fluxos e Orquestracao"
+
+    if any(
+        k in name
+        for k in (
+            "test",
+            "tdd",
+            "debug",
+            "verification",
+            "quality-gate",
+            "e2e",
+            "browser-qa",
+            "canary-watch",
+            "benchmark",
+            "eval",
+            "build-fix",
+            "-build",
+            "-test",
+            "codehealth",
+            "production-audit",
+            "click-path-audit",
+            "plankton-",
+        )
+    ):
+        return "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao"
+
+    if any(
+        k in name
+        for k in (
+            "git",
+            "pr",
+            "review",
+            "security",
+            "hipaa",
+            "healthcare-phi",
+            "bounty",
+            "owasp",
+            "gateguard",
+            "safety-guard",
+            "defi-amm",
+            "prediction-market-risk",
+            "llm-trading-agent",
+            "mcp-dependency",
+            "finishing-a-development-branch",
+            "conventional-commit",
+            "issue-review",
+            "repo-scan",
+        )
+    ):
+        return "Git, PRs, Code Review e Seguranca"
+
+    if any(
+        k in name
+        for k in (
+            "backend",
+            "api-connector",
+            "python",
+            "django",
+            "fastapi",
+            "flask",
+            "golang",
+            "go-",
+            "rust",
+            "cpp",
+            "dotnet",
+            "csharp",
+            "fsharp",
+            "java",
+            "jpa",
+            "springboot",
+            "quarkus",
+            "kotlin",
+            "ktor",
+            "exposed",
+            "laravel",
+            "rails",
+            "nestjs",
+            "perl",
+            "swift",
+            "typescript",
+            "bun-",
+            "postgres",
+            "mysql",
+            "redis",
+            "clickhouse",
+            "prisma",
+            "database",
+            "docker",
+            "kubernetes",
+            "terraform",
+            "uncloud",
+            "deployment",
+            "homelab",
+            "network-",
+            "cisco-",
+            "netmiko",
+            "mcp-server",
+            "error-handling",
+            "latency-critical",
+            "data-throughput",
+            "content-hash-cache",
+            "recsys",
+            "pytorch",
+            "mle-",
+            "ml-",
+            "tinystruct",
+            "mybatis",
+            "nodejs-",
+            "evm-",
+        )
+    ):
+        return "Backend, Linguagens, Dados, Cloud, Redes e Terminal"
+
+    if any(
+        k in name
+        for k in (
+            "agent",
+            "ecc-",
+            "skill",
+            "hook",
+            "rules-",
+            "config-",
+            "configure-",
+            "context-",
+            "memory",
+            "learn",
+            "evolve",
+            "instinct",
+            "session",
+            "checkpoint",
+            "strategic-compact",
+            "cost-",
+            "token-",
+            "model-route",
+            "prompt-",
+            "research",
+            "exa-",
+            "documentation-lookup",
+            "iterative-retrieval",
+            "knowledge-ops",
+            "search-first",
+            "deep-research",
+            "data-scraper",
+            "osint",
+            "scientific-",
+            "foundation-models",
+            "fal-ai",
+            "hermes",
+            "openclaw",
+            "nanoclaw",
+            "nasiko",
+            "deepseek",
+            "claude",
+            "harness",
+        )
+    ):
+        return "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
+
+    return "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+
+
+def collect_all() -> tuple[list[dict], list[dict], list[dict], list[dict]]:
+    items: list[dict] = []
+    agents: list[dict] = []
+    mcps: list[dict] = []
+    rules: list[dict] = []
+
+    # 1. Global skills
+    global_skills_dir = CONFIG_ROOT / "skills"
+    if global_skills_dir.exists():
+        for skill_md in sorted(global_skills_dir.glob("*/SKILL.md")):
+            raw = skill_md.read_text(encoding="utf-8", errors="replace")
+            fm, body = parse_frontmatter(raw)
+            name = fm.get("name") or skill_md.parent.name
+            desc = clean_desc(fm.get("description") or fallback_description(body))
+            items.append(
+                {
+                    "name": name,
+                    "kind": "skill",
+                    "source": "global",
+                    "description": desc,
+                    "manual_only": fm.get("disable-model-invocation", "").lower() == "true",
+                    "arg_hint": fm.get("argument-hint", ""),
+                    "path": str(skill_md),
+                }
+            )
+
+    # 2. Built-in Antigravity skills
+    if BUILTIN_SKILLS_ROOT.exists():
+        for skill_md in sorted(BUILTIN_SKILLS_ROOT.glob("*/SKILL.md")):
+            raw = skill_md.read_text(encoding="utf-8", errors="replace")
+            fm, body = parse_frontmatter(raw)
+            name = fm.get("name") or skill_md.parent.name
+            desc = clean_desc(fm.get("description") or fallback_description(body))
+            items.append(
+                {
+                    "name": name,
+                    "kind": "builtin-skill",
+                    "source": "antigravity-builtin",
+                    "description": desc,
+                    "manual_only": fm.get("disable-model-invocation", "").lower() == "true",
+                    "arg_hint": fm.get("argument-hint", ""),
+                    "path": str(skill_md),
+                }
+            )
+
+    # 3. Plugin skills, commands, agents, rules, and MCPs
+    plugins_dir = CONFIG_ROOT / "plugins"
+    if plugins_dir.exists():
+        for plugin in sorted(p for p in plugins_dir.iterdir() if p.is_dir()):
+            skills_dir = plugin / "skills"
+            if skills_dir.exists():
+                for skill_md in sorted(skills_dir.glob("*/SKILL.md")):
+                    raw = skill_md.read_text(encoding="utf-8", errors="replace")
+                    fm, body = parse_frontmatter(raw)
+                    name = fm.get("name") or skill_md.parent.name
+                    desc = clean_desc(fm.get("description") or fallback_description(body))
+                    items.append(
+                        {
+                            "name": name,
+                            "kind": "skill",
+                            "source": plugin.name,
+                            "description": desc,
+                            "manual_only": fm.get("disable-model-invocation", "").lower() == "true",
+                            "arg_hint": fm.get("argument-hint", ""),
+                            "path": str(skill_md),
+                        }
+                    )
+
+            commands_dir = plugin / "commands"
+            if commands_dir.exists():
+                for cmd_md in sorted(commands_dir.glob("*.md")):
+                    raw = cmd_md.read_text(encoding="utf-8", errors="replace")
+                    fm, body = parse_frontmatter(raw)
+                    name = fm.get("name") or cmd_md.stem
+                    desc = clean_desc(fm.get("description") or fallback_description(body))
+                    items.append(
+                        {
+                            "name": name,
+                            "kind": "command",
+                            "source": plugin.name,
+                            "description": desc,
+                            "manual_only": fm.get("disable-model-invocation", "").lower() == "true",
+                            "arg_hint": fm.get("argument-hint", ""),
+                            "path": str(cmd_md),
+                        }
+                    )
+
+            agents_dir = plugin / "agents"
+            if agents_dir.exists():
+                for agent_md in sorted(agents_dir.glob("*.md")):
+                    raw = agent_md.read_text(encoding="utf-8", errors="replace")
+                    fm, body = parse_frontmatter(raw)
+                    name = fm.get("name") or agent_md.stem
+                    desc = clean_desc(fm.get("description") or fallback_description(body))
+                    agents.append(
+                        {
+                            "name": name,
+                            "source": plugin.name,
+                            "description": desc,
+                            "path": str(agent_md),
+                        }
+                    )
+
+            rules_dir = plugin / "rules"
+            if rules_dir.exists():
+                for rule_md in sorted(rules_dir.rglob("*.md")):
+                    rel = rule_md.relative_to(rules_dir)
+                    stack = rel.parts[0] if len(rel.parts) > 1 else "root"
+                    rules.append(
+                        {
+                            "source": plugin.name,
+                            "stack": stack,
+                            "file": rule_md.name,
+                            "path": str(rule_md),
+                        }
+                    )
+
+            for mcp_file, status in (
+                (plugin / "mcp_config.json", "ativo-no-antigravity"),
+                (plugin / ".mcp.json", "referencia-claude-code-nao-carregado-automaticamente"),
+            ):
+                if mcp_file.exists():
+                    try:
+                        cfg = json.loads(mcp_file.read_text(encoding="utf-8"))
+                        for srv_name, srv_cfg in cfg.get("mcpServers", {}).items():
+                            transport = "streamable-http" if ("serverUrl" in srv_cfg or "url" in srv_cfg) else "stdio"
+                            target = srv_cfg.get("serverUrl") or srv_cfg.get("url") or f"{srv_cfg.get('command', '')} {' '.join(srv_cfg.get('args', []))}".strip()
+                            mcps.append(
+                                {
+                                    "name": srv_name,
+                                    "source": plugin.name,
+                                    "transport": transport,
+                                    "target": target,
+                                    "status": status,
+                                    "path": str(mcp_file),
+                                }
+                            )
+                    except Exception:
+                        pass
+
+    # 4. Global MCP config
+    global_mcp = CONFIG_ROOT / "mcp_config.json"
+    if global_mcp.exists():
+        cfg = json.loads(global_mcp.read_text(encoding="utf-8"))
+        for srv_name, srv_cfg in cfg.get("mcpServers", {}).items():
+            transport = "streamable-http" if ("serverUrl" in srv_cfg or "url" in srv_cfg) else "stdio"
+            target = srv_cfg.get("serverUrl") or srv_cfg.get("url") or f"{srv_cfg.get('command', '')} {' '.join(srv_cfg.get('args', []))}".strip()
+            mcps.append(
+                {
+                    "name": srv_name,
+                    "source": "global",
+                    "transport": transport,
+                    "target": target,
+                    "status": "ativo-no-antigravity",
+                    "path": str(global_mcp),
+                }
+            )
+
+    for item in items:
+        item["category"] = categorize(item)
+
+    return items, agents, mcps, rules
+
+
+def slugify(title: str) -> str:
+    s = title.lower()
+    s = re.sub(r"[^a-z0-9\s-]", "", s)
+    s = re.sub(r"\s+", "-", s.strip())
+    return s
+
+
+ROUTING_POLICY = {
+    "always_check_graphify": {
+        "rule": "Em qualquer projeto ou repositorio, especialmente projetos medios ou grandes, verificar primeiro se graphify-out/graph.json existe.",
+        "if_exists": "Usar /graphify (def, callers, callees, chain, query, outline) antes de abrir arquivos crus ou rodar grep amplo.",
+        "if_missing": "SEMPRE sugerir ao usuario rodar /graphify . antes de explorar o repositorio inteiro, para economizar tokens e mapear dependencias com precisao.",
+    },
+    "complexity_tiers": {
+        "tier_1_simple": {
+            "scope": "Tarefa pequena, clara e localizada (1 a 2 arquivos, baixo risco).",
+            "agents": "1 agente direto (sem cerimonia excessiva).",
+            "skills": ["/karpathy-guidelines", "/verification-before-completion"],
+        },
+        "tier_2_medium": {
+            "scope": "Feature nova, bug nao trivial ou refactor de 3 a 8 arquivos.",
+            "agents": "1 agente + revisao critica ao final (ou subagente revisor).",
+            "skills": [
+                "/graphify",
+                "/brainstorming ou /plan",
+                "/karpathy-guidelines",
+                "/test-driven-development",
+                "/code-review",
+                "/verification-before-completion",
+            ],
+        },
+        "tier_3_large_or_complex": {
+            "scope": "Tarefa grande, complexa, ambigua, arquitetural, multi-modulo ou que exige varias especialidades.",
+            "agents": "Conselho de Agentes + Time Multi-Agente + Critica Adversarial.",
+            "skills": [
+                "/graphify",
+                "/council ou /council-multi-model",
+                "/plan-prd -> /plan ou /blueprint",
+                "/subagent-driven-development ou /dispatching-parallel-agents ou /dev-team ou /team-agent-orchestration",
+                "/gan-style-harness (gerador + avaliador)",
+                "/code-review + /refactor-clean + /agent-self-evaluation",
+                "/verification-before-completion + /quality-gate",
+            ],
+        },
+    },
+    "composition_order": [
+        "1. Contexto e economia de tokens (/graphify)",
+        "2. Conselho e alinhamento de decisao (/council, /council-multi-model, /brainstorming)",
+        "3. Escopo e plano (/plan-prd, /plan, /writing-plans, /blueprint)",
+        "4. Execucao e dominio (/karpathy-guidelines + /test-driven-development + skill da engine/stack + time paralelo se Tier 3)",
+        "5. Critica, anti-redundancia e simplificacao (/code-review, /requesting-code-review, /refactor-clean, /agent-self-evaluation, agentes code-reviewer/code-simplifier/agent-evaluator)",
+        "6. Verificacao com evidencia real (/verification-before-completion, /verification-loop, /quality-gate)",
+        "7. Entrega e Git (/finishing-a-development-branch, /pr, /conventional-commit-review)",
+    ],
+    "zero_rework_contract": [
+        "Usar conselho e criticas ativamente para cortar redundancia, detectar falhas de design cedo e impedir trabalho mal feito.",
+        "Conferir cada requisito do pedido original antes de declarar conclusao.",
+        "Nunca entregar codigo pela metade, com TODO pendente, sem testar ou exigindo retrabalho basico do usuario.",
+        "Separar geracao de avaliacao em tarefas medias/grandes (revisor independente ou /gan-style-harness + /agent-self-evaluation).",
+    ],
+    "tie_breakers": {
+        "planning": "Ideia aberta -> /brainstorming; escopo formal -> /plan-prd; plano tecnico unico -> /plan (ou /writing-plans no fluxo Superpowers); multi-PR -> /blueprint.",
+        "tdd": "Uso padrao -> /test-driven-development (Superpowers); pipeline com meta de cobertura e E2E -> /tdd-workflow (ECC).",
+        "verification": "Portao obrigatorio minimo em toda tarefa -> /verification-before-completion; bateria completa pos-edicao -> /verification-loop + /quality-gate.",
+        "godot": "Usar os 16 /godot-* do pacote global GameDev (via /router) como fonte primaria; /godot-patterns e /godot-testing do ECC apenas como complemento.",
+        "roblox": "Usar /roblox-game (global) como fonte primaria completa; complementar com /roblox-* (GameDev) quando precisar de detalhe pontual.",
+        "gamedev_pro_stack": "Para extensoes avancadas do Godot 4 (Terrain3D, godot_voxel, JoltPhysics, Effekseer, Material Maker) usar /godot-pro-stack; para stack C++ nativa de engine (bgfx, JoltPhysics, Recast/Detour, ozz-animation, meshoptimizer, FastNoiseLite) usar /cpp-gamedev-stack, sempre consultando os repos locais em C:\\Users\\arthu\\Documents\\gamedev-libs\\ via /graphify antes de ler arquivos crus.",
+        "animation_and_video": "Reels/shorts prontos por estilo visual (3D cartoon, stick figure, map route, breakdown, low-poly, minecraft, kurzgesagt, dan-koe, graph) -> plugin animation-skills; producao de motion graphics, anuncios, explainers, Manim, Remotion, WebGL e web motion (GSAP/SVG/Lottie) -> pacotes iart-ai; /manim (manim-skills) e /remotion-video (motion-design-skills) tem prioridade sobre /manim-video e /remotion-video-creation (ECC); /lower-thirds de lower-thirds-skills para alpha/OBS/Premiere vs tiktok-video-skills para formato vertical curto.",
+        "ecc_skill_vs_command_duplicates": "Nos 13 nomes que existem em ecc/skills e ecc/commands, nunca carregar ambos no mesmo turno: usar o arquivo de commands/ quando o fluxo for comando direto e skills/ quando for playbook de engenharia.",
+        "manual_only_skills": "/i-have-adhd tem disable-model-invocation: true e NUNCA deve ser ativada sem pedido explicito do usuario.",
+    },
+}
+
+
+def render_markdown(items: list[dict], agents: list[dict], mcps: list[dict], rules: list[dict]) -> str:
+    by_source = Counter(i["source"] for i in items)
+    by_kind = Counter(i["kind"] for i in items)
+    dup_names = {name for name, cnt in Counter(i["name"] for i in items).items() if cnt > 1}
+
+    grouped: dict[str, list[dict]] = defaultdict(list)
+    for item in items:
+        grouped[item["category"]].append(item)
+    for cat in grouped:
+        grouped[cat].sort(key=lambda x: (x["name"].lower(), x["source"].lower()))
+
+    lines: list[str] = []
+    lines.append("# Catalogo Completo de Skills, Comandos, Agentes e MCPs (Antigravity)")
+    lines.append("")
+    lines.append("Base oficial, direta e expositiva para consulta humana e para orientar a skill `master-router`.")
+    lines.append("Indice estruturado para leitura rapida pela IA: `C:\\Users\\arthu\\Documents\\.AI_skills_guide\\catalogo\\CATALOGO_INDEX.json`.")
+    lines.append("")
+    lines.append("Gerado em: 2026-12-07")
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("## 1. Resumo Quantitativo")
+    lines.append("")
+    lines.append(
+        f"- **Entradas invocaveis (`/comando`):** {len(items)} "
+        f"({by_kind['skill']} skills de usuario/plugins + {by_kind['builtin-skill']} skills built-in do Antigravity + {by_kind['command']} comandos convertidos do ECC)"
+    )
+    lines.append(f"- **Agentes especializados (`plugins/*/agents/`):** {len(agents)}")
+    lines.append(f"- **Servidores MCP encontrados:** {len(mcps)}")
+    lines.append(f"- **Regras por linguagem/stack (`ecc/rules/`):** {len(rules)} arquivos")
+    lines.append(
+        f"- **Nomes compartilhados entre pacotes ({len(dup_names)}):** "
+        + ", ".join(f"`{n}`" for n in sorted(dup_names))
+    )
+    lines.append("")
+    lines.append("| Origem | Quantidade |")
+    lines.append("|---|---:|")
+    for src, cnt in sorted(by_source.items(), key=lambda x: (-x[1], x[0])):
+        lines.append(f"| `{src}` | {cnt} |")
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("## 2. Indice Navegavel")
+    lines.append("")
+    lines.append("- [3. Protocolo Operacional para a `master-router`](#3-protocolo-operacional-para-a-master-router)")
+    lines.append("- [4. Matriz de Decisao Rapida](#4-matriz-de-decisao-rapida)")
+    lines.append("- [5. Catalogo Completo por Dominio](#5-catalogo-completo-por-dominio)")
+    for cat in CATEGORIES_ORDER:
+        lines.append(f"  - [{cat}](#{slugify(cat)}) ({len(grouped[cat])})")
+    lines.append(f"- [6. Agentes Especializados ({len(agents)})](#6-agentes-especializados-{len(agents)})")
+    lines.append(f"- [7. Servidores MCP Configurados ({len(mcps)})](#7-servidores-mcp-configurados-{len(mcps)})")
+    lines.append("- [Apendice A - Regras Ativas](#apendice-a---regras-ativas)")
+    lines.append("- [Apendice B - Manutencao e Atualizacao](#apendice-b---manutencao-e-atualizacao)")
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("## 3. Protocolo Operacional para a `master-router`")
+    lines.append("")
+    lines.append("Estas regras sao obrigatorias sempre que o roteador analisar uma tarefa e montar a combinacao de skills, agentes e validacoes.")
+    lines.append("")
+    lines.append("### 3.1 Regra Obrigatoria do Graphify (Economia de Tokens)")
+    lines.append("")
+    lines.append("- **Sempre verificar primeiro em qualquer projeto:** antes de explorar arquivos crus ou rodar grep amplo em um repositorio, checar se existe `graphify-out/graph.json`.")
+    lines.append("- **Se o grafo ja existe:** usar `/graphify` (`def`, `callers`, `callees`, `chain`, `query`, `outline`) como primeira fonte de contexto estrutural.")
+    lines.append("- **Se o grafo NAO existe:** **sempre sugerir rodar `/graphify .`** ao usuario — principalmente quando o projeto parecer medio ou grande — explicando que o grafo evita releitura repetitiva de arquivos e economiza tokens.")
+    lines.append("")
+    lines.append("### 3.2 Escala de Complexidade: Quando Usar 1 Agente vs. Conselho e Time Completo")
+    lines.append("")
+    lines.append("A IA deve classificar o tamanho e o risco da tarefa antes de sair executando:")
+    lines.append("")
+    lines.append("| Nivel | Criterio de Deteccao | Estrutura de Agentes | Skills e Mecanismos Obrigatorios |")
+    lines.append("|---|---|---|---|")
+    lines.append("| **Nivel 1 - Simples** | 1 a 2 arquivos, escopo fechado, baixo risco, sem ambiguidade arquitetural | 1 agente direto | `/karpathy-guidelines` + `/verification-before-completion` |")
+    lines.append("| **Nivel 2 - Medio** | 3 a 8 arquivos, feature completa, bug complexo ou refactor com impacto em testes | 1 agente implementador + revisao critica independente ao final | `/graphify` -> `/brainstorming` ou `/plan` -> `/test-driven-development` + `/karpathy-guidelines` -> `/code-review` + `/verification-before-completion` |")
+    lines.append("| **Nivel 3 - Grande / Complexo** | Arquitetura nova, multi-modulo, requisitos ambiguos, alto risco ou varias frentes paralelas | **Conselho de Agentes + Time Multi-Agente + Avaliador Critico** | `/graphify` -> `/council` (ou `/council-multi-model`) -> `/plan-prd` + `/blueprint` -> `/subagent-driven-development` / `/dispatching-parallel-agents` / `/dev-team` / `/team-agent-orchestration` -> `/gan-style-harness` + `/code-review` + `/refactor-clean` + `/agent-self-evaluation` -> `/verification-before-completion` + `/quality-gate` |")
+    lines.append("")
+    lines.append("### 3.3 Conselho, Critica Rigorosa e Contrato de Entrega 100% Pronta (Zero Retrabalho)")
+    lines.append("")
+    lines.append("O objetivo central e pedir uma tarefa e recebe-la **100% concluida, testada, enxuta e fiel ao pedido na primeira entrega**, sem precisar ficar refazendo trabalho mal feito ou redundante:")
+    lines.append("")
+    lines.append("1. **Conselho antes de construir (em tarefas grandes/ambiguas):** usar `/council` (conselho de 4 vozes) ou `/council-multi-model` para expor falhas, tradeoffs e cortar complexidade antes de escrever codigo.")
+    lines.append("2. **Anti-redundancia obrigatoria:** aplicar `/karpathy-guidelines` durante toda escrita de codigo e acionar `/refactor-clean` ou o agente `code-simplifier` quando houver risco de duplicacao, codigo morto ou abstracoes desnecessarias.")
+    lines.append("3. **Critica independente pos-implementacao:** nunca confiar apenas na propria primeira resposta em entregas medias/grandes. Passar pelo filtro de critica usando `/code-review`, `/requesting-code-review`, `/gan-style-harness` (loop gerador-avaliador ate atingir a barra de qualidade), `/agent-self-evaluation` e os agentes especializados `code-reviewer` e `agent-evaluator`.")
+    lines.append("4. **Prova real antes de declarar pronto:** aplicar `/verification-before-completion` e `/verification-loop` / `/quality-gate` rodando testes, build e validacoes reais no terminal. Conferir item por item do pedido original. Proibido entregar pela metade, com TODO aberto ou sem evidencias.")
+    lines.append("")
+    lines.append("### 3.4 Ordem Obrigatoria de Composicao (Pipeline)")
+    lines.append("")
+    lines.append("Quando varias skills se aplicam ao mesmo pedido, **skills de processo sempre vem antes de skills de dominio/implementacao**:")
+    lines.append("")
+    for step in ROUTING_POLICY["composition_order"]:
+        lines.append(f"- {step}")
+    lines.append("")
+    lines.append("### 3.5 Politica de Desempate e Resolucao de Sobreposicoes")
+    lines.append("")
+    lines.append("| Conflito / Sobreposicao | Regra de Desempate |")
+    lines.append("|---|---|")
+    lines.append("| Planejamento (`superpowers` vs. `ecc`) | Ideia aberta -> `/brainstorming`; escopo formal -> `/plan-prd`; plano tecnico unico -> `/plan` (ou `/writing-plans` se executar via Superpowers); projeto multi-PR -> `/blueprint`. |")
+    lines.append("| TDD (`/test-driven-development` vs. `/tdd-workflow`) | Padrao diario -> `/test-driven-development` (Superpowers); fluxo completo com meta de cobertura 80%+ e E2E -> `/tdd-workflow` (ECC). |")
+    lines.append("| Verificacao (`/verification-before-completion` vs. `/verification-loop` / `/quality-gate`) | `/verification-before-completion` e obrigatorio em toda tarefa; somar `/verification-loop` ou `/quality-gate` em features medias/grandes. |")
+    lines.append("| Godot (`global` vs. `ecc`) | Usar os 16 `/godot-*` do pacote GameDev (via `/router`) como primarios; `/godot-patterns` e `/godot-testing` (ECC) apenas como complemento. |")
+    lines.append("| Roblox (`/roblox-game` vs. `/roblox-*`) | Usar `/roblox-game` (global) como skill primaria completa; usar `/roblox-*` do pacote GameDev apenas para consultas pontuais extras. |")
+    lines.append("| Animacao e Video (`animation-skills` vs. `iart-ai` vs. `ecc`) | Reels estilizados prontos (`/zach-d-films`, `/stick-figure`, `/map-route`, `/breakdown`, `/low-poly`, `/minecraft`, `/kurzgesagt`, `/dan-koe`, `/graph`) -> `animation-skills`; motion graphics, explainers, anuncios, TikTok/YouTube, Manim, Remotion, GSAP/SVG/Lottie e WebGL -> pacotes `iart-ai`; `/manim` e `/remotion-video` (`iart-ai`) tem prioridade sobre `/manim-video` e `/remotion-video-creation` (`ecc`); em `/lower-thirds`, usar `lower-thirds-skills` para fundo transparente (WebM/ProRes) e `tiktok-video-skills` para shorts verticais. |")
+    lines.append("| 13 nomes duplicados em `ecc` (`skills/` vs. `commands/`) | Nunca carregar os dois no mesmo turno: usar `commands/` quando o usuario pedir o fluxo direto de comando e `skills/` quando precisar do playbook detalhado. |")
+    lines.append("| Precedencia global vs. plugin | Skills em `~/.gemini/config/skills/` tem prioridade sobre plugins em caso de colisao de nome. |")
+    lines.append("| Skills somente manuais (`[manual]`) | `/i-have-adhd` (e outras com `disable-model-invocation: true`) NUNCA devem ser ativadas automaticamente; ligar apenas se o usuario pedir explicitamente. |")
+    lines.append("")
+    lines.append("### 3.6 Como a `master-router` Deve Consultar Este Catalogo Sem Queimar Tokens")
+    lines.append("")
+    lines.append("1. Consultar primeiro o arquivo compacto `CATALOGO_INDEX.json` (filtrando por categoria, palavra-chave ou origem via comando/script rapido) em vez de carregar o Markdown inteiro em toda conversa.")
+    lines.append("2. Selecionar o menor conjunto necessario (geralmente 2 a 4 skills em tarefas simples/medias, ou conselho + time + avaliador em tarefas Nivel 3).")
+    lines.append("3. Abrir diretamente os arquivos escolhidos usando o campo `path` exato registrado no catalogo (`read_file`), sem desperdiçar chamadas procurando arquivos no disco.")
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("## 4. Matriz de Decisao Rapida")
+    lines.append("")
+    lines.append("| Objetivo / Situacao | Comando / Skill Principal | Complementos / Alternativas |")
+    lines.append("|---|---|---|")
+    lines.append("| Entender repositorio / economizar tokens | `/graphify` (sempre checar/sugerir) | `/codebase-onboarding`, `/code-tour`, agente `code-explorer` |")
+    lines.append("| Decisao complexa, tradeoffs, go/no-go | `/council` | `/council-multi-model`, agente `architect` |")
+    lines.append("| Tarefa grande precisando de time multi-agente | `/dev-team` ou `/team-agent-orchestration` | `/subagent-driven-development`, `/dispatching-parallel-agents`, `/run-workflow` |")
+    lines.append("| Qualidade maxima com avaliador independente | `/gan-style-harness` | `/code-review`, `/agent-self-evaluation`, agentes `code-reviewer` + `agent-evaluator` |")
+    lines.append("| Explorar ideia aberta antes de codar | `/brainstorming` | `/plan-prd` |")
+    lines.append("| Fechar escopo formal e requisitos (PRD) | `/plan-prd` | `/brainstorming` |")
+    lines.append("| Criar plano tecnico de implementacao | `/plan` | `/writing-plans`, `/multi-plan` |")
+    lines.append("| Projeto grande em varios PRs ou sessoes | `/blueprint` | `/orch-pipeline` |")
+    lines.append("| Revisar plano visualmente no navegador | `/plan-canvas` | `/plan` |")
+    lines.append("| Implementar feature nova ponta a ponta | `/orch-add-feature` | `/feature-dev`, `/executing-plans` |")
+    lines.append("| Alterar comportamento existente | `/orch-change-feature` | `/plan` |")
+    lines.append("| Corrigir bug ou erro de compilacao/build | `/systematic-debugging` | `/orch-fix-defect`, `/build-fix`, agente `build-error-resolver` |")
+    lines.append("| Evitar redundancia e manter diff cirurgico | `/karpathy-guidelines` | `/refactor-clean`, `/orch-refine-code`, agente `code-simplifier` |")
+    lines.append("| Desenvolver guiado por testes (TDD) | `/test-driven-development` | `/tdd-workflow`, `/test-coverage` |")
+    lines.append("| Provar que tudo funciona antes de entregar | `/verification-before-completion` | `/verification-loop`, `/quality-gate` |")
+    lines.append("| Revisar codigo, PR ou seguranca | `/code-review` | `/review-pr`, `/security-scan`, `/security-review` |")
+    lines.append("| Finalizar branch, commit e PR | `/finishing-a-development-branch` | `/pr`, `/conventional-commit-review` |")
+    lines.append("| Criar jogos (12 engines: Godot, Unity, Unreal, etc.) | `/router` | `/godot-*`, `/unity-*`, `/unreal-*`, `/threejs-*`, `/phaser-*` |")
+    lines.append("| Godot 4 avancado (Terrain3D, Voxel, Jolt, Effekseer, Material Maker) | `/godot-pro-stack` | `/router`, `/godot-3d-essentials`, `/godot-shaders` |")
+    lines.append("| Engine/sistemas C++ nativos (bgfx, Jolt, Recast, ozz, meshoptimizer, FastNoise) | `/cpp-gamedev-stack` | `/cpp-coding-standards`, `/cpp-testing` |")
+    lines.append("| Criar jogos no Roblox (Luau / Studio) | `/roblox-game` | `/roblox-luau`, `/roblox-datastores` |")
+    lines.append("| Criar reels/shorts animados por estilo pronto | `/zach-d-films`, `/stick-figure`, `/map-route`, `/breakdown`, `/graph` | `/low-poly`, `/minecraft`, `/kurzgesagt`, `/dan-koe`, `/minimalistic-graphics` |")
+    lines.append("| Producao de motion graphics, explainers, anuncios, TikTok/YouTube | `/explainer-video`, `/short-form-video`, `/ad-creative-video` | `/kinetic-typography`, `/chart-animation`, `/talking-head`, `/youtube-intro-outro` |")
+    lines.append("| Animacao web, matematica (Manim) ou 3D WebGL | `/gsap-web`, `/svg-animation`, `/manim`, `/threejs-animation` | `/lottie-animation`, `/remotion-video`, `/shader-glsl`, `/generative-illustration` |")
+    lines.append("| Design, UI, prototipos (Figma / Canva / Web) | `/figma-use` / `/canva-cli` | `/frontend-design-direction`, `/make-interfaces-feel-better`, `/generative_ui` |")
+    lines.append("| Gerenciar plugins, skills e automacoes do Antigravity | `/plugin` / `/agy-customizations` | `/automation`, `/antigravity_guide`, `/writing-skills` |")
+    lines.append("| Modo TDAH (somente quando pedido) | `/i-have-adhd` | Desligar com `stop adhd mode` |")
+    lines.append("| Salvar ou retomar contexto entre sessoes | `/save-session` / `/resume-session` | `/checkpoint`, `/unified-memory` |")
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("## 5. Catalogo Completo por Dominio")
+    lines.append("")
+
+    for cat in CATEGORIES_ORDER:
+        cat_items = grouped[cat]
+        lines.append(f"### {cat}")
+        lines.append("")
+        lines.append(f"Total nesta categoria: {len(cat_items)}")
+        lines.append("")
+        for item in cat_items:
+            flags = []
+            if item["kind"] == "command":
+                flags.append("comando")
+            elif item["kind"] == "builtin-skill":
+                flags.append("built-in")
+            if item["manual_only"]:
+                flags.append("manual")
+            if item["name"] in dup_names:
+                flags.append("nome compartilhado")
+            flag_str = f" [{', '.join(flags)}]" if flags else ""
+            hint_str = f" `{item['arg_hint']}`" if item["arg_hint"] else ""
+            lines.append(
+                f"- `/{item['name']}`{hint_str}{flag_str} | **Origem:** `{item['source']}` | **O que faz:** {item['description']} | **Arquivo:** `{item['path']}`"
+            )
+        lines.append("")
+
+    lines.append("---")
+    lines.append("")
+    lines.append(f"## 6. Agentes Especializados ({len(agents)})")
+    lines.append("")
+    lines.append("Agentes prontos instalados em plugins (uteis para delegacao em conselho, revisao critica, simplificacao e execucao paralela):")
+    lines.append("")
+    for ag in sorted(agents, key=lambda x: (x["name"].lower(), x["source"].lower())):
+        lines.append(
+            f"- `{ag['name']}` | **Origem:** `{ag['source']}` | **Papel:** {ag['description']} | **Arquivo:** `{ag['path']}`"
+        )
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append(f"## 7. Servidores MCP Configurados ({len(mcps)})")
+    lines.append("")
+    lines.append("| Servidor | Origem | Transporte | Alvo | Status | Arquivo |")
+    lines.append("|---|---|---|---|---|---|")
+    for m in sorted(mcps, key=lambda x: (x["source"], x["name"])):
+        lines.append(
+            f"| `{m['name']}` | `{m['source']}` | `{m['transport']}` | `{m['target']}` | `{m['status']}` | `{m['path']}` |"
+        )
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("## Apendice A - Regras Ativas")
+    lines.append("")
+    lines.append("Arquivos de regras instalados em `C:\\Users\\arthu\\.gemini\\config\\plugins\\ecc\\rules\\`:")
+    lines.append("")
+    rules_by_stack: dict[str, list[str]] = defaultdict(list)
+    for r in rules:
+        rules_by_stack[r["stack"]].append(r["file"])
+    for stack in sorted(rules_by_stack):
+        files_str = ", ".join(f"`{f}`" for f in sorted(rules_by_stack[stack]))
+        lines.append(f"- **`{stack}` ({len(rules_by_stack[stack])}):** {files_str}")
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("## Apendice B - Manutencao e Atualizacao")
+    lines.append("")
+    lines.append("```powershell")
+    lines.append("# Listar plugins instalados e status")
+    lines.append("agy plugin list")
+    lines.append("")
+    lines.append("# Validar um plugin local")
+    lines.append("agy plugin validate C:\\Users\\arthu\\.gemini\\config\\plugins\\<nome>")
+    lines.append("")
+    lines.append("# Atualizar skills instaladas via npx skills")
+    lines.append("npx skills ls -g -a antigravity")
+    lines.append("npx skills update -g")
+    lines.append("")
+    lines.append("# Atualizar Graphify CLI")
+    lines.append("uv tool upgrade graphifyy")
+    lines.append("```")
+    lines.append("")
+
+    return "\n".join(lines)
+
+
+def main() -> None:
+    CATALOG_DIR.mkdir(parents=True, exist_ok=True)
+    items, agents, mcps, rules = collect_all()
+
+    md = render_markdown(items, agents, mcps, rules)
+    OUTPUT_MD.write_text(md, encoding="utf-8")
+
+    rules_by_stack: dict[str, list[str]] = defaultdict(list)
+    for r in rules:
+        rules_by_stack[r["stack"]].append(r["file"])
+
+    index_payload = {
+        "generated_at": "2026-12-07",
+        "catalog_markdown": str(OUTPUT_MD),
+        "counts": {
+            "total_invocable": len(items),
+            "by_kind": dict(Counter(i["kind"] for i in items)),
+            "by_source": dict(Counter(i["source"] for i in items)),
+            "by_category": dict(Counter(i["category"] for i in items)),
+            "agents": len(agents),
+            "mcp_servers": len(mcps),
+            "rules": len(rules),
+        },
+        "routing_policy": ROUTING_POLICY,
+        "entries": items,
+        "agents": agents,
+        "mcp_servers": mcps,
+        "rules_by_stack": {k: sorted(v) for k, v in sorted(rules_by_stack.items())},
+    }
+    OUTPUT_JSON.write_text(json.dumps(index_payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    print(
+        json.dumps(
+            {
+                "counts": index_payload["counts"],
+                "empty_item_descriptions": [i["path"] for i in items if not i["description"] or i["description"] == "Sem descricao no arquivo."],
+                "empty_agent_descriptions": [a["path"] for a in agents if not a["description"] or a["description"] == "Sem descricao no arquivo."],
+                "escaped_quote_glitches": [i["name"] for i in items if '\\"' in i["description"]],
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

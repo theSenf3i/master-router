@@ -1,0 +1,12 @@
+# Ignora ferramentas/binarios/repos pesados baixados localmente em Ferramentas/
+Ferramentas/*
+!Ferramentas/README.md
+
+# Ignora caches e arquivos temporarios
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+graphify-out/
+*.log
