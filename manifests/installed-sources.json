@@ -79,6 +79,11 @@
       "name": "cpp-gamedev-stack",
       "source": "local authored skill (skills/cpp-gamedev-stack)",
       "install": "copy skills/cpp-gamedev-stack to ~/.gemini/config/skills/cpp-gamedev-stack"
+    },
+    {
+      "name": "add-coisa-top",
+      "source": "local authored skill (skills/add-coisa-top)",
+      "install": "copy skills/add-coisa-top to ~/.gemini/config/skills/add-coisa-top"
     }
   ],
   "reference_tools": [

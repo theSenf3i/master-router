@@ -9,7 +9,7 @@ Gerado em: 2026-12-07
 
 ## 1. Resumo Quantitativo
 
-- **Entradas invocaveis (`/comando`):** 637 (522 skills de usuario/plugins + 16 skills built-in do Antigravity + 99 comandos convertidos do ECC)
+- **Entradas invocaveis (`/comando`):** 638 (523 skills de usuario/plugins + 16 skills built-in do Antigravity + 99 comandos convertidos do ECC)
 - **Agentes especializados (`plugins/*/agents/`):** 72
 - **Servidores MCP encontrados:** 4
 - **Regras por linguagem/stack (`ecc/rules/`):** 122 arquivos
@@ -18,7 +18,7 @@ Gerado em: 2026-12-07
 | Origem | Quantidade |
 |---|---:|
 | `ecc` | 427 |
-| `global` | 86 |
+| `global` | 87 |
 | `figma` | 18 |
 | `antigravity-builtin` | 16 |
 | `superpowers` | 15 |
@@ -60,7 +60,7 @@ Gerado em: 2026-12-07
   - [Animacao, Motion Graphics, Video e Reels](#animacao-motion-graphics-video-e-reels) (76)
   - [Frontend, Mobile, UI/UX, Design, Figma e Canva](#frontend-mobile-uiux-design-figma-e-canva) (67)
   - [Backend, Linguagens, Dados, Cloud, Redes e Terminal](#backend-linguagens-dados-cloud-redes-e-terminal) (70)
-  - [IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente](#ia-agentes-memoria-pesquisa-e-configuracao-do-ambiente) (80)
+  - [IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente](#ia-agentes-memoria-pesquisa-e-configuracao-do-ambiente) (81)
   - [Estilo de Resposta, Produtividade, Conteudo e Negocios](#estilo-de-resposta-produtividade-conteudo-e-negocios) (40)
 - [6. Agentes Especializados (72)](#6-agentes-especializados-72)
 - [7. Servidores MCP Configurados (4)](#7-servidores-mcp-configurados-4)
@@ -162,6 +162,7 @@ Quando varias skills se aplicam ao mesmo pedido, **skills de processo sempre vem
 | Animacao web, matematica (Manim) ou 3D WebGL | `/gsap-web`, `/svg-animation`, `/manim`, `/threejs-animation` | `/lottie-animation`, `/remotion-video`, `/shader-glsl`, `/generative-illustration` |
 | Design, UI, prototipos (Figma / Canva / Web) | `/figma-use` / `/canva-cli` | `/frontend-design-direction`, `/make-interfaces-feel-better`, `/generative_ui` |
 | Gerenciar plugins, skills e automacoes do Antigravity | `/plugin` / `/agy-customizations` | `/automation`, `/antigravity_guide`, `/writing-skills` |
+| Instalar nova skill, plugin, MCP, ferramenta ou biblioteca e subir no GitHub | `/add-coisa-top` | `agy plugin install`, `npx skills add` |
 | Modo TDAH (somente quando pedido) | `/i-have-adhd` | Desligar com `stop adhd mode` |
 | Salvar ou retomar contexto entre sessoes | `/save-session` / `/resume-session` | `/checkpoint`, `/unified-memory` |
 
@@ -728,8 +729,9 @@ Total nesta categoria: 70
 
 ### IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente
 
-Total nesta categoria: 80
+Total nesta categoria: 81
 
+- `/add-coisa-top` | **Origem:** `global` | **O que faz:** Ingests, classifies, installs, indexes, documents, and syncs any new skill, plugin, MCP server, CLI tool, program, or code library into Antigravity and the theSenf3i/my-skills GitHub repository. Uses C:\Users\arthu\Documents\.AI_skills_guide\Ferramentas as default path for tools/libraries unless the user specifies another directory. Always inspects first and waits for confirmation before installing. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\add-coisa-top\SKILL.md`
 - `/agent-harness-construction` | **Origem:** `ecc` | **O que faz:** Design and optimize AI agent action spaces, tool definitions, and observation formatting for higher completion rates. Use when defining or revising an agent's tool set, action space, or observation format. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\skills\agent-harness-construction\SKILL.md`
 - `/agent-payment-x402` | **Origem:** `ecc` | **O que faz:** Add x402 payment execution to AI agents with per-task budgets, spending controls, and non-custodial wallets. Supports Base through agentwallet-sdk, X Layer through OKX Payments / OKX Agent Payments Protocol, and Solana plus multi-network EVM through the upstream x402 packages with facilitator-based settlement. Use when an agent must pay for something itself and needs per-task budgets, spending controls, and a non-custodial wallet. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\skills\agent-payment-x402\SKILL.md`
 - `/agent-sort` | **Origem:** `ecc` | **O que faz:** Build an evidence-backed ECC install plan for a specific repo by sorting skills, commands, rules, hooks, and extras into DAILY vs LIBRARY buckets using parallel repo-aware review passes. Use when ECC should be trimmed to what a project actually needs instead of loading the full bundle. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\skills\agent-sort\SKILL.md`

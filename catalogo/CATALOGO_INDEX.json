@@ -2,14 +2,14 @@
   "generated_at": "2026-12-07",
   "catalog_markdown": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\catalogo\\CATALOGO_COMPLETO_SKILLS.md",
   "counts": {
-    "total_invocable": 637,
+    "total_invocable": 638,
     "by_kind": {
-      "skill": 522,
+      "skill": 523,
       "builtin-skill": 16,
       "command": 99
     },
     "by_source": {
-      "global": 86,
+      "global": 87,
       "antigravity-builtin": 16,
       "ad-video-skills": 3,
       "andrej-karpathy-skills": 1,
@@ -38,13 +38,13 @@
       "youtube-video-skills": 2
     },
     "by_category": {
+      "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente": 81,
       "GameDev e Roblox": 82,
       "Frontend, Mobile, UI/UX, Design, Figma e Canva": 67,
       "Animacao, Motion Graphics, Video e Reels": 76,
       "Planejamento, Escopo, Conselho e Arquitetura": 52,
       "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao": 67,
       "Estilo de Resposta, Produtividade, Conteudo e Negocios": 40,
-      "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente": 80,
       "Execucao, Times, Fluxos e Orquestracao": 46,
       "Backend, Linguagens, Dados, Cloud, Redes e Terminal": 70,
       "Git, PRs, Code Review e Seguranca": 57
@@ -122,6 +122,16 @@
     }
   },
   "entries": [
+    {
+      "name": "add-coisa-top",
+      "kind": "skill",
+      "source": "global",
+      "description": "Ingests, classifies, installs, indexes, documents, and syncs any new skill, plugin, MCP server, CLI tool, program, or code library into Antigravity and the theSenf3i/my-skills GitHub repository. Uses C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas as default path for tools/libraries unless the user specifies another directory. Always inspects first and waits for confirmation before installing.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\add-coisa-top\\SKILL.md",
+      "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
+    },
     {
       "name": "ai-behavior-trees-utility-ai",
       "kind": "skill",
