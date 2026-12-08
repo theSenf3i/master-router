@@ -2,9 +2,9 @@
   "generated_at": "2026-12-07",
   "catalog_markdown": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\catalogo\\CATALOGO_COMPLETO_SKILLS.md",
   "counts": {
-    "total_invocable": 802,
+    "total_invocable": 809,
     "by_kind": {
-      "skill": 687,
+      "skill": 694,
       "builtin-skill": 16,
       "command": 99
     },
@@ -14,6 +14,7 @@
       "ad-video-skills": 3,
       "andrej-karpathy-skills": 1,
       "animation-skills": 11,
+      "antislop": 7,
       "b-roll-skills": 1,
       "canva": 7,
       "data-animation-skills": 3,
@@ -44,7 +45,7 @@
     },
     "by_category": {
       "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente": 89,
-      "Estilo de Resposta, Produtividade, Conteudo e Negocios": 150,
+      "Estilo de Resposta, Produtividade, Conteudo e Negocios": 157,
       "GameDev e Roblox": 83,
       "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao": 73,
       "Git, PRs, Code Review e Seguranca": 85,
@@ -56,7 +57,7 @@
     },
     "agents": 84,
     "mcp_servers": 6,
-    "rules": 122
+    "rules": 123
   },
   "routing_policy": {
     "always_check_graphify": {
@@ -2707,6 +2708,76 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\animation-skills\\skills\\zach-d-films\\SKILL.md",
       "category": "Animacao, Motion Graphics, Video e Reels"
+    },
+    {
+      "name": "antislop",
+      "kind": "skill",
+      "source": "antislop",
+      "description": "Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\antislop\\skills\\antislop\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "antislop-code",
+      "kind": "skill",
+      "source": "antislop",
+      "description": "Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. Load with the core.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\antislop\\skills\\antislop-code\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "antislop-copywriting",
+      "kind": "skill",
+      "source": "antislop",
+      "description": "Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns. Load with the core.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\antislop\\skills\\antislop-copywriting\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "antislop-human",
+      "kind": "skill",
+      "source": "antislop",
+      "description": "Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\antislop\\skills\\antislop-human\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "antislop-layoutmobile",
+      "kind": "skill",
+      "source": "antislop",
+      "description": "Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets. Load with the core.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\antislop\\skills\\antislop-layoutmobile\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "antislop-pixel",
+      "kind": "skill",
+      "source": "antislop",
+      "description": "Reproduce a web UI 1:1 (Reference Website) or extract a measured Design System spec (design.md) from Screenshots (single or multi-state), Live Links, or Screen Recordings. Runs Step 0 preflight readiness checks first, adapts keyframes to cover long scrolls cleanly, keeps debug artifacts in .antislop-pixel/, and enforces calibrated pixel, structural, and zoom gates.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\antislop\\skills\\antislop-pixel\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "antislop-ui",
+      "kind": "skill",
+      "source": "antislop",
+      "description": "UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motion, and page performance. Load with the core.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\antislop\\skills\\antislop-ui\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "talking-head-b-roll",
@@ -8828,7 +8899,8 @@
       "testing.md"
     ],
     "root": [
-      "README.md"
+      "README.md",
+      "antislop.md"
     ],
     "ruby": [
       "coding-style.md",

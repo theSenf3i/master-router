@@ -429,7 +429,7 @@ Ultima atualizacao: 2026-12-08
 
 ---
 
-## 13. Design Frontend Anti-Slop: Impeccable (`v4.13.1`) e Hallmark (`v2.0.0`)
+## 13. Design Frontend e Filtro Anti-Slop: Impeccable (`v4.13.1`), Hallmark (`v2.0.0`) e Antislop (`v4.1.0`)
 
 ### Impeccable (`v4.13.1`)
 - **Origem:** `https://github.com/pbakaus/impeccable`
@@ -448,6 +448,18 @@ Ultima atualizacao: 2026-12-08
 - **`/hallmark <descricao>`:** projeta e constroi uma pagina ou site novo aplicando o piso de qualidade anti-slop.
 - **`/hallmark redesign <caminho>`:** redesenha completamente uma pagina existente preservando conteudo, rotas e logica.
 - **`/hallmark audit <caminho>`:** gera apenas o relatorio de auditoria visual e tecnica sem alterar o codigo.
+
+### Antislop (`v4.1.0`, 7 skills)
+- **Origem:** `https://github.com/miqdadbadjuber/anti-slop`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\plugins\antislop`
+- **Objetivo:** filtro de qualidade anti-slop para cortar padroes genericos de IA em UI, copywriting, acessibilidade, layout mobile e comentarios de codigo, com checagem de contraste (MCP `antislop-contrast`) e reproducao pixel-accurate (`antislop-pixel`).
+- **`/antislop`:** filtro central com 40 regras em tres niveis e relatorio PASS/FAIL para UI, paginas web, copy e comentarios.
+- **`/antislop-ui`:** regras visuais para cor, layout, componentes, decoracao, fluxo estrutural, motion e performance.
+- **`/antislop-copywriting`:** elimina texto generico de IA em headlines, CTAs, tom de voz e proposicoes de valor.
+- **`/antislop-human`:** acessibilidade pratica (contraste WCAG, teclado, foco, estados, alvos de toque e script/MCP de contraste).
+- **`/antislop-layoutmobile`:** responsividade real de celular a desktop (reflow, grids, overflow horizontal e navegacao).
+- **`/antislop-code`:** higiene de comentarios de codigo (remove banners e comentarios obvios sem alterar a logica).
+- **`/antislop-pixel`:** reproduz UI web 1:1 (`index.html` + `styles.css`) ou extrai `design.md` a partir de screenshots, links ou gravacoes de tela.
 
 ---
 

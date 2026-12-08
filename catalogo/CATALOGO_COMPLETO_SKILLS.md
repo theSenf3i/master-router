@@ -9,10 +9,10 @@ Gerado em: 2026-12-07
 
 ## 1. Resumo Quantitativo
 
-- **Entradas invocaveis (`/comando`):** 802 (687 skills de usuario/plugins + 16 skills built-in do Antigravity + 99 comandos convertidos do ECC)
+- **Entradas invocaveis (`/comando`):** 809 (694 skills de usuario/plugins + 16 skills built-in do Antigravity + 99 comandos convertidos do ECC)
 - **Agentes especializados (`plugins/*/agents/`):** 84
 - **Servidores MCP encontrados:** 6
-- **Regras por linguagem/stack (`ecc/rules/`):** 122 arquivos
+- **Regras por linguagem/stack (`ecc/rules/`):** 123 arquivos
 - **Nomes compartilhados entre pacotes (18):** `code-review`, `design-system`, `ecc-guide`, `issue-review`, `lower-thirds`, `marketing-campaign`, `orch-add-feature`, `orch-build-mvp`, `orch-change-feature`, `orch-fix-defect`, `orch-refine-code`, `plan-canvas`, `pr`, `rust-review`, `security-scan`, `skill-host-compat`, `token-card`, `ui-canvas`
 
 | Origem | Quantidade |
@@ -26,6 +26,7 @@ Gerado em: 2026-12-07
 | `motion-design-skills` | 9 |
 | `understand-anything` | 9 |
 | `web-animation-skills` | 9 |
+| `antislop` | 7 |
 | `canva` | 7 |
 | `ui-ux-pro-max` | 7 |
 | `ponytail` | 6 |
@@ -66,7 +67,7 @@ Gerado em: 2026-12-07
   - [Frontend, Mobile, UI/UX, Design, Figma e Canva](#frontend-mobile-uiux-design-figma-e-canva) (70)
   - [Backend, Linguagens, Dados, Cloud, Redes e Terminal](#backend-linguagens-dados-cloud-redes-e-terminal) (73)
   - [IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente](#ia-agentes-memoria-pesquisa-e-configuracao-do-ambiente) (89)
-  - [Estilo de Resposta, Produtividade, Conteudo e Negocios](#estilo-de-resposta-produtividade-conteudo-e-negocios) (150)
+  - [Estilo de Resposta, Produtividade, Conteudo e Negocios](#estilo-de-resposta-produtividade-conteudo-e-negocios) (157)
 - [6. Agentes Especializados (84)](#6-agentes-especializados-84)
 - [7. Servidores MCP Configurados (6)](#7-servidores-mcp-configurados-6)
 - [Apendice A - Regras Ativas](#apendice-a---regras-ativas)
@@ -876,12 +877,19 @@ Total nesta categoria: 89
 
 ### Estilo de Resposta, Produtividade, Conteudo e Negocios
 
-Total nesta categoria: 150
+Total nesta categoria: 157
 
 - `/address-sanitizer` | **Origem:** `global` | **O que faz:** Builds and runs code under AddressSanitizer to catch buffer overflows, use-after-free, and other memory errors during fuzzing or tests. Covers -fsanitize=address builds, ASAN_OPTIONS, reading the crash report, LeakSanitizer, and the overhead and platform trade-offs. Use when fuzzing C/C++ or Rust that has unsafe blocks or FFI, when debugging a memory corruption crash, or when reading an ASan stack trace. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\address-sanitizer\SKILL.md`
 - `/adjudicate-regression` | **Origem:** `global` | **O que faz:** Use when deciding whether source and live reproduction evidence establish a new regression or an exclusion. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\adjudicate-regression\SKILL.md`
 - `/aflpp` | **Origem:** `global` | **O que faz:** Sets up and runs AFL++ for multi-core fuzzing of C/C++ projects built with afl-clang-fast or afl-gcc-fast. Covers instrumentation modes, parallel main and secondary campaigns, persistent mode, corpus minimization, and crash triage. Use when scaling fuzzing across cores, fuzzing a mature C/C++ codebase, reading the afl-fuzz status screen, or moving on after libFuzzer has plateaued. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\aflpp\SKILL.md`
 - `/algorand-vulnerability-scanner` | **Origem:** `global` | **O que faz:** Scans Algorand smart contracts for 11 common vulnerabilities including rekeying attacks, unchecked transaction fees, missing field validations, and access control issues. Use when auditing Algorand projects (TEAL/PyTeal). | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\algorand-vulnerability-scanner\SKILL.md`
+- `/antislop` | **Origem:** `antislop` | **O que faz:** Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\antislop\skills\antislop\SKILL.md`
+- `/antislop-code` | **Origem:** `antislop` | **O que faz:** Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. Load with the core. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\antislop\skills\antislop-code\SKILL.md`
+- `/antislop-copywriting` | **Origem:** `antislop` | **O que faz:** Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns. Load with the core. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\antislop\skills\antislop-copywriting\SKILL.md`
+- `/antislop-human` | **Origem:** `antislop` | **O que faz:** Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\antislop\skills\antislop-human\SKILL.md`
+- `/antislop-layoutmobile` | **Origem:** `antislop` | **O que faz:** Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets. Load with the core. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\antislop\skills\antislop-layoutmobile\SKILL.md`
+- `/antislop-pixel` | **Origem:** `antislop` | **O que faz:** Reproduce a web UI 1:1 (Reference Website) or extract a measured Design System spec (design.md) from Screenshots (single or multi-state), Live Links, or Screen Recordings. Runs Step 0 preflight readiness checks first, adapts keyframes to cover long scrolls cleanly, keeps debug artifacts in .antislop-pixel/, and enforces calibrated pixel, structural, and zoom gates. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\antislop\skills\antislop-pixel\SKILL.md`
+- `/antislop-ui` | **Origem:** `antislop` | **O que faz:** UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motion, and page performance. Load with the core. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\antislop\skills\antislop-ui\SKILL.md`
 - `/article-writing` | **Origem:** `ecc` | **O que faz:** Write articles, guides, blog posts, tutorials, newsletter issues, and other long-form content in a distinctive voice derived from supplied examples or brand guidance. Use when the user wants polished written content longer than a paragraph, especially when voice consistency, structure, and credibility matter. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\skills\article-writing\SKILL.md`
 - `/ask-matt` [manual] | **Origem:** `global` | **O que faz:** Ask which skill or flow fits your situation. A router over the skills in this repo. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\ask-matt\SKILL.md`
 - `/atheris` | **Origem:** `global` | **O que faz:** Sets up and runs Atheris, the coverage-guided Python fuzzer built on libFuzzer. Covers TestOneInput harnesses, FuzzedDataProvider, instrumenting both pure Python and native C extensions, and running under AddressSanitizer. Use when fuzzing a Python package, hunting memory corruption in a Python C extension, or choosing between Atheris and Hypothesis for a Python target. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\atheris\SKILL.md`
@@ -1155,7 +1163,7 @@ Arquivos de regras instalados em `C:\Users\arthu\.gemini\config\plugins\ecc\rule
 - **`python` (6):** `coding-style.md`, `fastapi.md`, `hooks.md`, `patterns.md`, `security.md`, `testing.md`
 - **`react` (5):** `coding-style.md`, `hooks.md`, `patterns.md`, `security.md`, `testing.md`
 - **`react-native` (8):** `accessibility.md`, `coding-style.md`, `hooks.md`, `patterns.md`, `performance.md`, `production-readiness.md`, `security.md`, `testing.md`
-- **`root` (1):** `README.md`
+- **`root` (2):** `README.md`, `antislop.md`
 - **`ruby` (5):** `coding-style.md`, `hooks.md`, `patterns.md`, `security.md`, `testing.md`
 - **`rust` (5):** `coding-style.md`, `hooks.md`, `patterns.md`, `security.md`, `testing.md`
 - **`swift` (5):** `coding-style.md`, `hooks.md`, `patterns.md`, `security.md`, `testing.md`

@@ -77,6 +77,11 @@
       "name": "understand-anything",
       "source": "https://github.com/Egonex-AI/Understand-Anything",
       "install": "git clone --depth 1 https://github.com/Egonex-AI/Understand-Anything && agy plugin install ./Understand-Anything/understand-anything-plugin"
+    },
+    {
+      "name": "antislop",
+      "source": "https://github.com/miqdadbadjuber/anti-slop",
+      "install": "agy plugin install https://github.com/miqdadbadjuber/anti-slop"
     }
   ],
   "global_skills": [
