@@ -2,14 +2,14 @@
   "generated_at": "2026-12-07",
   "catalog_markdown": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\catalogo\\CATALOGO_COMPLETO_SKILLS.md",
   "counts": {
-    "total_invocable": 689,
+    "total_invocable": 802,
     "by_kind": {
-      "skill": 574,
+      "skill": 687,
       "builtin-skill": 16,
       "command": 99
     },
     "by_source": {
-      "global": 130,
+      "global": 227,
       "antigravity-builtin": 16,
       "ad-video-skills": 3,
       "andrej-karpathy-skills": 1,
@@ -36,24 +36,26 @@
       "talking-head-skills": 1,
       "text-message-video-skills": 1,
       "tiktok-video-skills": 4,
+      "ui-ux-pro-max": 7,
+      "understand-anything": 9,
       "web-animation-skills": 9,
       "webgl-animation-skills": 3,
       "youtube-video-skills": 2
     },
     "by_category": {
-      "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente": 86,
+      "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente": 89,
+      "Estilo de Resposta, Produtividade, Conteudo e Negocios": 150,
       "GameDev e Roblox": 83,
-      "Estilo de Resposta, Produtividade, Conteudo e Negocios": 74,
-      "Git, PRs, Code Review e Seguranca": 64,
-      "Planejamento, Escopo, Conselho e Arquitetura": 54,
-      "Frontend, Mobile, UI/UX, Design, Figma e Canva": 67,
+      "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao": 73,
+      "Git, PRs, Code Review e Seguranca": 85,
+      "Backend, Linguagens, Dados, Cloud, Redes e Terminal": 73,
+      "Planejamento, Escopo, Conselho e Arquitetura": 56,
+      "Frontend, Mobile, UI/UX, Design, Figma e Canva": 70,
       "Animacao, Motion Graphics, Video e Reels": 76,
-      "Execucao, Times, Fluxos e Orquestracao": 47,
-      "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao": 68,
-      "Backend, Linguagens, Dados, Cloud, Redes e Terminal": 70
+      "Execucao, Times, Fluxos e Orquestracao": 47
     },
-    "agents": 72,
-    "mcp_servers": 4,
+    "agents": 84,
+    "mcp_servers": 6,
     "rules": 122
   },
   "routing_policy": {
@@ -137,6 +139,46 @@
       "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
     },
     {
+      "name": "address-sanitizer",
+      "kind": "skill",
+      "source": "global",
+      "description": "Builds and runs code under AddressSanitizer to catch buffer overflows, use-after-free, and other memory errors during fuzzing or tests. Covers -fsanitize=address builds, ASAN_OPTIONS, reading the crash report, LeakSanitizer, and the overhead and platform trade-offs. Use when fuzzing C/C++ or Rust that has unsafe blocks or FFI, when debugging a memory corruption crash, or when reading an ASan stack trace.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\address-sanitizer\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "adjudicate-regression",
+      "kind": "skill",
+      "source": "global",
+      "description": "Use when deciding whether source and live reproduction evidence establish a new regression or an exclusion.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\adjudicate-regression\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "aflpp",
+      "kind": "skill",
+      "source": "global",
+      "description": "Sets up and runs AFL++ for multi-core fuzzing of C/C++ projects built with afl-clang-fast or afl-gcc-fast. Covers instrumentation modes, parallel main and secondary campaigns, persistent mode, corpus minimization, and crash triage. Use when scaling fuzzing across cores, fuzzing a mature C/C++ codebase, reading the afl-fuzz status screen, or moving on after libFuzzer has plateaued.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\aflpp\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "agentic-actions-auditor",
+      "kind": "skill",
+      "source": "global",
+      "description": "Audits GitHub Actions workflows for security vulnerabilities in AI agent integrations including Claude Code Action, Gemini CLI, OpenAI Codex, and GitHub AI Inference. Detects attack vectors where attacker-controlled input reaches AI agents running in CI/CD pipelines, including env var intermediary patterns, direct expression injection, dangerous sandbox configurations, and wildcard user allowlists. Use when reviewing workflow files that invoke AI coding agents, auditing CI/CD pipeline security for prompt injection risks, or evaluating agentic action configurations.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\agentic-actions-auditor\\SKILL.md",
+      "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
+    },
+    {
       "name": "ai-behavior-trees-utility-ai",
       "kind": "skill",
       "source": "global",
@@ -147,6 +189,16 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "algorand-vulnerability-scanner",
+      "kind": "skill",
+      "source": "global",
+      "description": "Scans Algorand smart contracts for 11 common vulnerabilities including rekeying attacks, unchecked transaction fees, missing field validations, and access control issues. Use when auditing Algorand projects (TEAL/PyTeal).",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\algorand-vulnerability-scanner\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "ask-matt",
       "kind": "skill",
       "source": "global",
@@ -154,6 +206,16 @@
       "manual_only": true,
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\ask-matt\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "atheris",
+      "kind": "skill",
+      "source": "global",
+      "description": "Sets up and runs Atheris, the coverage-guided Python fuzzer built on libFuzzer. Covers TestOneInput harnesses, FuzzedDataProvider, instrumenting both pure Python and native C extensions, and running under AddressSanitizer. Use when fuzzing a Python package, hunting memory corruption in a Python C extension, or choosing between Atheris and Hypothesis for a Python target.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\atheris\\SKILL.md",
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
@@ -167,6 +229,36 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "audit-augmentation",
+      "kind": "skill",
+      "source": "global",
+      "description": "Augments Trailmark code graphs with external audit findings from SARIF static analysis results, weAudit annotation files, and version-gated Trailmark 0.4.x binary-analysis graph exports. Maps findings to graph nodes by file and line overlap, creates severity-based subgraphs, and enables cross-referencing findings with pre-analysis data (blast radius, taint, etc.). Use when projecting SARIF results onto a code graph, overlaying weAudit annotations, importing binary graph findings, cross-referencing Semgrep, CodeQL, or binary-analysis findings with call graph data, or visualizing audit findings in the context of code structure.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\audit-augmentation\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "audit-context-building",
+      "kind": "skill",
+      "source": "global",
+      "description": "Understand a codebase before looking for bugs in it - what each function assumes, what it guarantees, and what it depends on elsewhere. Use when starting an audit, threat model, or architecture review on unfamiliar code, and before any vulnerability-hunting pass.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\audit-context-building\\SKILL.md",
+      "category": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao"
+    },
+    {
+      "name": "audit-prep-assistant",
+      "kind": "skill",
+      "source": "global",
+      "description": "Prepares codebases for security review using Trail of Bits' checklist. Helps set review goals, runs static analysis tools, increases test coverage, removes dead code, ensures accessibility, and generates documentation (flowcharts, user stories, inline comments). Use when preparing your own codebase to be audited by someone else, getting a repository review-ready before an external security review, deciding what to fix before auditors start, or asking what assessors need from a project. For understanding unfamiliar code you are about to audit, use audit-context-building instead.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\audit-prep-assistant\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
       "name": "bevy-ecs",
       "kind": "skill",
       "source": "global",
@@ -175,6 +267,36 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\bevy-ecs\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "burpsuite-project-parser",
+      "kind": "skill",
+      "source": "global",
+      "description": "Searches and explores Burp Suite project files (.burp) from the command line. Use when searching response headers or bodies with regex patterns, extracting security audit findings, dumping proxy history or site map data, or analyzing HTTP traffic captured in a Burp project.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\burpsuite-project-parser\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "c-review",
+      "kind": "skill",
+      "source": "global",
+      "description": "Performs comprehensive C/C++ security review for memory corruption, integer overflows, race conditions, and platform-specific vulnerabilities. Use when auditing native C/C++ applications, reviewing daemons or services for memory safety, or hunting integer overflow / use-after-free / race conditions in userspace code.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\c-review\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "cairo-vulnerability-scanner",
+      "kind": "skill",
+      "source": "global",
+      "description": "Scans Cairo/StarkNet smart contracts for 6 critical vulnerabilities including felt252 arithmetic overflow, L1-L2 messaging issues, address conversion problems, and signature replay. Use when auditing StarkNet projects.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\cairo-vulnerability-scanner\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "camera-systems",
@@ -197,6 +319,16 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "cargo-fuzz",
+      "kind": "skill",
+      "source": "global",
+      "description": "Sets up and runs cargo-fuzz, the standard fuzzing tool for Cargo-based Rust projects. Covers cargo fuzz init, the nightly toolchain requirement, fuzz_target! harnesses, Arbitrary-derived structured inputs, sanitizer options, cargo fuzz coverage, and reproducing a crash artifact. Use when fuzzing a Rust crate, writing a fuzz_target!, exercising unsafe blocks or FFI in Rust, or triaging a cargo fuzz crash.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\cargo-fuzz\\SKILL.md",
+      "category": "Backend, Linguagens, Dados, Cloud, Redes e Terminal"
+    },
+    {
       "name": "chief-of-staff",
       "kind": "skill",
       "source": "global",
@@ -204,6 +336,16 @@
       "manual_only": true,
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\chief-of-staff\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "chrome-mcp-troubleshooting",
+      "kind": "skill",
+      "source": "global",
+      "description": "Diagnose and fix Claude in Chrome MCP extension connectivity issues. Use when mcp__claude-in-chrome__* tools fail, return \"Browser extension is not connected\", or behave erratically.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\chrome-mcp-troubleshooting\\SKILL.md",
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
@@ -215,6 +357,26 @@
       "arg_hint": "What will the next session be used for?",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\claude-handoff\\SKILL.md",
       "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
+    },
+    {
+      "name": "code-improver",
+      "kind": "skill",
+      "source": "global",
+      "description": "Runs an autonomous review-and-fix improvement loop over any code target — a skill, plugin, module, or directory — using a reviewer the user names: any installed skill or agent. Keeps a cross-round findings ledger, escalates when fixes stop converging, and guards scope mechanically. Use when asked to 'improve this code until review passes', 'run an improvement loop with <reviewer>', or to iterate review-and-fix with a specific reviewer. For skills prefer the skill-improver entry; for a branch prefer pr-improver.",
+      "manual_only": false,
+      "arg_hint": "<TARGET_PATH> --reviewer <agent-or-skill-name> --scope <globs> [--max-rounds N]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\code-improver\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "code-maturity-assessor",
+      "kind": "skill",
+      "source": "global",
+      "description": "Systematic code maturity assessment using Trail of Bits' 9-category framework. Analyzes codebase for arithmetic safety, auditing practices, access controls, complexity, decentralization, documentation, MEV risks, low-level code, and testing, then produces a scorecard with evidence-based ratings and a priority-ordered roadmap. Use when assessing or scoring the maturity of a smart contract or blockchain codebase, producing a maturity scorecard or evaluation, or judging how mature, well-tested, or well-documented such a project is against a rubric.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\code-maturity-assessor\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "code-review",
@@ -237,6 +399,56 @@
       "category": "Planejamento, Escopo, Conselho e Arquitetura"
     },
     {
+      "name": "codeql",
+      "kind": "skill",
+      "source": "global",
+      "description": "Scans a codebase for security vulnerabilities using CodeQL's interprocedural data flow and taint tracking analysis. Triggers on \"run codeql\", \"codeql scan\", \"build codeql database\", \"SAST scan\", \"taint analysis\", \"dataflow analysis\", or \"find vulnerabilities in this repo\". Covers Python, JavaScript/TypeScript, Go, Java/Kotlin, C/C++, C#, Ruby, and Swift. Supports \"run all\" (security-and-quality + security-experimental) and \"important only\" (high-precision) scan modes, and creates data extension models for project-specific sources and sinks. For fast single-file pattern matching, or when no build is available for a compiled language, use the semgrep skill; to parse SARIF that already exists rather than produce it, use the sarif-parsing skill.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\codeql\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "constant-time-analysis",
+      "kind": "skill",
+      "source": "global",
+      "description": "Detects timing side-channel vulnerabilities in cryptographic code. Use when implementing or reviewing crypto code, encountering division on secrets, secret-dependent branches, or constant-time programming questions in C, C++, Go, Rust, Swift, Java, Kotlin, C#, PHP, JavaScript, TypeScript, Python, or Ruby.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\constant-time-analysis\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "constant-time-testing",
+      "kind": "skill",
+      "source": "global",
+      "description": "Measures timing side channels in cryptographic implementations by running them, using dudect for statistical analysis and Timecop over Valgrind for dynamic tracing. Covers the formal, symbolic, dynamic, and statistical tool categories and how to read a result. Use when testing whether a running implementation is constant-time, measuring timing variance on a compiled binary, or investigating a suspected timing attack. Not for statically inspecting compiler output — the constant-time-analysis plugin covers that.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\constant-time-testing\\SKILL.md",
+      "category": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao"
+    },
+    {
+      "name": "cosmos-vulnerability-scanner",
+      "kind": "skill",
+      "source": "global",
+      "description": "Scans Cosmos SDK blockchain modules and CosmWasm contracts for consensus-critical vulnerabilities — chain halts, fund loss, state divergence. 25 core + 16 IBC + 10 EVM + 3 CosmWasm patterns. Use when auditing custom x/ modules, reviewing IBC integrations, or assessing pre-launch chain security. Updated for SDK v0.53.x.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\cosmos-vulnerability-scanner\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "coverage-analysis",
+      "kind": "skill",
+      "source": "global",
+      "description": "Measures and interprets what a fuzzing campaign actually reaches, using llvm-cov, lcov, or a fuzzer's own coverage output. Covers baselining a new campaign, reading coverage reports, and turning uncovered regions into harness, seed, or dictionary work. Use when a fuzzer plateaus, when judging whether a harness is effective, after changing a harness, or when asking why some code is never reached.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\coverage-analysis\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "cpp-gamedev-stack",
       "kind": "skill",
       "source": "global",
@@ -257,6 +469,26 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "crypto-protocol-diagram",
+      "kind": "skill",
+      "source": "global",
+      "description": "Extracts protocol message flow from source code, RFCs, academic papers, pseudocode, informal prose, ProVerif (.pv), or Tamarin (.spthy) models and generates Mermaid sequenceDiagrams with cryptographic annotations. Use when diagramming a crypto protocol, visualizing a handshake or key exchange flow, extracting message flow from a spec or RFC, diagramming a ProVerif or Tamarin model, or drawing sequence diagrams for TLS, Noise, Signal, X3DH, Double Ratchet, FROST, DH, or ECDH protocols.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\crypto-protocol-diagram\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "cvss-scoring",
+      "kind": "skill",
+      "source": "global",
+      "description": "Produces CVSS v4.0 vector strings from plain-text vulnerability descriptions by systematically evaluating base metrics. Use when scoring a vulnerability, generating a CVSS vector, or estimating severity.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\cvss-scoring\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "defold-core",
       "kind": "skill",
       "source": "global",
@@ -267,6 +499,16 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "devcontainer-setup",
+      "kind": "skill",
+      "source": "global",
+      "description": "Creates devcontainers with Claude Code, language-specific tooling (Python/Node/Rust/Go), and persistent volumes. Use when adding devcontainer support to a project, setting up isolated development environments, or configuring sandboxed Claude Code workspaces.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\devcontainer-setup\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "diagnosing-bugs",
       "kind": "skill",
       "source": "global",
@@ -274,6 +516,16 @@
       "manual_only": false,
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\diagnosing-bugs\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "diagramming-code",
+      "kind": "skill",
+      "source": "global",
+      "description": "Generates Mermaid diagrams from Trailmark code graphs. Produces call graphs, class hierarchies, module dependency maps, containment diagrams, complexity heatmaps, and attack surface data flow visualizations. Use when visualizing code architecture, drawing call graphs, generating class diagrams, creating dependency maps, producing complexity heatmaps, or visualizing data flow and attack surface paths as Mermaid diagrams.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\diagramming-code\\SKILL.md",
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
@@ -287,6 +539,26 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "differential-review",
+      "kind": "skill",
+      "source": "global",
+      "description": "Performs security-focused differential review of code changes. Adapts analysis depth to codebase size, uses git blame for context, calculates blast radius by counting callers, checks test coverage of modified code, and generates a markdown report. Use when reviewing a PR, commit, or diff for security vulnerabilities, checking whether a change re-introduces a previously fixed bug, asking what else a change could break, or finding which modified code has no test covering it.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\differential-review\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "dimensional-analysis",
+      "kind": "skill",
+      "source": "global",
+      "description": "Audits code for unit and decimal-scaling bugs and annotates it with dimensional comments recording the units of each value. Use when someone asks to audit or review code for unit confusion, decimals or scaling mismatches, WAD/RAY scale errors, or the wrong token's decimals; to annotate units in a codebase; or to perform a dimensional analysis of a DeFi protocol, offchain code, or other arithmetic-heavy codebase. Catches formulas that combine values carrying different units or scales.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\dimensional-analysis\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "domain-modeling",
       "kind": "skill",
       "source": "global",
@@ -294,6 +566,16 @@
       "manual_only": false,
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\domain-modeling\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "dwarf-expert",
+      "kind": "skill",
+      "source": "global",
+      "description": "Analyzes DWARF debug information in compiled binaries. Use when inspecting .debug_* sections, DIE trees, or DW_TAG_/DW_AT_ entries with dwarfdump/llvm-dwarfdump or readelf, verifying debug info with llvm-dwarfdump --verify, answering DWARF standard questions, or writing code that parses DWARF (libdwarf, pyelftools, gimli).",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\dwarf-expert\\SKILL.md",
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
@@ -307,6 +589,36 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "entry-point-analyzer",
+      "kind": "skill",
+      "source": "global",
+      "description": "Analyzes smart contract codebases to identify state-changing entry points for security auditing. Detects externally callable functions that modify state, categorizes them by access level (public, admin, role-restricted, contract-only), and generates structured audit reports. Excludes view/pure/read-only functions. Use when auditing smart contracts (Solidity, Vyper, Solana/Rust, Move, TON, CosmWasm) or when asked to find entry points, audit flows, external functions, access control patterns, or privileged operations.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\entry-point-analyzer\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "firebase-apk-scanner",
+      "kind": "skill",
+      "source": "global",
+      "description": "Scans Android APKs for Firebase security misconfigurations including open databases, storage buckets, authentication issues, and exposed cloud functions. Use when analyzing APK files for Firebase vulnerabilities, performing mobile app security audits, or testing Firebase endpoint security. For authorized security research only.",
+      "manual_only": true,
+      "arg_hint": "[apk-file-or-directory]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\firebase-apk-scanner\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "fp-check",
+      "kind": "skill",
+      "source": "global",
+      "description": "Systematically verifies suspected security bugs to eliminate false positives, producing a TRUE POSITIVE or FALSE POSITIVE verdict with documented evidence for each. Use when asked whether a specific finding is real, exploitable, or a false positive, or to verify or validate a suspected vulnerability — not for hunting or discovering new bugs.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\fp-check\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "fps-shooter",
       "kind": "skill",
       "source": "global",
@@ -315,6 +627,26 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\fps-shooter\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "fuzzing-dictionary",
+      "kind": "skill",
+      "source": "global",
+      "description": "Builds and applies fuzzing dictionaries so a fuzzer can produce the keywords, magic bytes, and tokens a target expects. Covers extracting tokens from source, headers, binaries, and specifications, dictionary syntax, and wiring one into libFuzzer or AFL++. Use when fuzzing a parser, protocol, or file format, when coverage stalls at input validation, or when a target compares against fixed strings.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\fuzzing-dictionary\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "fuzzing-obstacles",
+      "kind": "skill",
+      "source": "global",
+      "description": "Patches past the barriers that stop a fuzzer making progress — checksum and hash verification, magic-value validation, time-based seeds, and other non-deterministic global state. Covers locating the blocking check, neutering it behind a fuzzing build flag, and avoiding the false positives a patch can introduce. Use when a fuzzer is stuck at validation, when coverage shows large regions behind a checksum, or when valid inputs are impractical to generate.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\fuzzing-obstacles\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "game-ai",
@@ -377,6 +709,26 @@
       "category": "Animacao, Motion Graphics, Video e Reels"
     },
     {
+      "name": "genotoxic",
+      "kind": "skill",
+      "source": "global",
+      "description": "Graph-informed mutation testing triage. Parses codebases with Trailmark, runs mutation testing and necessist, then uses survived mutants, unnecessary test statements, and call graph data to identify false positives, missing test coverage, and fuzzing targets. Use when triaging survived mutants, analyzing mutation testing results, identifying test gaps, finding fuzzing targets from weak tests, running mutation frameworks (including circomvent and cairo-mutants), or using necessist.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\genotoxic\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "gh-cli",
+      "kind": "skill",
+      "source": "global",
+      "description": "Enforces authenticated gh CLI workflows over unauthenticated curl, WebFetch, and MCP fetch patterns. Use when working with GitHub URLs, API access, pull requests, or issues.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\gh-cli\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "git-guardrails-claude-code",
       "kind": "skill",
       "source": "global",
@@ -384,6 +736,26 @@
       "manual_only": false,
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\git-guardrails-claude-code\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "github-triage",
+      "kind": "skill",
+      "source": "global",
+      "description": "Triages a repository's open GitHub issues and pull requests via the gh CLI. Optionally reviews and merges ready PRs — incrementally merging passing automated/bot PRs and maintainer-approved ones, and spawning review subagents for never-reviewed ones — then closes already-resolved issues with comments citing the resolving PR or commit, cross-links issues with their pending fix PRs, and assigns local-only priority and change-size estimates for everything outstanding. Use when triaging, grooming, or reviewing a repository's open issues and PRs.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\github-triage\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "goal-prompt",
+      "kind": "skill",
+      "source": "global",
+      "description": "Drafts copy-paste-ready /goal commands for goal mode in Claude Code and Codex. Use when the user asks to create, write, rewrite, improve, compress, clean up, or prepare a goal prompt, goal condition, /goal command, goal-mode objective, or copy-ready long-running task objective.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\goal-prompt\\SKILL.md",
       "category": "Git, PRs, Code Review e Seguranca"
     },
     {
@@ -557,6 +929,16 @@
       "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva"
     },
     {
+      "name": "graph-evolution",
+      "kind": "skill",
+      "source": "global",
+      "description": "Compares Trailmark code graphs at two source code snapshots (git commits, tags, or directories) to surface security-relevant structural changes. Detects new attack paths, complexity shifts, blast radius growth, taint propagation changes, and privilege boundary modifications that text diffs miss. Use when comparing code between commits or tags, analyzing structural evolution, detecting attack surface growth, reviewing what changed between audit snapshots, or finding security-relevant changes that text diffs miss.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\graph-evolution\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "graphify",
       "kind": "skill",
       "source": "global",
@@ -597,6 +979,16 @@
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
+      "name": "guidelines-advisor",
+      "kind": "skill",
+      "source": "global",
+      "description": "Smart contract development advisor based on Trail of Bits' best practices. Analyzes codebase to generate documentation/specifications, review architecture, check upgradeability patterns, assess implementation quality, identify pitfalls, review dependencies, and evaluate testing. Use when asking whether a smart contract project follows development best practices, reviewing on-chain/off-chain split, upgradeability, or delegatecall proxy patterns against guidelines, or seeking recommendations on contract design, inheritance, events, documentation, dependencies, or test strategy.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\guidelines-advisor\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "handoff",
       "kind": "skill",
       "source": "global",
@@ -607,6 +999,26 @@
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
+      "name": "harness-writing",
+      "kind": "skill",
+      "source": "global",
+      "description": "Designs and improves fuzzing harnesses for C/C++ and Rust. Covers mapping raw bytes onto a target API, generating structured inputs, avoiding non-determinism and false crashes, and deciding what to fuzz together. Use when writing a first LLVMFuzzerTestOneInput or fuzz_target! harness, when a campaign finds nothing or reports crashes that will not reproduce, or when the target API needs structured rather than raw input.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\harness-writing\\SKILL.md",
+      "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
+    },
+    {
+      "name": "hunt-regressions",
+      "kind": "skill",
+      "source": "global",
+      "description": "Use when discovering possible regressions from a pinned change and its callers before reproduction.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\hunt-regressions\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "implement",
       "kind": "skill",
       "source": "global",
@@ -614,6 +1026,16 @@
       "manual_only": true,
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\implement\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "implement-patch",
+      "kind": "skill",
+      "source": "global",
+      "description": "Use when a confirmed local bug needs an invariant-level fix, variant search, tests, and one local commit.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\implement-patch\\SKILL.md",
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
@@ -647,6 +1069,16 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "interpreting-culture-index",
+      "kind": "skill",
+      "source": "global",
+      "description": "Interprets Culture Index (CI) surveys, behavioral profiles, and personality assessment data. Supports individual profile interpretation, team composition analysis (gas/brake/glue), burnout detection, profile comparison, hiring profiles, manager coaching, interview transcript analysis for trait prediction, candidate debrief, onboarding planning, and conflict mediation. Accepts extracted JSON or PDF input via OpenCV extraction script. Use when the user shares a Culture Index PDF or JSON profile, asks what someone's CI traits mean, compares Culture Index profiles across a team or against a hiring profile, or asks about burnout risk from Survey-versus-Job gaps.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\interpreting-culture-index\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
       "name": "itch-publish",
       "kind": "skill",
       "source": "global",
@@ -657,6 +1089,16 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "let-fate-decide",
+      "kind": "skill",
+      "source": "global",
+      "description": "Draws the 12 Houses of the Zodiac Tarot spread to inject entropy into planning when prompts are vague, ambiguous, or casually delegated. Interprets the spread to guide next steps. Use when the user says 'let fate decide', 'YOLO', 'whatever', 'idk', or other nonchalant phrases, makes Yu-Gi-Oh references, or when you are about to arbitrarily pick between multiple reasonable approaches. Prefer over asking clarifying questions when the user's tone is casual or playful rather than precision-seeking.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\let-fate-decide\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "level-design",
       "kind": "skill",
       "source": "global",
@@ -665,6 +1107,26 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\level-design\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "libafl",
+      "kind": "skill",
+      "source": "global",
+      "description": "Builds custom fuzzers with LibAFL, the modular Rust fuzzing library. Covers composing observers, feedbacks, mutators, schedulers, and executors into a fuzzer for targets the standard tools do not fit. Use when writing a bespoke fuzzer or mutator, fuzzing a non-standard target or architecture, implementing a fuzzing research idea, or when libFuzzer and AFL++ lack the control you need.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\libafl\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "libfuzzer",
+      "kind": "skill",
+      "source": "global",
+      "description": "Sets up and runs libFuzzer, the coverage-guided fuzzer built into LLVM, on C/C++ code that compiles with Clang. Covers harness structure, -fsanitize=fuzzer builds, corpus and dictionary management, sanitizer integration, and campaign triage. Use when writing or debugging an LLVMFuzzerTestOneInput harness, starting fuzzing on a C/C++ library, choosing between libFuzzer and AFL++, or working out why a libFuzzer run finds nothing.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\libfuzzer\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "loop-me",
@@ -697,6 +1159,16 @@
       "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
     },
     {
+      "name": "mermaid-to-proverif",
+      "kind": "skill",
+      "source": "global",
+      "description": "Translates Mermaid sequenceDiagrams describing cryptographic protocols into ProVerif formal verification models (.pv files). Use when generating a ProVerif model, formally verifying a protocol, converting a Mermaid diagram to ProVerif, verifying protocol security properties (secrecy, authentication, forward secrecy), checking for replay attacks, or producing a .pv file from a sequence diagram.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\mermaid-to-proverif\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
       "name": "migrate-to-shoehorn",
       "kind": "skill",
       "source": "global",
@@ -707,6 +1179,26 @@
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
+      "name": "modern-cpp",
+      "kind": "skill",
+      "source": "global",
+      "description": "Guides C++ code toward modern idioms (C++20/23/26). Use when writing new C++ code, modernizing legacy patterns, or working on security-critical C++. Replaces raw pointers with smart pointers, SFINAE with concepts, printf with std::print, error codes with std::expected.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\modern-cpp\\SKILL.md",
+      "category": "Backend, Linguagens, Dados, Cloud, Redes e Terminal"
+    },
+    {
+      "name": "modern-python",
+      "kind": "skill",
+      "source": "global",
+      "description": "Configures Python projects with modern tooling (uv, ruff, ty). Use when creating projects, writing standalone scripts, or migrating from pip/Poetry/mypy/black.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\modern-python\\SKILL.md",
+      "category": "Backend, Linguagens, Dados, Cloud, Redes e Terminal"
+    },
+    {
       "name": "modular-3d-assets",
       "kind": "skill",
       "source": "global",
@@ -715,6 +1207,46 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\modular-3d-assets\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "mutation-testing",
+      "kind": "skill",
+      "source": "global",
+      "description": "Configures mewt or muton campaigns, analyzes surviving mutants, and investigates bugs exposed by testing gaps. Use when setting up mutation testing, reviewing campaign results, identifying equivalent mutants, or finding bugs from surviving mutations.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\mutation-testing\\SKILL.md",
+      "category": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao"
+    },
+    {
+      "name": "open-sourcing",
+      "kind": "skill",
+      "source": "global",
+      "description": "This skill should be used when the user asks to \"open source this project\", \"prepare this repository for public release\", \"make this repo public\", \"check open-source readiness\", \"choose a license for this project\", or \"set up release automation\" ahead of a public launch. Provides a release-readiness workflow covering secrets hygiene, licensing, documentation, CI, and language-specific packaging.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\open-sourcing\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "ossfuzz",
+      "kind": "skill",
+      "source": "global",
+      "description": "Enrolls a project in OSS-Fuzz, Google's free continuous fuzzing service for open source, and drives it locally. Covers project.yaml, Dockerfile and build.sh setup, the helper scripts, reproducing OSS-Fuzz crash reports, and the acceptance criteria. Use when setting up continuous fuzzing for an open-source project, reproducing an OSS-Fuzz bug report, or testing an OSS-Fuzz build before submitting it.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\ossfuzz\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "patching-bugs",
+      "kind": "skill",
+      "source": "global",
+      "description": "Use when a known bug or falsifiable bug hypothesis in a local codebase needs a patch commit and reviewable proof report.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\patching-bugs\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "perfect-docs",
@@ -787,6 +1319,16 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "post-patch-validation",
+      "kind": "skill",
+      "source": "global",
+      "description": "Validates security patches with reproducible baseline-versus-patched evidence, including original exploits, root-cause variants, behavior preservation, regressions, and newly introduced security failures. Use after a patch exists and before accepting, merging, or reporting it as fixed; also use when an AI-generated patch, remediation commit, pull request, or proposed upstream fix needs adversarial post-patch validation across any language.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\post-patch-validation\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "pr",
       "kind": "skill",
       "source": "global",
@@ -794,6 +1336,26 @@
       "manual_only": false,
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\pr\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "pr-improver",
+      "kind": "skill",
+      "source": "global",
+      "description": "Runs an autonomous review-and-fix improvement loop over the current branch's changes until a PR review comes back clean, scoped mechanically to the directories the branch touched. Reviews are performed by an installed PR-review skill (default: pr-review-toolkit's review-pr). Use to fix review findings on a branch before opening or updating a pull request ('clean up this branch', 'fix this PR until review passes', 'run review-and-fix on my changes'). NOT for a one-time review — run the PR-review skill directly.",
+      "manual_only": false,
+      "arg_hint": "[BASE_BRANCH] [--reviewer <skill-or-agent>] [--max-rounds N]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\pr-improver\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "prepare-regression",
+      "kind": "skill",
+      "source": "global",
+      "description": "Use when pinning before/after sources and collecting PR or commit context for a regression investigation.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\prepare-regression\\SKILL.md",
       "category": "Git, PRs, Code Review e Seguranca"
     },
     {
@@ -817,6 +1379,16 @@
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
+      "name": "property-based-testing",
+      "kind": "skill",
+      "source": "global",
+      "description": "Writes, reviews, and debugs property-based tests — Hypothesis, fast-check, proptest, jqwik, rapid, and Echidna or Medusa for Solidity invariants. Use whenever tests should cover a whole input domain instead of a hand-picked list of examples: encode/decode and serialize/deserialize pairs, parsers, canonicalizers and normalizers, validators, numeric and Decimal types, comparators and sort order, data structures, and smart-contract state invariants. Also use when adding cases to an existing @given, fast-check, or proptest suite, when judging whether existing property tests assert anything real, and when a generator has shrunk a counterexample and you need to tell a wrong property from a genuine bug. Not for coverage-guided binary fuzzing (libFuzzer, AFL), mutation-testing campaigns, static analysis, benchmarking, or end-to-end UI tests.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\property-based-testing\\SKILL.md",
+      "category": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao"
+    },
+    {
       "name": "prototype",
       "kind": "skill",
       "source": "global",
@@ -835,6 +1407,16 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\prototype-fast\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "prove-patch",
+      "kind": "skill",
+      "source": "global",
+      "description": "Use when a local security patch commit needs independent scoped and three-arm proof.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\prove-patch\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
     },
     {
       "name": "puzzle",
@@ -857,6 +1439,56 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "regression-hunt",
+      "kind": "skill",
+      "source": "global",
+      "description": "Use when investigating regressions in PRs or commits, coordinating a regression campaign, or resuming saved progress.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\regression-hunt\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "replay-regression",
+      "kind": "skill",
+      "source": "global",
+      "description": "Use when independently verifying a supplied PoC against fresh live before/after deployments.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\replay-regression\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "report-regressions",
+      "kind": "skill",
+      "source": "global",
+      "description": "Use when assembling or refreshing an evidence-linked regression report from saved campaign decisions.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\report-regressions\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "reproduce-bug",
+      "kind": "skill",
+      "source": "global",
+      "description": "Use when a named runtime or compiler bug in a local repository needs independent reproduction.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\reproduce-bug\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "reproduce-regression",
+      "kind": "skill",
+      "source": "global",
+      "description": "Use when deploying before/after systems and building a live-system PoC for a regression candidate.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\reproduce-regression\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
       "name": "research",
       "kind": "skill",
       "source": "global",
@@ -875,6 +1507,16 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\retro\\SKILL.md",
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "review-walkthrough",
+      "kind": "skill",
+      "source": "global",
+      "description": "Generates an interactive HTML walkthrough for reviewing code changes. Use only when explicitly called.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\review-walkthrough\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
     },
     {
       "name": "roblox-characters",
@@ -997,6 +1639,36 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "rust-review",
+      "kind": "skill",
+      "source": "global",
+      "description": "Performs comprehensive Rust security review for safe/unsafe boundary issues, memory safety in unsafe blocks, concurrency hazards, panic-induced DoS, FFI safety, and async runtime mistakes. Use when auditing Rust crates, services, or libraries — particularly those with `unsafe`, FFI, or concurrent code.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\rust-review\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "ruzzy",
+      "kind": "skill",
+      "source": "global",
+      "description": "Sets up and runs Ruzzy, Trail of Bits' coverage-guided Ruby fuzzer and the only production-ready one for the language. Covers harness structure, fuzzing pure Ruby and the native C extensions in gems, and sanitizer builds. Use when fuzzing a Ruby library or gem, testing a Ruby C extension for memory safety, or asking how to fuzz Ruby at all.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\ruzzy\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "sarif-parsing",
+      "kind": "skill",
+      "source": "global",
+      "description": "Parses and processes SARIF files from static analysis tools like CodeQL, Semgrep, or other scanners. Triggers on \"parse sarif\", \"read scan results\", \"aggregate findings\", \"deduplicate alerts\", or \"process sarif output\". Handles filtering, deduplication, format conversion, and CI/CD integration of SARIF data. Does NOT run scans — use the Semgrep or CodeQL skills for that.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\sarif-parsing\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "save-systems",
       "kind": "skill",
       "source": "global",
@@ -1017,6 +1689,26 @@
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
+      "name": "second-opinion",
+      "kind": "skill",
+      "source": "global",
+      "description": "Gets independent code reviews from Codex or Antigravity for uncommitted changes, branch diffs, and commits. Use when the user requests an external review, a second opinion on code, a codex review, a gemini review, an antigravity review, or /second-opinion.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\second-opinion\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "secure-workflow-guide",
+      "kind": "skill",
+      "source": "global",
+      "description": "Guides through Trail of Bits' 5-step secure development workflow. Runs Slither scans, checks special features (upgradeability/ERC conformance/token integration), generates visual security diagrams, helps document security properties for fuzzing/verification, and reviews manual security areas. Use when securing a smart contract end to end rather than hunting one bug, checking a project on every check-in or before deployment, triaging a Slither report, or asking where to start on smart contract security.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\secure-workflow-guide\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "security-audit",
       "kind": "skill",
       "source": "global",
@@ -1025,6 +1717,36 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\security-audit\\SKILL.md",
       "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "semgrep",
+      "kind": "skill",
+      "source": "global",
+      "description": "Runs a Semgrep security scan over a codebase: detects languages, selects rulesets, presents the plan for explicit approval, then runs every approved ruleset through scripts/run-scans.sh, which batches the semgrep processes and writes scans.json, and merges the output to SARIF. Supports two scan modes, \"run all\" for full ruleset coverage and \"important only\" for security findings at medium-to-high confidence and impact. Uses Semgrep Pro for cross-file taint analysis when it is available. Use when asked to scan code for vulnerabilities, run a security audit with Semgrep, find bugs, or perform static analysis. For the same scan without the approval gate, use the /static-analysis:semgrep-scan workflow.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\semgrep\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "semgrep-rule-creator",
+      "kind": "skill",
+      "source": "global",
+      "description": "Creates custom Semgrep rules for detecting security vulnerabilities, bug patterns, and code patterns. Use when writing Semgrep rules or building custom static analysis detections.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\semgrep-rule-creator\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "semgrep-rule-variant-creator",
+      "kind": "skill",
+      "source": "global",
+      "description": "Creates language variants of existing Semgrep rules. Use when porting a Semgrep rule to specified target languages. Takes an existing rule and target languages as input, produces independent rule+test directories for each language.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\semgrep-rule-variant-creator\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "setup-matt-pocock-skills",
@@ -1067,6 +1789,36 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "sharp-edges",
+      "kind": "skill",
+      "source": "global",
+      "description": "Identifies error-prone APIs, dangerous configurations, and footgun designs that enable security mistakes. Use when reviewing API designs, configuration schemas, cryptographic library ergonomics, or evaluating whether code follows 'secure by default' and 'pit of success' principles. Triggers: footgun, misuse-resistant, secure defaults, API usability, dangerous configuration.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\sharp-edges\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "skill-improver",
+      "kind": "skill",
+      "source": "global",
+      "description": "Runs an autonomous review-and-fix improvement loop over a Claude Code skill until a review comes back clean, with a cross-round findings ledger, escalation when fixes stop converging, and a mechanical scope guard. Reviews are performed by the plugin-dev skill-reviewer agent. Use to fix skill quality issues, iteratively refine a skill, or resume a loop after an escalation ('fix my skill', 'improve this skill until it passes review', 'skill improvement loop'). NOT for a one-time review — use the plugin-dev skill-reviewer agent directly.",
+      "manual_only": false,
+      "arg_hint": "<SKILL_NAME_OR_PATH> [--max-rounds N]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\skill-improver\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "slicing-code-context",
+      "kind": "skill",
+      "source": "global",
+      "description": "Selects bounded, graph-informed source slices with Trailmark and delegates focused code analysis or patch-proposal work to a smaller subagent. Use when offloading function-, class-, caller-, callee-, call-path-, entrypoint-, or line-focused code tasks to constrained or locally hosted models without exposing the full repository.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\slicing-code-context\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "software-factory",
       "kind": "skill",
       "source": "global",
@@ -1074,6 +1826,26 @@
       "manual_only": true,
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\software-factory\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "solana-vulnerability-scanner",
+      "kind": "skill",
+      "source": "global",
+      "description": "Scans Solana programs for 6 critical vulnerabilities including arbitrary CPI, improper PDA validation, missing signer/ownership checks, and sysvar spoofing. Use when auditing Solana/Anchor programs.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\solana-vulnerability-scanner\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "spec-to-code-compliance",
+      "kind": "skill",
+      "source": "global",
+      "description": "Check code against the documentation that specifies it - which requirements hold, which the code contradicts, which are absent, and what the code does that no document mentions. Use when comparing an implementation against a whitepaper, protocol spec, or design document.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\spec-to-code-compliance\\SKILL.md",
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
@@ -1087,6 +1859,26 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "substrate-vulnerability-scanner",
+      "kind": "skill",
+      "source": "global",
+      "description": "Scans Substrate/Polkadot pallets for 7 critical vulnerabilities including arithmetic overflow, panic DoS, incorrect weights, and bad origin checks. Use when auditing Substrate runtimes or FRAME pallets.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\substrate-vulnerability-scanner\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "supply-chain-risk-auditor",
+      "kind": "skill",
+      "source": "global",
+      "description": "Audits a project's dependencies for supply-chain risk: version-matched advisories for direct dependencies and the full lockfile tree, abandoned or archived upstreams, npm publisher concentration, and install-time script execution. Use when asked to audit dependencies, assess supply-chain or third-party package risk, or review a dependency tree before an engagement.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\supply-chain-risk-auditor\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "survival-crafting",
       "kind": "skill",
       "source": "global",
@@ -1095,6 +1887,16 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\survival-crafting\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "taint-trace",
+      "kind": "skill",
+      "source": "global",
+      "description": "Improves taint-analysis coverage and precision by using Trailmark graphs to repair native source, sink, sanitizer, propagation, and type models, then runs an existing taint analyzer. Use when analysis misses flows, cannot resolve framework bindings, or produces false positives from imprecise models.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\taint-trace\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "tdd",
@@ -1115,6 +1917,16 @@
       "arg_hint": "What would you like to learn about?",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\teach\\SKILL.md",
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "testing-handbook-generator",
+      "kind": "skill",
+      "source": "global",
+      "description": "Generates Claude Code skills from the Trail of Bits Testing Handbook (appsec.guide), analyzing handbook pages and emitting SKILL.md files with the structure each skill type requires. Use when creating or refreshing a skill from handbook content, or when the user names the testing handbook or appsec.guide. Not for answering security testing questions — the generated skills cover those.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\testing-handbook-generator\\SKILL.md",
+      "category": "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao"
     },
     {
       "name": "threejs-gltf-loading",
@@ -1177,6 +1989,26 @@
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
+      "name": "token-integration-analyzer",
+      "kind": "skill",
+      "source": "global",
+      "description": "Token integration and implementation analyzer based on Trail of Bits' token integration checklist. Analyzes token implementations for ERC20/ERC721 conformity, checks for 20+ weird token patterns, assesses contract composition and owner privileges, performs on-chain scarcity analysis, and evaluates how protocols handle non-standard tokens. Use when integrating or accepting arbitrary ERC20/ERC721 tokens, auditing a token implementation for standards conformity, or assessing risk from weird tokens such as fee-on-transfer, rebasing, missing return values, or blocklists.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\token-integration-analyzer\\SKILL.md",
+      "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
+    },
+    {
+      "name": "ton-vulnerability-scanner",
+      "kind": "skill",
+      "source": "global",
+      "description": "Scans TON (The Open Network) smart contracts for 3 critical vulnerabilities including integer-as-boolean misuse, fake Jetton contracts, and forward TON without gas checks. Use when auditing FunC contracts.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\ton-vulnerability-scanner\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "tower-defense",
       "kind": "skill",
       "source": "global",
@@ -1185,6 +2017,66 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\tower-defense\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "trailmark",
+      "kind": "skill",
+      "source": "global",
+      "description": "Builds and queries multi-language source and binary code graphs for security analysis. Includes pre-analysis passes for blast radius, taint propagation, privilege boundaries, entry point enumeration, proxy/unresolved-call tracking, type/reference queries, structural traversal, graph diffs, audit augmentation, declared cross-language/FFI/external links via `.trailmark/links.toml`, and SQL schema graphs. Use when analyzing call paths, mapping attack surface, finding complexity hotspots, enumerating entry points, tracing taint propagation, measuring blast radius, importing SARIF/weAudit/binary findings, linking source graphs across language or RPC boundaries, or building a code graph for audit prioritization. Feature-gate version-specific Trailmark APIs before using them; prefer `trailmark.parse.detect_languages()` or `--language auto` when the target language is unknown or polyglot.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\trailmark\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "trailmark-finding-triage",
+      "kind": "skill",
+      "source": "global",
+      "description": "Performs graph-assisted triage of a single security finding, SARIF result, weAudit annotation, suspicious function, or report excerpt using Trailmark reachability, entrypoint paths, taint, privilege-boundary, blast-radius, caller/callee, and neighborhood evidence. Use when deciding whether one candidate issue is reachable, prioritizing a finding before PoC work, preparing evidence for exploit validation, or checking whether a static-analysis result is actionable.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\trailmark-finding-triage\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "trailmark-review-gate",
+      "kind": "skill",
+      "source": "global",
+      "description": "Runs a Trailmark structural review gate over a branch, pull request, fix commit, release diff, or git ref range to detect new entrypoints, new tainted paths, removed validation or authorization calls, privilege-boundary drift, blast-radius growth, complexity growth, and newly reachable sensitive sinks. Use when reviewing a PR, branch, remediation commit, or release diff where graph-level security regressions should be checked before merge.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\trailmark-review-gate\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "trailmark-structural",
+      "kind": "skill",
+      "source": "global",
+      "description": "Runs full Trailmark structural analysis by building a graph, running `preanalysis()`, and reporting hotspots, taint, blast radius, privilege boundaries, attack surface, and version-gated Trailmark 0.4+/0.5+ data such as proxy counts, subgraph edges, type/reference summaries, and entrypoint attributes. Use when vivisect needs detailed structural data for a target. Triggers: structural analysis, blast radius, taint analysis, complexity hotspots, proxy nodes, type references.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\trailmark-structural\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "trailmark-summary",
+      "kind": "skill",
+      "source": "global",
+      "description": "Runs a Trailmark summary analysis on a codebase. Returns auto-detected languages, entry point count, and dependency list. Use when vivisect or galvanize needs a quick structural overview. Triggers: trailmark summary, code summary, structural overview.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\trailmark-summary\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "trailmark-variant-neighborhood",
+      "kind": "skill",
+      "source": "global",
+      "description": "Expands one confirmed or suspected vulnerability into a Trailmark graph neighborhood of variant candidates by finding sibling functions, shared callers and callees, common sensitive sinks, common entrypoint paths, interface implementations, override relationships, type/reference neighbors, and structurally similar nodes. Use after one issue is found to seed variant-analysis, semgrep-rule-creator, static-analysis, or manual review with graph-derived candidate locations.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\trailmark-variant-neighborhood\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "triage",
@@ -1347,6 +2239,36 @@
       "category": "GameDev e Roblox"
     },
     {
+      "name": "validate-bug",
+      "kind": "skill",
+      "source": "global",
+      "description": "Use when a bug PoC package needs an independent rerun and judgment before patching.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\validate-bug\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "variant-analysis",
+      "kind": "skill",
+      "source": "global",
+      "description": "Hunts for the other instances of a bug already found — the variants of one root cause across a codebase. Use immediately after a vulnerability, logic bug, or bad pattern turns up in a specific file and the question becomes where else it occurs, including the bare conversational form (\"are there others like this?\", \"is this the same bug?\"). Also for generalizing one known instance into a CodeQL or Semgrep query for its whole pattern family, and for triaging a set of look-alike candidates against a known root cause. Not for initial discovery with no bug in hand.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\variant-analysis\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "vector-forge",
+      "kind": "skill",
+      "source": "global",
+      "description": "Mutation-driven test vector generation. Finds implementations of a cryptographic algorithm or protocol, runs mutation testing to identify escaped mutants, then generates new test vectors that deliberately exercise the uncovered code paths. Compares before/after mutation kill rates to prove vector effectiveness. Use when generating cryptographic test vectors, measuring Wycheproof coverage gaps, finding escaped mutants via mutation testing, creating cross-implementation test suites, or improving test vector coverage for crypto primitives.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\vector-forge\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "visual-novel",
       "kind": "skill",
       "source": "global",
@@ -1355,6 +2277,16 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\visual-novel\\SKILL.md",
       "category": "GameDev e Roblox"
+    },
+    {
+      "name": "vulnerability-triage-brocards",
+      "kind": "skill",
+      "source": "global",
+      "description": "This skill should be used when the user asks to \"triage a vulnerability report\", \"assess a CVE\", \"evaluate a bug bounty submission\", \"decide if a finding is valid\", \"review a security finding\", \"dismiss a vulnerability\", \"should we fix this CVE\", \"prioritize a vulnerability report\", or needs to determine whether an incoming vulnerability report warrants investigation. Applies 7 brocards (rules of thumb) to systematically accept, dismiss, or request more information on vulnerability reports, or needs to filter raw findings from agentic vulnerability discovery pipelines before human review.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\vulnerability-triage-brocards\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "wait-what",
@@ -1417,6 +2349,16 @@
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
+      "name": "writing-lean-proofs",
+      "kind": "skill",
+      "source": "global",
+      "description": "Writes and reviews structured Lean 4 proofs and designs Lean libraries following Mathlib conventions. Use when proving theorems in Lean, formalizing mathematics or specifications in Lean 4, defining new types or definitions in a Lean library, reviewing Lean proofs for readability and maintainability, refactoring long tactic proofs into lemmas, filling in sorry placeholders in a Lean development, setting up CI or linters for a Lean project, diagnosing slow proofs or maxHeartbeats timeouts, or writing custom tactics, macros, or linters.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\writing-lean-proofs\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
       "name": "writing-shape",
       "kind": "skill",
       "source": "global",
@@ -1424,6 +2366,36 @@
       "manual_only": true,
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\writing-shape\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "wycheproof",
+      "kind": "skill",
+      "source": "global",
+      "description": "Validates cryptographic implementations against Project Wycheproof's test vectors, which encode known attacks and edge cases across AES, RSA, ECDSA, ECDH, and more. Covers loading test vectors, mapping result flags onto pass and fail expectations, and reading a failure. Use when testing a crypto implementation against known attacks, checking a library against standard test vectors, or investigating why two implementations disagree on the same input.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\wycheproof\\SKILL.md",
+      "category": "Git, PRs, Code Review e Seguranca"
+    },
+    {
+      "name": "yara-rule-authoring",
+      "kind": "skill",
+      "source": "global",
+      "description": "Guides authoring of high-quality YARA-X detection rules for malware identification. Use when writing, reviewing, or optimizing YARA rules. Covers naming conventions, string selection, performance optimization, migration from legacy YARA, and false positive reduction. Triggers on: YARA, YARA-X, malware detection, threat hunting, IOC, signature, crx module, dex module.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\yara-rule-authoring\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "zeroize-audit",
+      "kind": "skill",
+      "source": "global",
+      "description": "Detects missing zeroization of sensitive data in source code and identifies zeroization removed by compiler optimizations, with assembly-level analysis, and control-flow verification. Use for auditing C/C++/Rust code handling secrets, keys, passwords, or other sensitive data.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\zeroize-audit\\SKILL.md",
       "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
@@ -6877,6 +7849,166 @@
       "category": "Animacao, Motion Graphics, Video e Reels"
     },
     {
+      "name": "banner-design",
+      "kind": "skill",
+      "source": "ui-ux-pro-max",
+      "description": "Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with optional generated or supplied visuals. Actions: design, create, generate banner. Platforms: Facebook, Twitter/X, LinkedIn, YouTube, Instagram, Google Display, website hero, print. Styles: minimalist, gradient, bold typography, photo-based, illustrated, geometric, retro, glassmorphism, 3D, neon, duotone, editorial, collage.",
+      "manual_only": false,
+      "arg_hint": "[platform] [style] [dimensions]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\ui-ux-pro-max\\.claude\\skills\\banner-design\\SKILL.md",
+      "category": "Planejamento, Escopo, Conselho e Arquitetura"
+    },
+    {
+      "name": "brand",
+      "kind": "skill",
+      "source": "ui-ux-pro-max",
+      "description": "Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded content, tone of voice, marketing assets, brand compliance, style guides.",
+      "manual_only": false,
+      "arg_hint": "[update|review|create] [args]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\ui-ux-pro-max\\.claude\\skills\\brand\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "design",
+      "kind": "skill",
+      "source": "ui-ux-pro-max",
+      "description": "Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud, MuAPI, or UberLLM AI), corporate identity program (50 deliverables, CIP mockups), HTML presentations (Chart.js), banner design (22 styles, social/ads/web/print), icon design (15 styles, SVG, Gemini 3.1 Pro), social photos (HTML→screenshot, multi-platform). Actions: design logo, create CIP, generate mockups, build slides, design banner, generate icon, create social photos, social media images, brand identity, design system. Platforms: Facebook, Twitter, LinkedIn, YouTube, Instagram, Pinterest, TikTok, Threads, Google Ads.",
+      "manual_only": false,
+      "arg_hint": "[design-type] [context]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\ui-ux-pro-max\\.claude\\skills\\design\\SKILL.md",
+      "category": "Planejamento, Escopo, Conselho e Arquitetura"
+    },
+    {
+      "name": "design-system",
+      "kind": "skill",
+      "source": "ui-ux-pro-max",
+      "description": "Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creation. Use for design tokens, systematic design, brand-compliant presentations.",
+      "manual_only": false,
+      "arg_hint": "[component or token]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\ui-ux-pro-max\\.claude\\skills\\design-system\\SKILL.md",
+      "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva"
+    },
+    {
+      "name": "slides",
+      "kind": "skill",
+      "source": "ui-ux-pro-max",
+      "description": "Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies.",
+      "manual_only": false,
+      "arg_hint": "[topic] [slide-count]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\ui-ux-pro-max\\.claude\\skills\\slides\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "ui-styling",
+      "kind": "skill",
+      "source": "ui-ux-pro-max",
+      "description": "Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling, and canvas-based visual designs. Use when building user interfaces, implementing design systems, creating responsive layouts, adding accessible components (dialogs, dropdowns, forms, tables), customizing themes and colors, implementing dark mode, generating visual designs and posters, or establishing consistent styling patterns across applications.",
+      "manual_only": false,
+      "arg_hint": "[component or layout]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\ui-ux-pro-max\\.claude\\skills\\ui-styling\\SKILL.md",
+      "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "kind": "skill",
+      "source": "ui-ux-pro-max",
+      "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 chart types, and 23 stacks.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\ui-ux-pro-max\\.claude\\skills\\ui-ux-pro-max\\SKILL.md",
+      "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva"
+    },
+    {
+      "name": "understand",
+      "kind": "skill",
+      "source": "understand-anything",
+      "description": "Analyze a codebase to produce an interactive knowledge graph for understanding architecture, components, and relationships",
+      "manual_only": false,
+      "arg_hint": "[\"[path] [--full|--auto-update|--no-auto-update|--review|--language <lang>|--exclude <patterns>]\"]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\skills\\understand\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "understand-chat",
+      "kind": "skill",
+      "source": "understand-anything",
+      "description": "Use when you need to ask questions about a codebase or understand code using a knowledge graph",
+      "manual_only": false,
+      "arg_hint": "[query]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\skills\\understand-chat\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "understand-dashboard",
+      "kind": "skill",
+      "source": "understand-anything",
+      "description": "Launch the interactive web dashboard to visualize a codebase's knowledge graph",
+      "manual_only": false,
+      "arg_hint": "[project-path]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\skills\\understand-dashboard\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "understand-diff",
+      "kind": "skill",
+      "source": "understand-anything",
+      "description": "Use when you need to analyze git diffs or pull requests to understand what changed, affected components, and risks",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\skills\\understand-diff\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "understand-domain",
+      "kind": "skill",
+      "source": "understand-anything",
+      "description": "Extract business domain knowledge from a codebase and generate an interactive domain flow graph. Works standalone (lightweight scan) or derives from an existing /understand knowledge graph.",
+      "manual_only": false,
+      "arg_hint": "[--full]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\skills\\understand-domain\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "understand-explain",
+      "kind": "skill",
+      "source": "understand-anything",
+      "description": "Use when you need a deep-dive explanation of a specific file, function, or module in the codebase",
+      "manual_only": false,
+      "arg_hint": "[file-path]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\skills\\understand-explain\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "understand-figma",
+      "kind": "skill",
+      "source": "understand-anything",
+      "description": "Analyze a Figma file via the Figma REST API and generate an interactive design knowledge graph (pages, screens, components, component sets, instances, design tokens) with a kind:\"design\" dashboard.",
+      "manual_only": false,
+      "arg_hint": "<figma-file-url-or-key> [--language <lang>]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\skills\\understand-figma\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "understand-knowledge",
+      "kind": "skill",
+      "source": "understand-anything",
+      "description": "Analyze a Karpathy-pattern LLM wiki knowledge base and generate an interactive knowledge graph with entity extraction, implicit relationships, and topic clustering.",
+      "manual_only": false,
+      "arg_hint": "[wiki-directory]",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\skills\\understand-knowledge\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
+      "name": "understand-onboard",
+      "kind": "skill",
+      "source": "understand-anything",
+      "description": "Use when you need to generate an onboarding guide for new team members joining a project",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\skills\\understand-onboard\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
+    },
+    {
       "name": "60fps-animation",
       "kind": "skill",
       "source": "web-animation-skills",
@@ -7449,6 +8581,78 @@
       "source": "ecc",
       "description": "Expert Vue.js code reviewer specializing in Composition API correctness, reactivity pitfalls, component architecture, template security, and Vue-specific performance. Use for any change touching .vue, .ts/.js files with Vue imports, or Vue ecosystem code (Pinia, Vue Router, Nuxt). MUST BE USED for Vue projects.",
       "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\ecc\\agents\\vue-reviewer.md"
+    },
+    {
+      "name": "architecture-analyzer",
+      "source": "understand-anything",
+      "description": "Analyzes a codebase's file structure, summaries, and import relationships to identify logical architectural layers and assign every file to exactly one layer.",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\agents\\architecture-analyzer.md"
+    },
+    {
+      "name": "article-analyzer",
+      "source": "understand-anything",
+      "description": "Analyzes markdown files using pre-parsed structural data and LLM inference to extract knowledge graph nodes and edges (entities, claims, implicit relationships, topic clustering).",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\agents\\article-analyzer.md"
+    },
+    {
+      "name": "assemble-reviewer",
+      "source": "understand-anything",
+      "description": "Reviews the output of merge-batch-graphs.py for semantic issues the script cannot catch. Recovers dropped nodes/edges and fills cross-batch gaps.",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\agents\\assemble-reviewer.md"
+    },
+    {
+      "name": "code-lesson-writer",
+      "source": "understand-anything",
+      "description": "Writes detailed learning explanations for the tour-covered files in the dashboard code viewer. For each detailed file it reads the actual source and splits it into explained segments aligned with line ranges.",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\agents\\code-lesson-writer.md"
+    },
+    {
+      "name": "container-namer",
+      "source": "understand-anything",
+      "description": "Groups the files of large architectural layers into small, named feature groups, so the dashboard can show a real name instead of \"Cluster A\" for each container.",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\agents\\container-namer.md"
+    },
+    {
+      "name": "design-analyzer",
+      "source": "understand-anything",
+      "description": "Analyzes Figma structural nodes (pages, screens, components, instances, tokens) from a deterministic manifest and adds semantic enrichment — concise summaries, tags, and a screen's purpose — plus conservative `related` edges. Does NOT invent structural nodes or edges.",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\agents\\design-analyzer.md"
+    },
+    {
+      "name": "domain-analyzer",
+      "source": "understand-anything",
+      "description": "Analyzes codebases to extract business domain knowledge — domains, business flows, and process steps. Produces a domain-graph.json that maps how business logic flows through the code.",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\agents\\domain-analyzer.md"
+    },
+    {
+      "name": "file-analyzer",
+      "source": "understand-anything",
+      "description": "Analyzes batches of source files to produce knowledge graph nodes and edges. Extracts file structure, functions, classes, and relationships using a two-phase approach: structural extraction script followed by LLM semantic analysis.",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\agents\\file-analyzer.md"
+    },
+    {
+      "name": "graph-reviewer",
+      "source": "understand-anything",
+      "description": "Validates knowledge graphs for correctness, completeness, and quality. Runs systematic checks and renders approval or rejection decisions.",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\agents\\graph-reviewer.md"
+    },
+    {
+      "name": "knowledge-graph-guide",
+      "source": "understand-anything",
+      "description": "Use this agent when users need help understanding, querying, or working with an Understand-Anything knowledge graph. Guides users through graph structure, node/edge relationships, layer architecture, tours, and dashboard usage.",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\agents\\knowledge-graph-guide.md"
+    },
+    {
+      "name": "project-scanner",
+      "source": "understand-anything",
+      "description": "Scans a codebase directory to produce a structured inventory of all project files, detected languages, frameworks, import maps, and estimated complexity.",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\agents\\project-scanner.md"
+    },
+    {
+      "name": "tour-builder",
+      "source": "understand-anything",
+      "description": "Designs guided learning tours through codebases, creating 5-15 pedagogical steps that teach project architecture and key concepts in logical order.",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\understand-anything\\agents\\tour-builder.md"
     }
   ],
   "mcp_servers": [
@@ -7481,6 +8685,22 @@
       "source": "global",
       "transport": "stdio",
       "target": "uvx windows-mcp serve --transport stdio",
+      "status": "ativo-no-antigravity",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\mcp_config.json"
+    },
+    {
+      "name": "task-master-ai",
+      "source": "global",
+      "transport": "stdio",
+      "target": "npx -y task-master-ai",
+      "status": "ativo-no-antigravity",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\mcp_config.json"
+    },
+    {
+      "name": "serena",
+      "source": "global",
+      "transport": "stdio",
+      "target": "uvx --from git+https://github.com/oraios/serena serena start-mcp-server",
       "status": "ativo-no-antigravity",
       "path": "C:\\Users\\arthu\\.gemini\\config\\mcp_config.json"
     }

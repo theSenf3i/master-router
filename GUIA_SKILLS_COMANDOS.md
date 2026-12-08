@@ -2,7 +2,7 @@
 
 Referencia direta e objetiva das skills e comandos instalados neste ambiente.
 
-Ultima atualizacao: 2026-12-07
+Ultima atualizacao: 2026-12-08
 
 ---
 
@@ -487,7 +487,77 @@ Ultima atualizacao: 2026-12-07
 
 ---
 
-## 16. Antigravity CLI (`agy v1.5.25`)
+## 16. UI/UX Pro Max (`v2.15.0`, 7 skills)
+
+- **Origem:** `https://github.com/nextlevelbuilder/ui-ux-pro-max-skill`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\plugins\ui-ux-pro-max`
+- **Objetivo:** base local pesquisavel de inteligencia UI/UX (80 estilos, 194 paletas, 74 combinacoes tipograficas, 25 graficos e 23 stacks como React, Next.js, Vue, Tailwind, shadcn/ui, Flutter, SwiftUI, Three.js, Qt).
+
+- **`/ui-ux-pro-max`:** consulta a base local de design para escolher estilo, paleta, tipografia, layout e checklist de acessibilidade/UX para a tela ou componente pedido.
+- **`/design` / `/design-system` / `/ui-styling`:** guia a criacao de interfaces (`/design`), montagem de design system com tokens/componentes (`/design-system`) e estilizacao de UI (`/ui-styling`).
+- **`/brand` / `/banner-design` / `/slides`:** define identidade visual (`/brand`), cria banners (`/banner-design`) e apresentacoes/decks (`/slides`).
+
+---
+
+## 17. Understand Anything (`v2.9.8`, 9 skills + 12 agentes)
+
+- **Origem:** `https://github.com/Egonex-AI/Understand-Anything`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\plugins\understand-anything`
+- **Objetivo:** analisar qualquer codebase, documentacao ou design e gerar um grafo de conhecimento interativo com dashboard visual, explicacoes guiadas e onboarding.
+
+- **`/understand`:** analisa o projeto atual e gera o grafo de conhecimento estruturado usando os agentes especializados (`project-scanner`, `file-analyzer`, `architecture-analyzer`, `graph-reviewer`).
+- **`/understand-dashboard`:** abre/gera o dashboard visual interativo para explorar o grafo no navegador.
+- **`/understand-chat` / `/understand-explain`:** responde perguntas sobre a arquitetura (`/understand-chat`) ou explica um modulo/fluxo especifico (`/understand-explain`).
+- **`/understand-onboard`:** cria um guia interativo de onboarding e tour pelo codigo (`tour-builder`).
+- **`/understand-diff`:** analisa o impacto de mudancas/diffs sobre o grafo do projeto.
+- **`/understand-domain` / `/understand-knowledge` / `/understand-figma`:** extrai conceitos de dominio (`/understand-domain`), indexa bases de conhecimento/artigos (`/understand-knowledge`) ou analisa designs do Figma (`/understand-figma`).
+
+---
+
+## 18. Trail of Bits Security Skills (`97 skills`)
+
+- **Origem:** `https://github.com/trailofbits/skills`
+- **Instalacao:** `C:\Users\arthu\.gemini\config\skills\` (instalado via `npx -y skills add trailofbits/skills -g -a antigravity -s '*' --copy -y`)
+- **Objetivo:** biblioteca profissional de seguranca ofensiva/defensiva, auditoria de codigo, analise estatica, triagem de vulnerabilidades e revisao de linguagens de sistemas.
+
+- **Auditoria, contexto e triagem:** `/audit-context-building`, `/audit-prep-assistant`, `/entry-point-analyzer`, `/differential-review`, `/variant-analysis`, `/taint-trace`, `/slicing-code-context`, `/cvss-scoring`, `/fp-check`, `/vulnerability-triage-brocards`, `/sharp-edges`, `/insecure-defaults`, `/supply-chain-risk-auditor`, `/agentic-actions-auditor`.
+- **Analise estatica, regras e testes:** `/static-analysis`, `/semgrep-rule-creator`, `/semgrep-rule-variant-creator`, `/yara-rule-authoring`, `/property-based-testing`, `/mutation-testing`, `/spec-to-code-compliance`, `/patching-bugs`, `/post-patch-validation`, `/regression-hunt`, `/constant-time-analysis`, `/zeroize-audit`.
+- **Trailmark (fluxo estruturado de auditoria):** `/trailmark`, `/trailmark-structural`, `/trailmark-finding-triage`, `/trailmark-review-gate`, `/trailmark-summary`, `/trailmark-variant-neighborhood`.
+- **Revisao por linguagem e contratos:** `/c-review`, `/modern-cpp`, `/rust-review`, `/modern-python`, `/building-secure-contracts`, `/firebase-apk-scanner`, `/burpsuite-project-parser`, `/dwarf-expert`.
+- **Qualidade e produtividade de engenharia:** `/code-improver`, `/pr-improver`, `/skill-improver`, `/review-walkthrough`, `/second-opinion`, `/diagramming-code`, `/git-cleanup`, `/github-triage`, `/open-sourcing`.
+
+---
+
+## 19. Servidores MCP Adicionais (`task-master-ai` e `serena`)
+
+- **Arquivo de configuracao:** `C:\Users\arthu\.gemini\config\mcp_config.json` (junto com `windows-mcp`).
+
+- **`task-master-ai` (`eyaltoledano/claude-task-master`, v0.43.1)**
+  - **O que faz:** expoe ferramentas MCP para quebrar PRDs em tarefas e subtarefas, gerenciar dependencias, prioridades e acompanhar o progresso do projeto diretamente pelo agente.
+  - **Comando configurado:** `npx -y task-master-ai`
+
+- **`serena` (`oraios/serena`, v2.1.1)**
+  - **O que faz:** expoe ferramentas MCP semanticas baseadas em Language Servers (LSP) para buscar definicoes, referencias e editar/refatorar codigo por simbolos (em vez de ler arquivos inteiros), reduzindo tokens em repositorios grandes.
+  - **Comando configurado:** `uvx --from git+https://github.com/oraios/serena serena start-mcp-server`
+
+---
+
+## 20. Ferramentas CLI de Engenharia e Seguranca (`specify` e `strix`)
+
+- **`specify` (`github/spec-kit`, `specify-cli` v1.4.9)**
+  - **Instalacao:** `C:\Users\arthu\.local\bin\specify.exe` (`uv tool install specify-cli --from git+https://github.com/github/spec-kit.git`)
+  - **O que faz:** inicializa projetos com Spec-Driven Development (SDD), templates de especificacao, extensoes de bug-fixing/avaliacao e integracao com agentes de codigo.
+  - **Exemplos no terminal:** `specify init <nome-projeto>`, `specify check`, `specify extension search`.
+
+- **`strix` (`usestrix/strix`, `strix-agent` v1.8.0)**
+  - **Instalacao:** `C:\Users\arthu\.local\bin\strix.exe` (`uv tool install strix-agent`)
+  - **O que faz:** executa pentesting autonomo com IA sobre diretorios ou aplicacoes alvo para encontrar e propor correcoes de vulnerabilidades.
+  - **Pre-requisitos para rodar scans:** **Docker** instalado e rodando + variavel `LLM_API_KEY` (e `STRIX_LLM`) configurada.
+  - **Exemplo no terminal:** `strix --target ./app-directory`
+
+---
+
+## 21. Antigravity CLI (`agy v1.5.25`)
 
 - **Executavel:** `C:\Users\arthu\AppData\Local\agy\bin\agy.exe`
 - **Objetivo:** operar sessoes, plugins, MCPs e configuracoes do Antigravity direto pelo terminal.

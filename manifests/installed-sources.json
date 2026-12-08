@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "repo": "https://github.com/theSenf3i/my-skills",
   "default_tools_dir": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas",
   "plugins": [
@@ -67,6 +67,16 @@
       "name": "ponytail",
       "source": "https://github.com/dietrichgebert/ponytail",
       "install": "agy plugin install https://github.com/dietrichgebert/ponytail"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "install": "agy plugin install https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    {
+      "name": "understand-anything",
+      "source": "https://github.com/Egonex-AI/Understand-Anything",
+      "install": "git clone --depth 1 https://github.com/Egonex-AI/Understand-Anything && agy plugin install ./Understand-Anything/understand-anything-plugin"
     }
   ],
   "global_skills": [
@@ -120,6 +130,40 @@
       "source": "https://github.com/cloudflare/security-audit-skill",
       "install": "npx -y skills add cloudflare/security-audit-skill -g -a antigravity -s '*' --copy -y",
       "note": "Altamente recomendada em tudo que envolver mais de um usuario ou risco/exposicao na internet."
+    },
+    {
+      "name": "trailofbits-skills",
+      "source": "https://github.com/trailofbits/skills",
+      "install": "npx -y skills add trailofbits/skills -g -a antigravity -s '*' --copy -y"
+    }
+  ],
+  "mcp_servers": [
+    {
+      "name": "task-master-ai",
+      "source": "https://github.com/eyaltoledano/claude-task-master",
+      "config": "C:\\Users\\arthu\\.gemini\\config\\mcp_config.json",
+      "command": "npx -y task-master-ai"
+    },
+    {
+      "name": "serena",
+      "source": "https://github.com/oraios/serena",
+      "config": "C:\\Users\\arthu\\.gemini\\config\\mcp_config.json",
+      "command": "uvx --from git+https://github.com/oraios/serena serena start-mcp-server"
+    }
+  ],
+  "cli_tools": [
+    {
+      "name": "specify-cli",
+      "source": "https://github.com/github/spec-kit",
+      "install": "uv tool install specify-cli --from git+https://github.com/github/spec-kit.git",
+      "executable": "specify"
+    },
+    {
+      "name": "strix-agent",
+      "source": "https://github.com/usestrix/strix",
+      "install": "uv tool install strix-agent",
+      "executable": "strix",
+      "prerequisites": "Docker rodando + LLM_API_KEY"
     }
   ],
   "reference_tools": [
