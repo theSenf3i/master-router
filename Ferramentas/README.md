@@ -1,5 +1,5 @@
 # Ferramentas Locais
 
-Pasta padrao local usada pela skill `/add-coisa-top` para armazenar programas, utilitarios, scripts e repositorios de bibliotecas baixados nesta maquina.
+Esta é a pasta padrão usada pela habilidade `/add-coisa-top` para guardar programas, utilitários, scripts e repositórios de bibliotecas baixados diretamente neste computador.
 
-Os arquivos baixados aqui sao ignorados pelo `.gitignore` para manter o repositorio `my-skills` leve; o registro e os comandos de reinstalacao ficam em `../manifests/installed-sources.json`.
+Todo o conteúdo baixado aqui fica de fora do controle de versão pelo arquivo `.gitignore`, mantendo o repositório `my-skills` leve e rápido para clonar. O registro completo de cada origem e os comandos exatos para reinstalar tudo em outra máquina ficam salvos em [installed-sources.json](../manifests/installed-sources.json).
