@@ -132,8 +132,9 @@ DOMAIN_SIGNALS: list[tuple[str, list[str], list[str], list[str]]] = [
             "zach-d-films", "zach-3d-films", "stick-figure", "map-route", "breakdown",
             "kurzgesagt", "low-poly", "minecraft", "dan-koe", "reel", "reels", "shorts",
             "tiktok", "video explicativo", "short video", "short-form", "youtube shorts",
+            "ghost-editor", "talking head", "cortes", "clips", "clipe", "legendas", "captions",
         ],
-        ["zach-d-films", "stick-figure", "short-form-video", "explainer-video"],
+        ["shorts", "ghost-editor", "ffmpeg-skill", "short-form-video", "explainer-video"],
         [],
     ),
     (
@@ -143,8 +144,20 @@ DOMAIN_SIGNALS: list[tuple[str, list[str], list[str], list[str]]] = [
             "audiogram", "talking-head", "motion graphics", "video", "animacao", "animation",
             "after effects", "infografico", "infographic", "chart-animation", "promo video",
             "product demo", "explainer", "video de apresentacao", "launch video", "mp4", "webm",
+            "ffmpeg", "editar video", "edit video", "make-the-film", "curta", "short film",
+            "showreel", "repo-launch-video", "transcricao", "whisper", "yt-dlp", "loudness",
         ],
-        ["explainer-video", "motion-art-direction", "remotion-video", "manim"],
+        ["ffmpeg-skill", "make-the-film", "explainer-video", "motion-art-direction", "remotion-video", "repo-launch-video", "manim"],
+        [],
+    ),
+    (
+        "pixel-art-3d-explainer",
+        [
+            "pixel art", "pixelart", "pixelcore", "sprite", "spritesheet", "retro game",
+            "inkworks", "how it works", "3d explainer", "cutaway", "drafting sheet", "mecanismo 3d",
+            "folha de engenharia", "blueprint 3d",
+        ],
+        ["pixelcore", "inkworks", "create-game-assets", "threejs-scene-setup"],
         [],
     ),
     (

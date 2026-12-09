@@ -7,10 +7,10 @@
 
 # Pera's Skills
 
-**A graph-powered brain for Antigravity: 809 skills & commands, 84 agents, and zero token waste trying to guess what to load.**
+**A graph-powered brain for Antigravity: 817 skills & commands, 84 agents, and zero token waste trying to guess what to load.**
 
-![Skills](https://img.shields.io/badge/Invocable-809-0f172a?style=for-the-badge)
-![Graph Nodes](https://img.shields.io/badge/Graph-791_nodes_%7C_363_edges-0284c7?style=for-the-badge)
+![Skills](https://img.shields.io/badge/Invocable-817-0f172a?style=for-the-badge)
+![Graph Nodes](https://img.shields.io/badge/Graph-798_nodes_%7C_380_edges-0284c7?style=for-the-badge)
 ![Agents](https://img.shields.io/badge/Agents-84-16a34a?style=for-the-badge)
 ![Plugins](https://img.shields.io/badge/Plugins-31-7c3aed?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/Bilingual-PT--BR_%7C_EN-ea580c?style=for-the-badge)
@@ -36,7 +36,7 @@ This repository solves that deterministically:
 flowchart LR
     A["User Prompt (PT-BR or EN)"] --> B["Technical Keyword Extraction"]
     B --> C["route_lookup.py (Deterministic Lookup)"]
-    C --> D["SKILL_GRAPH.json (791 nodes / 363 edges)"]
+    C --> D["SKILL_GRAPH.json (798 nodes / 380 edges)"]
     D --> E["1-Hop Expansion (composes_with / supersedes)"]
     E --> F["[card] Skills: inline micro-rules (zero read_file)"]
     E --> G["[full-read] Skills: deep technical docs on demand"]
@@ -49,7 +49,7 @@ flowchart LR
 | Graph Mode | Current Count | Used For | Read Cost |
 |---|---:|---|---|
 | **`[card]`** | 289 nodes | Discipline, review, UI polish, and short checklists (`karpathy-guidelines`, `verification-before-completion`, `antislop`, `audio-design`, `slides`, etc.) | **Zero `read_file`** — executable micro-card is embedded straight into the lookup output |
-| **`[full-read]`** | 502 nodes | Dense technical playbooks, APIs, and strict workflows (`roblox-*`, `fps-shooter`, `remotion-video`, `api-design`, `add-coisa-top`, etc.) | **Surgical `read_file`** — loaded in full only when matched in the active subgraph |
+| **`[full-read]`** | 509 nodes | Dense technical playbooks, APIs, and strict workflows (`roblox-*`, `fps-shooter`, `remotion-video`, `ffmpeg-skill`, `api-design`, `add-coisa-top`, etc.) | **Surgical `read_file`** — loaded in full only when matched in the active subgraph |
 
 > [!IMPORTANT]
 > **No artificial skill cap:** multi-domain tasks (like a Roblox game with audio, UI, physics, and datastores) activate the **entire relevant cluster** while generic-word filtering prevents false positives (e.g., a landing page will never accidentally trigger GameDev skills).
@@ -60,9 +60,9 @@ flowchart LR
 
 | Component | Count | Source |
 |---|---:|---|
-| **Invocable catalog items** | **809** | `694` skills + `16` built-in + `99` commands ([CATALOGO_INDEX.json](./catalogo/CATALOGO_INDEX.json)) |
-| **Skills Graph nodes** | **791** | `289` `[card]` + `502` `[full-read]` ([SKILL_GRAPH.json](./catalogo/SKILL_GRAPH.json)) |
-| **Skills Graph edges** | **363** | `composes_with`, `references`, and `supersedes` relationships |
+| **Invocable catalog items** | **817** | `701` skills + `17` built-in + `99` commands ([CATALOGO_INDEX.json](./catalogo/CATALOGO_INDEX.json)) |
+| **Skills Graph nodes** | **798** | `289` `[card]` + `509` `[full-read]` ([SKILL_GRAPH.json](./catalogo/SKILL_GRAPH.json)) |
+| **Skills Graph edges** | **380** | `composes_with`, `references`, and `supersedes` relationships |
 | **Specialized agents** | **84** | Reviewers, architects, and domain specialists |
 | **Installed plugins** | **31** | Tracked in [installed-sources.json](./manifests/installed-sources.json) |
 | **Active rules** | **123** | Stack-specific engineering rules |

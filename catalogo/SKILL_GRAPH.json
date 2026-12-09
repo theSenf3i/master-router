@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-08",
+  "generated_at": "2026-12-09",
   "counts": {
-    "nodes": 791,
-    "edges": 363,
+    "nodes": 798,
+    "edges": 380,
     "card_mode": 289,
-    "full_mode": 502,
+    "full_mode": 509,
     "agents": 84,
     "mcp_servers": 5
   },
@@ -2685,6 +2685,18 @@
       "line_count": 46,
       "card": "Guided feature development with codebase understanding and architecture focus | Regras: read the feature request carefully; identify requirements, constraints, and acceptance criteria; ask clarifying questions if the request is ambiguous; use `code-explorer` to analyze the relevant existing code"
     },
+    "ffmpeg-skill": {
+      "name": "ffmpeg-skill",
+      "kind": "skill",
+      "source": "global",
+      "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\ffmpeg-skill\\SKILL.md",
+      "description": "Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence removal, sync, loudness, HDR to SDR, platform exports and checks. Use whenever the user mentions a video or audio file (mp4, mov, wav, m4a), footage, captions, a reel or short, YouTube/TikTok delivery, LUFS or ffmpeg, even without saying \"edit\". Needs FFmpeg 6.1+ and Python 3.10+; stdlib only, no cloud.",
+      "manual_only": false,
+      "read_mode": "full",
+      "line_count": 172,
+      "card": "Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence removal, sync, loudness, HDR to SDR, platform | Regras: Probe what you plan from** (`probe.py`); plan from real numbers, never assumptions.; Prefer lossless:** no re-encode when a cut, remux or audio-only change suffices.; Plan with `--dry-run --json`, then run.** Trust `--json` numbers, not the summary line.; Chain:** colo"
+    },
     "figma-3d-transforms": {
       "name": "figma-3d-transforms",
       "kind": "skill",
@@ -3284,6 +3296,18 @@
       "read_mode": "card",
       "line_count": 33,
       "card": "Enforces authenticated gh CLI workflows over unauthenticated curl, WebFetch, and MCP fetch patterns. Use when working with GitHub URLs, API  | Regras: The target is not GitHub.; Plain local git operations already solve the task.; Prefer `gh repo view`, `gh pr view`, `gh pr list`, `gh issue view`, and `gh api` over unauthenticated `curl` or `wget`.; Prefer cloning a repository and reading files locally over fetching `"
+    },
+    "ghost-editor": {
+      "name": "ghost-editor",
+      "kind": "skill",
+      "source": "global",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\ghost-editor\\SKILL.md",
+      "description": "Open-source AI video editor for Claude Code. Turns a raw talking-head phone recording (retakes, pauses, false starts) into a finished vertical 1080x1920 reel for Instagram, TikTok or Shorts: the best take of each sentence, pause trimming, word-timed captions that never cover the face, motion scenes on the spoken word, sound effects mixed against the voice and checked B-roll. Use when the user hands over a talking-head video and says \"edit this\", \"make a reel\", \"make it look like this video\", \"add captions/sound effects\", \"pick the best takes\", \"remove the pauses\", asks for a re-cut, or names a style. 19 named styles (recipes/, docs/PLAYBOOK.md): Clean OS, Seoul list, RESULT, Face RESULT, stan style, vector explainer, POV montage, Whiteboard, Kinetic doc, Step Deck, Product page, Tactile paper, Caption News, News Package, Telestrator, Halftone Dossier, Swiss Grid, Data Story, Hologram HUD. One-word presets: clean, editorial, meme, cinematic, launch, kinetic, pop. Not for landscape screen recordings.",
+      "manual_only": false,
+      "read_mode": "full",
+      "line_count": 510,
+      "card": "Open-source AI video editor for Claude Code. Turns a raw talking-head phone recording (retakes, pauses, false starts) into a finished vertic | Regras: One reel = one FRESH helper** (Agent tool). Never one helper for several reels or a wave. The session that talks to; Model per step:** Opus (the default) plans and judges: takes, hook, beats, components, `reel.py`, snapshots, the; Little code per reel:** a named style'"
     },
     "git-guardrails-claude-code": {
       "name": "git-guardrails-claude-code",
@@ -4137,6 +4161,18 @@
       "line_count": 150,
       "card": "Prevent AI style drift on legacy projects by scanning the codebase for implicit conventions, resolving conflicts with the operator one at a  | Regras: User types `/inherit-legacy-style`; User mentions onboarding AI onto a hand-written legacy project; User is worried about AI-generated code \"drifting\" from existing project conventions; User wants to extract and codify their project's implicit coding rules"
     },
+    "inkworks": {
+      "name": "inkworks",
+      "kind": "skill",
+      "source": "global",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\inkworks\\SKILL.md",
+      "description": "Builds interactive 3D \"how it works\" explainer pages for any machine or mechanism (engines, pumps, locks, gearboxes, turbines, printers, hearts) in the Inkworks look, a white engineering drawing with ink-outlined three.js parts, numbered balloon labels and a cycle you can slow down, step, scrub and orbit. Two layouts, a full drafting sheet with instruments and a cycle chart, or a clean figure card with the model alone. You write one mechanism file of geometry, kinematics and words, the kit does the rest. Also records a frame-exact 60 fps walkthrough clip with a visible cursor and can add a code-synthesised sound track. Use for \"3D explainer of how X works\", \"interactive simulation of an engine\", \"animated cutaway\", \"inkworks\", \"drafting sheet\", \"blueprint style 3D page\", \"explain this mechanism in 3D\", or a clip of one for X or YouTube.",
+      "manual_only": false,
+      "read_mode": "full",
+      "line_count": 56,
+      "card": "Builds interactive 3D \"how it works\" explainer pages for any machine or mechanism (engines, pumps, locks, gearboxes, turbines, printers, hearts) in the Inkworks look, a white engineering drawing with ink-outlined three.js parts, numbered balloon labels and a c"
+    },
     "input-systems": {
       "name": "input-systems",
       "kind": "skill",
@@ -4928,6 +4964,18 @@
       "read_mode": "card",
       "line_count": 146,
       "card": "Polimento de UI: estados hover/focus/active/disabled/empty, areas de clique generosas, transicoes rapidas (150-250ms), alinhamento optico e zero overflow."
+    },
+    "make-the-film": {
+      "name": "make-the-film",
+      "kind": "skill",
+      "source": "global",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\make-the-film\\SKILL.md",
+      "description": "How to work when making a short film or motion piece with picture and sound from an open brief, such as a one-line prompt, a launch film, a title sequence or a showreel. Use when the film is yours to make end to end.",
+      "manual_only": false,
+      "read_mode": "full",
+      "line_count": 52,
+      "card": "How to work when making a short film or motion piece with picture and sound from an open brief, such as a one-line prompt, a launch film, a title sequence or a showreel. Use when the film is yours to make end to end."
     },
     "manim": {
       "name": "manim",
@@ -5876,6 +5924,18 @@
       "read_mode": "full",
       "line_count": 225,
       "card": "Engine-neutral physics tuning with Godot checks: fixed timestep and interpolation, CCD against tunnelling, damping, solver iterations and co | Regras: Read the current settings first**: tick rate, max steps per frame, interpolation, physics; Simulate in the fixed step.** Forces, velocities and collision reads go in; Interpolate rendering** between ticks with the engine's built-in option before; Stop tunnelling**: kee"
+    },
+    "pixelcore": {
+      "name": "pixelcore",
+      "kind": "skill",
+      "source": "global",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\pixelcore\\SKILL.md",
+      "description": "Builds pixel-art scenes, games, films and seamless loops, stills, posters, UI screens and animated characters that are lit, layered and alive, on a bundled zero-dependency WebGL2 engine. Works for any subject from whatever the user brings (words alone, a photo, a painting, pixel art, a sketch, a screenshot of their own game, a clip), at any frame size. Composes everything from general primitives: depth planes; surfaces with a shape, a form and a material; computed 2D light with shadows, occlusion, reflections, gloss, haze and glow; motion operators for any painted shape. Procedural, no sprite sheets. Ships Node scripts for planning from a reference, capture, timed look rounds and recording. Use when the user asks for pixel art, retro or 16-bit visuals, a 2D game, side-scroller, platformer or top-down game, a pixel animation, walk cycle or creature, a parallax scene, 2D lighting, a pixel GIF, loop or wallpaper, or a pixel menu or HUD, even with no engine named. Not for vector, 3D or photoreal art.",
+      "manual_only": false,
+      "read_mode": "full",
+      "line_count": 231,
+      "card": "Builds pixel-art scenes, games, films and seamless loops, stills, posters, UI screens and animated characters that are lit, layered and aliv | Regras: Squint for value: 3–5 bands become planes. 2. Trace each big silhouette as a box or outline in fractions of the; First version**: the kind's page shows the plan lit; masses, value order and key match at 1× (masses are judged on `prelut`).; A pitched plane is drawn tilt"
     },
     "pixijs-rendering": {
       "name": "pixijs-rendering",
@@ -6849,6 +6909,18 @@
       "line_count": 42,
       "card": "Use when independently verifying a supplied PoC against fresh live before/after deployments. | Regras: Read the [standard](../../docs/regression-definition.md) and; Check real interface reachability using only the claimed user's/attacker's access.; Write and seal `replay.json`, referencing the reproduction record and original; Status: `complete` or `blocked`, matching the record."
     },
+    "repo-launch-video": {
+      "name": "repo-launch-video",
+      "kind": "skill",
+      "source": "global",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\repo-launch-video\\SKILL.md",
+      "description": "Make a short launch or release video for a software project from its own repository. Reads the README, package manifest, changelog and examples, collects only facts the repo states, then shows the real thing (its actual code, commands, output and API names) moving on one continuous stage instead of a deck of title slides, and renders a 15–30s MP4 plus a README GIF. Use when someone asks for a launch video, demo video, release video, promo or \"what this project does\" video for a repo, library, CLI, API or developer tool, or for a video of a new version or changelog.",
+      "manual_only": false,
+      "read_mode": "full",
+      "line_count": 69,
+      "card": "Make a short launch or release video for a software project from its own repository. Reads the README, package manifest, changelog and examp | Regras: `README*`: the tagline, the first code example, the feature list, the install line.; The manifest (`package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, …): exact name, install command, binary name.; `CHANGELOG*` or the latest release notes, if the video is about a"
+    },
     "repo-scan": {
       "name": "repo-scan",
       "kind": "skill",
@@ -7652,6 +7724,18 @@
       "read_mode": "card",
       "line_count": 130,
       "card": "Ship a finished vertical video to TikTok, YouTube Shorts, and Instagram Reels. Checks the file against each platform's limits, writes native | Regras: the user says \"post this as a Short\", \"put this on TikTok and Reels\", \"upload this everywhere\", or \"schedule this video\"; a launch or demo clip needs platform-specific titles and captions; Nothing is published or scheduled without an explicit yes on the exact captions,"
+    },
+    "shorts": {
+      "name": "shorts",
+      "kind": "skill",
+      "source": "global",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\shorts\\SKILL.md",
+      "description": "Interactive longform-to-shortform video creator. Extracts viral-ready short clips from long videos using Claude as the orchestrator. Transcribes with faster-whisper (GPU), Claude scores and presents candidate segments interactively, user picks and adjusts, Remotion renders premium animated captions (Bold/Bounce/Clean styles), FFmpeg exports platform-optimized files (YouTube Shorts, TikTok, Instagram Reels). Use when user says \"shorts\", \"short clips\", \"shortform\", \"extract clips\", \"tiktok from video\", \"reels from video\", \"vertical clips\", or \"create shorts\".",
+      "manual_only": false,
+      "read_mode": "full",
+      "line_count": 317,
+      "card": "Interactive longform-to-shortform video creator. Extracts viral-ready short clips from long videos using Claude as the orchestrator. Transcr | Regras: `segments[]` — WhisperX-style with word timestamps (for Claude to read); `captions[]` — Remotion-native `{text, startMs, endMs}` array (for rendering); talking-head**: Face-tracked center crop to 9:16; screen**: Letterboxed framed layout (content centered, dark padding"
     },
     "shot-composition": {
       "name": "shot-composition",
@@ -10074,6 +10158,12 @@
       "weight": 12
     },
     {
+      "from": "ffmpeg-skill",
+      "to": "audio-design",
+      "type": "composes_with",
+      "weight": 20
+    },
+    {
       "from": "figma-generate-design",
       "to": "figma-code-connect",
       "type": "references",
@@ -10264,6 +10354,24 @@
       "to": "design",
       "type": "references",
       "weight": 12
+    },
+    {
+      "from": "ghost-editor",
+      "to": "ffmpeg-skill",
+      "type": "composes_with",
+      "weight": 24
+    },
+    {
+      "from": "ghost-editor",
+      "to": "short-form-video",
+      "type": "composes_with",
+      "weight": 18
+    },
+    {
+      "from": "ghost-editor",
+      "to": "talking-head",
+      "type": "composes_with",
+      "weight": 20
     },
     {
       "from": "go-build",
@@ -10464,6 +10572,24 @@
       "weight": 12
     },
     {
+      "from": "inkworks",
+      "to": "explainer-video",
+      "type": "composes_with",
+      "weight": 18
+    },
+    {
+      "from": "inkworks",
+      "to": "soundtrack",
+      "type": "composes_with",
+      "weight": 16
+    },
+    {
+      "from": "inkworks",
+      "to": "threejs-scene-setup",
+      "type": "composes_with",
+      "weight": 22
+    },
+    {
       "from": "instinct-import",
       "to": "instinct-status",
       "type": "references",
@@ -10564,6 +10690,24 @@
       "to": "grilling",
       "type": "references",
       "weight": 12
+    },
+    {
+      "from": "make-the-film",
+      "to": "ffmpeg-skill",
+      "type": "composes_with",
+      "weight": 22
+    },
+    {
+      "from": "make-the-film",
+      "to": "motion-art-direction",
+      "type": "composes_with",
+      "weight": 20
+    },
+    {
+      "from": "make-the-film",
+      "to": "soundtrack",
+      "type": "composes_with",
+      "weight": 22
     },
     {
       "from": "manim",
@@ -10732,6 +10876,18 @@
       "to": "security-review",
       "type": "references",
       "weight": 12
+    },
+    {
+      "from": "pixelcore",
+      "to": "create-game-assets",
+      "type": "composes_with",
+      "weight": 22
+    },
+    {
+      "from": "pixelcore",
+      "to": "game-feel",
+      "type": "composes_with",
+      "weight": 18
     },
     {
       "from": "plan",
@@ -11358,6 +11514,18 @@
       "weight": 18
     },
     {
+      "from": "repo-launch-video",
+      "to": "explainer-video",
+      "type": "composes_with",
+      "weight": 20
+    },
+    {
+      "from": "repo-launch-video",
+      "to": "remotion-video",
+      "type": "composes_with",
+      "weight": 24
+    },
+    {
       "from": "resume-session",
       "to": "save-session",
       "type": "references",
@@ -11458,6 +11626,24 @@
       "to": "variant-analysis",
       "type": "references",
       "weight": 12
+    },
+    {
+      "from": "shorts",
+      "to": "ffmpeg-skill",
+      "type": "composes_with",
+      "weight": 24
+    },
+    {
+      "from": "shorts",
+      "to": "remotion-video",
+      "type": "composes_with",
+      "weight": 22
+    },
+    {
+      "from": "shorts",
+      "to": "short-form-video",
+      "type": "composes_with",
+      "weight": 18
     },
     {
       "from": "skill-create",

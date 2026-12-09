@@ -52,6 +52,13 @@ FULL_MODE_SKILLS = {
     "council",
     "gan-style-harness",
     "explainer-video",
+    "ffmpeg-skill",
+    "shorts",
+    "ghost-editor",
+    "pixelcore",
+    "make-the-film",
+    "inkworks",
+    "repo-launch-video",
 }
 
 CURATED_EDGES: list[tuple[str, str, str, int]] = [
@@ -79,6 +86,23 @@ CURATED_EDGES: list[tuple[str, str, str, int]] = [
     ("remotion-video", "motion-art-direction", "composes_with", 22),
     ("remotion-video", "soundtrack", "composes_with", 18),
     ("explainer-video", "motion-art-direction", "composes_with", 20),
+    ("ffmpeg-skill", "audio-design", "composes_with", 20),
+    ("shorts", "ffmpeg-skill", "composes_with", 24),
+    ("shorts", "remotion-video", "composes_with", 22),
+    ("shorts", "short-form-video", "composes_with", 18),
+    ("ghost-editor", "ffmpeg-skill", "composes_with", 24),
+    ("ghost-editor", "talking-head", "composes_with", 20),
+    ("ghost-editor", "short-form-video", "composes_with", 18),
+    ("make-the-film", "ffmpeg-skill", "composes_with", 22),
+    ("make-the-film", "soundtrack", "composes_with", 22),
+    ("make-the-film", "motion-art-direction", "composes_with", 20),
+    ("repo-launch-video", "remotion-video", "composes_with", 24),
+    ("repo-launch-video", "explainer-video", "composes_with", 20),
+    ("pixelcore", "create-game-assets", "composes_with", 22),
+    ("pixelcore", "game-feel", "composes_with", 18),
+    ("inkworks", "threejs-scene-setup", "composes_with", 22),
+    ("inkworks", "explainer-video", "composes_with", 18),
+    ("inkworks", "soundtrack", "composes_with", 16),
     # Frontend / Design / Slides
     ("frontend-design-direction", "make-interfaces-feel-better", "composes_with", 25),
     ("frontend-design-direction", "antislop", "composes_with", 22),
@@ -1203,7 +1227,7 @@ def build_skill_graph(items: list[dict], agents: list[dict], mcps: list[dict]) -
     ]
 
     return {
-        "generated_at": "2026-12-08",
+        "generated_at": "2026-12-09",
         "counts": {
             "nodes": len(nodes),
             "edges": len(edges),
@@ -1231,7 +1255,7 @@ def main() -> None:
         rules_by_stack[r["stack"]].append(r["file"])
 
     index_payload = {
-        "generated_at": "2026-12-08",
+        "generated_at": "2026-12-09",
         "catalog_markdown": str(OUTPUT_MD),
         "counts": {
             "total_invocable": len(items),

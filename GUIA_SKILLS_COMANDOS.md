@@ -594,3 +594,34 @@ Ultima atualizacao: 2026-12-08
   - **O que faz:** gerencia conversas salvas (`list`, `clean`, `compact`).
 - **`agy update` / `agy usage`**
   - **O que faz:** atualiza o binario do `agy` CLI (`update`) ou exibe o uso atual de cota da conta (`usage`).
+
+---
+
+## 22. Pacote Video, Edicao Local, Pixel Art, 3D Interativo e CLIs de Midia
+
+### Skills Globais (`~/.gemini/config/skills/`)
+
+- **`/ffmpeg-skill`** (`kajisho5/ffmpeg-skill`)
+  - **O que faz:** edicao local de video e audio via FFmpeg (41 ferramentas: cortes, legendas, reframe, remocao de silencio, loudness/LUFS, HDR para SDR e exportacao pronta por plataforma, sem nuvem).
+- **`/shorts`** (`agricidaniel/claude-shorts`)
+  - **O que faz:** transforma videos longos em clipes curtos verticais (YouTube Shorts, TikTok, Reels) com transcricao, pontuacao de trechos e legendas animadas via Remotion + FFmpeg.
+- **`/ghost-editor`** (`kurbaitaev/ghost-editor`)
+  - **O que faz:** edita gravacoes cruas de talking-head em reels verticais 1080x1920 com selecao de melhores takes, corte de pausas, legendas sincronizadas e 19 estilos visuais prontos.
+- **`/make-the-film`** (`JamesDimachkie/make-the-film`)
+  - **O que faz:** conduz a producao ponta a ponta de curtas e pecas de motion graphics com imagem e som sincronizados a partir de um brief aberto.
+- **`/repo-launch-video`** (`iart-ai/motion-skills`)
+  - **O que faz:** gera video de lancamento de repositorio/projeto com ritmo, cenas de codigo/UI e acabamento de motion design.
+- **`/pixelcore`** (`xikhar/pixelcore`)
+  - **O que faz:** guia a criacao de jogos, sprites e animacoes em pixel art com regras consistentes de paleta, grid e animacao.
+- **`/inkworks`** (`Moh4696/inkworks-skill`)
+  - **O que faz:** constroi paginas interativas 3D estilo folha de engenharia/blueprint ("como funciona") em Three.js com rotulos numerados, orbita, passo a passo e gravacao de clipe 60 fps.
+
+### Ferramentas CLI de Midia (`uv tool install`)
+
+- **`yt-dlp`** (`yt-dlp/yt-dlp`) — CLI global para download e extracao de audio/video de centenas de plataformas (`yt-dlp -x --audio-format mp3 <url>`).
+- **`whisper`** (`openai/whisper`) — CLI global de transcricao e geracao de legendas (`.srt`/`.vtt`) a partir de audio/video local (`whisper audio.mp3 --language Portuguese`).
+
+### Repositorios de Referencia (`Ferramentas/`)
+
+- **`Ferramentas/MotionClone`** (`LPengYang/MotionClone`) — implementacao ICLR 2025 em PyTorch para clonagem de movimento em geracao de video (indexado localmente com grafo AST em `graphify-out/graph.json`).
+- **`Ferramentas/awesome-claude-code`** (`hesreallyhim/awesome-claude-code`) — catalogo de referencia local de skills, plugins e ferramentas da comunidade.

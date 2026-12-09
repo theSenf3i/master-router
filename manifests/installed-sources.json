@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "repo": "https://github.com/theSenf3i/my-skills",
   "default_tools_dir": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas",
   "plugins": [
@@ -140,6 +140,41 @@
       "name": "trailofbits-skills",
       "source": "https://github.com/trailofbits/skills",
       "install": "npx -y skills add trailofbits/skills -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "ffmpeg-skill",
+      "source": "https://github.com/kajisho5/ffmpeg-skill",
+      "install": "npx -y skills add kajisho5/ffmpeg-skill -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "shorts",
+      "source": "https://github.com/agricidaniel/claude-shorts",
+      "install": "npx -y skills add agricidaniel/claude-shorts -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "ghost-editor",
+      "source": "https://github.com/kurbaitaev/ghost-editor",
+      "install": "npx -y skills add kurbaitaev/ghost-editor -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "pixelcore",
+      "source": "https://github.com/xikhar/pixelcore",
+      "install": "npx -y skills add xikhar/pixelcore -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "make-the-film",
+      "source": "https://github.com/JamesDimachkie/make-the-film",
+      "install": "npx -y skills add JamesDimachkie/make-the-film -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "inkworks",
+      "source": "https://github.com/Moh4696/inkworks-skill",
+      "install": "npx -y skills add Moh4696/inkworks-skill -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "repo-launch-video",
+      "source": "https://github.com/iart-ai/motion-skills",
+      "install": "npx -y skills add iart-ai/motion-skills -g -a antigravity -s repo-launch-video --copy -y"
     }
   ],
   "mcp_servers": [
@@ -163,6 +198,18 @@
       "install": "uv tool install strix-agent",
       "executable": "strix",
       "prerequisites": "Docker rodando + LLM_API_KEY"
+    },
+    {
+      "name": "yt-dlp",
+      "source": "https://github.com/yt-dlp/yt-dlp",
+      "install": "uv tool install yt-dlp",
+      "executable": "yt-dlp"
+    },
+    {
+      "name": "openai-whisper",
+      "source": "https://github.com/openai/whisper",
+      "install": "uv tool install openai-whisper",
+      "executable": "whisper"
     }
   ],
   "reference_tools": [
@@ -186,6 +233,18 @@
       "group": "Godot models base",
       "local_dir": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas\\Godot models base",
       "description": "Curated 88-item modular 3D library (11 NPCs on shared skeleton, 20 animations, 57 modular scenery blocks with tiling roads and setProgress construction animations)."
+    },
+    {
+      "group": "MotionClone",
+      "source": "https://github.com/LPengYang/MotionClone",
+      "local_dir": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas\\MotionClone",
+      "description": "ICLR 2025 training-free motion cloning for controllable video generation (PyTorch). Indexed locally with graphify AST graph."
+    },
+    {
+      "group": "awesome-claude-code",
+      "source": "https://github.com/hesreallyhim/awesome-claude-code",
+      "local_dir": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas\\awesome-claude-code",
+      "description": "Curated directory of Claude Code skills, plugins, workflows, and tooling kept locally as reference."
     }
   ]
 }

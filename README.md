@@ -7,10 +7,10 @@
 
 # As Skills do Pera
 
-**Um cerebro organizado em grafo para o Antigravity: 809 skills e comandos, 84 agentes e zero desperdicio de tokens tentando adivinhar o que usar.**
+**Um cerebro organizado em grafo para o Antigravity: 817 skills e comandos, 84 agentes e zero desperdicio de tokens tentando adivinhar o que usar.**
 
-![Skills](https://img.shields.io/badge/Invocaveis-809-0f172a?style=for-the-badge)
-![Graph Nodes](https://img.shields.io/badge/Grafo-791_nos_%7C_363_arestas-0284c7?style=for-the-badge)
+![Skills](https://img.shields.io/badge/Invocaveis-817-0f172a?style=for-the-badge)
+![Graph Nodes](https://img.shields.io/badge/Grafo-798_nos_%7C_380_arestas-0284c7?style=for-the-badge)
 ![Agents](https://img.shields.io/badge/Agentes-84-16a34a?style=for-the-badge)
 ![Plugins](https://img.shields.io/badge/Plugins-31-7c3aed?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/Bilingue-PT--BR_%7C_EN-ea580c?style=for-the-badge)
@@ -36,7 +36,7 @@ Este repositorio resolve isso de forma pratica e deterministica:
 flowchart LR
     A["Pedido do Usuario (PT-BR ou EN)"] --> B["Extracao de Keywords Tecnicas"]
     B --> C["route_lookup.py (Busca Deterministica)"]
-    C --> D["SKILL_GRAPH.json (791 nos / 363 arestas)"]
+    C --> D["SKILL_GRAPH.json (798 nos / 380 arestas)"]
     D --> E["Expansao 1-Hop (composes_with / supersedes)"]
     E --> F["Skills [card]: regras inline (zero read_file)"]
     E --> G["Skills [full-read]: leitura completa sob demanda"]
@@ -51,7 +51,7 @@ Em vez de escolher entre "ler tudo e queimar tokens" ou "limitar skills e perder
 | Modo no Grafo | Quantidade Atual | Quando e usado | Custo de Leitura |
 |---|---:|---|---|
 | **`[card]`** | 289 nos | Skills de disciplina, revisao, UI/anti-slop e checklists curtos (`karpathy-guidelines`, `verification-before-completion`, `antislop`, `audio-design`, `slides`, etc.) | **Zero `read_file`** — o micro-card executavel ja vem embutido na resposta do roteador |
-| **`[full-read]`** | 502 nos | Skills tecnicas densas com receitas de codigo, APIs ou fluxos rigidos (`roblox-*`, `fps-shooter`, `remotion-video`, `api-design`, `add-coisa-top`, etc.) | **`read_file` cirurgico** — lidas por completo apenas quando realmente entram no subgrafo da tarefa |
+| **`[full-read]`** | 509 nos | Skills tecnicas densas com receitas de codigo, APIs ou fluxos rigidos (`roblox-*`, `fps-shooter`, `remotion-video`, `ffmpeg-skill`, `api-design`, `add-coisa-top`, etc.) | **`read_file` cirurgico** — lidas por completo apenas quando realmente entram no subgrafo da tarefa |
 
 > [!IMPORTANT]
 > **Potencia sem teto artificial:** se o pedido envolver varios subdominios ao mesmo tempo (por exemplo, um jogo no Roblox com audio, UI, fisica e datastore), o grafo ativa **todo o cluster necessario** sem cortar skills importantes — ao mesmo tempo em que filtra palavras genericas e falsos positivos (para uma landing page nunca puxar skill de GameDev por acidente).
@@ -62,9 +62,9 @@ Em vez de escolher entre "ler tudo e queimar tokens" ou "limitar skills e perder
 
 | Componente | Quantidade | Onde vive |
 |---|---:|---|
-| **Itens invocaveis no catalogo** | **809** | `694` skills + `16` built-in + `99` comandos ([CATALOGO_INDEX.json](./catalogo/CATALOGO_INDEX.json)) |
-| **Nos no Grafo de Skills** | **791** | `289` `[card]` + `502` `[full-read]` ([SKILL_GRAPH.json](./catalogo/SKILL_GRAPH.json)) |
-| **Arestas no Grafo** | **363** | Relacoes `composes_with`, `references` e `supersedes` |
+| **Itens invocaveis no catalogo** | **817** | `701` skills + `17` built-in + `99` comandos ([CATALOGO_INDEX.json](./catalogo/CATALOGO_INDEX.json)) |
+| **Nos no Grafo de Skills** | **798** | `289` `[card]` + `509` `[full-read]` ([SKILL_GRAPH.json](./catalogo/SKILL_GRAPH.json)) |
+| **Arestas no Grafo** | **380** | Relacoes `composes_with`, `references` e `supersedes` |
 | **Agentes especializados** | **84** | Revisores, arquitetos e especialistas em plugins |
 | **Plugins instalados** | **31** | Registrados em [installed-sources.json](./manifests/installed-sources.json) |
 | **Regras ativas** | **123** | Regras por stack/linguagem indexadas no catalogo |
