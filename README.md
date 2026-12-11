@@ -23,7 +23,7 @@
 
 <br/>
 
-[Para quem esta comecando](#para-quem-esta-comecando) · [Como funciona por dentro](#para-quem-trabalha-com-codigo-arquitetura-tecnica) · [Numeros do acervo](#numeros-reais-do-acervo) · [Estrutura](#organizacao-das-pastas) · [Como usar](#como-usar-no-dia-a-dia) · [`/add-new-stuff`](#adicionar-novas-habilidades-e-ferramentas-add-new-stuff)
+[Para quem esta comecando](#para-quem-esta-comecando) · [Grafo 3D](#grafo-3d-interativo) · [Como funciona por dentro](#para-quem-trabalha-com-codigo-arquitetura-tecnica) · [Numeros do acervo](#numeros-reais-do-acervo) · [Estrutura](#organizacao-das-pastas) · [Como usar](#como-usar-no-dia-a-dia) · [`/add-new-stuff`](#adicionar-novas-habilidades-e-ferramentas-add-new-stuff)
 
 </div>
 
@@ -42,6 +42,22 @@ O **Master Router** resolve isso funcionando como um mapa rapido na entrada da o
 | *"Faz uma landing page limpa e responsiva pro meu app"* | Ativa regras de UI, anti-slop visual e layout mobile (`[card]`), filtrando qualquer manual de jogos ou backend | Pagina com cara de produto real, sem enfeite inutil nem codigo sobrando |
 | *"Cria um jogo no Roblox com sistema de audio, dados salvos e UI"* | Puxa o pacote completo de Roblox (Luau, DataStore, networking, fisica, UI) + guia de audio + checagem final | Nada fica pela metade porque o sistema nao corta ferramentas quando a tarefa pede varias areas juntas |
 | *"Corta esse video vertical e gera legenda em cima"* | Seleciona `ffmpeg-skill` + `shorts` + revisao de entrega, ignorando instrucoes de web ou banco de dados | Passo a passo certeiro com os comandos e formatos de video certos |
+
+---
+
+## Grafo 3D interativo
+
+**[Veja e mexa no grafo completo em 3D aqui](https://thesenf3i.github.io/Patchbay-pro/)** (abre no navegador com orbita 3D, isolamento por dominio, inspecao de cada skill e simulador de roteamento ao vivo).
+
+<a href="https://thesenf3i.github.io/Patchbay-pro/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/master-router-3d-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/master-router-3d-light.png">
+    <img alt="Preview em 3D do grafo completo do Master Router (808 nos e 379 conexoes)" src="./assets/master-router-3d-light.png" width="100%">
+  </picture>
+</a>
+
+> Localmente neste repo, o visualizador fica em [docs/index.html](./docs/index.html). Para abrir sem erro de `importmap`, suba `py -m http.server 41793 --bind 127.0.0.1 --directory docs` ou gere de novo com `py catalogo/build_graph_html.py`.
 
 ---
 
@@ -113,16 +129,21 @@ Estes numeros sao gerados direto do disco pelo script `catalogo/update_catalog.p
 master-router/
 ├── assets/
 │   ├── banner-dark.svg               # Identidade visual (tema escuro)
-│   └── banner-light.svg              # Identidade visual (tema claro)
+│   ├── banner-light.svg              # Identidade visual (tema claro)
+│   ├── master-router-3d-dark.png     # Preview do grafo 3D (tema escuro)
+│   └── master-router-3d-light.png    # Preview do grafo 3D (tema claro)
 ├── master-router/
 │   ├── SKILL.md                      # Definicao e protocolo de 4 passos do roteador
 │   ├── scripts/route_lookup.py       # Motor de busca deterministico em grafo (CLI + JSON)
 │   └── references/                   # Regras de Tier, desempates por dominio e cenarios de teste
 ├── catalogo/
 │   ├── update_catalog.py             # Gerador deterministico do catalogo, indice e grafo
+│   ├── build_graph_html.py           # Gerador do visualizador 3D interativo em Three.js
 │   ├── SKILL_GRAPH.json              # Grafo vivo com nos, arestas e micro-cards
 │   ├── CATALOGO_INDEX.json           # Indice estruturado para consulta rapida
 │   └── CATALOGO_COMPLETO_SKILLS.md   # Inventario completo em Markdown
+├── docs/
+│   └── index.html                    # Visualizador 3D interativo local do grafo
 ├── skills/
 │   ├── add-new-stuff/                # Fluxo guiado para instalar, catalogar, atualizar grafo e subir
 │   ├── godot-pro-stack/              # Pilha avancada para Godot 4 (terreno, voxel, fisica, VFX)

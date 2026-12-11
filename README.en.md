@@ -23,7 +23,7 @@
 
 <br/>
 
-[For newcomers](#for-newcomers) · [Technical architecture](#for-engineers-technical-architecture) · [Inventory numbers](#live-inventory-numbers) · [Repository layout](#repository-layout) · [Daily usage](#daily-usage) · [`/add-new-stuff`](#adding-new-skills-and-tools-add-new-stuff)
+[For newcomers](#for-newcomers) · [Interactive 3D graph](#interactive-3d-graph) · [Technical architecture](#for-engineers-technical-architecture) · [Inventory numbers](#live-inventory-numbers) · [Repository layout](#repository-layout) · [Daily usage](#daily-usage) · [`/add-new-stuff`](#adding-new-skills-and-tools-add-new-stuff)
 
 </div>
 
@@ -42,6 +42,22 @@ When you collect dozens or hundreds of AI guides, commands, and plugins on your 
 | *"Build a clean responsive landing page for my app"* | Loads UI polish, anti-slop rules, and mobile layout (`[card]`) while blocking unrelated game or backend manuals | Product-grade page without visual clutter or bloated code |
 | *"Create a Roblox game with sound, saved player data, and UI"* | Pulls the full Roblox cluster (Luau, DataStore, networking, physics, UI) + audio guide + final verification | Multi-domain tasks get everything they need instead of half-baked output |
 | *"Trim this vertical clip and add top captions"* | Picks `ffmpeg-skill` + `shorts` + delivery check, leaving web and database rules out | Concrete commands and video formats right on the first pass |
+
+---
+
+## Interactive 3D graph
+
+**[Explore and interact with the full 3D graph here](https://thesenf3i.github.io/Patchbay-pro/)** (opens in your browser with 3D orbit, domain isolation, skill inspection, and the live route simulator).
+
+<a href="https://thesenf3i.github.io/Patchbay-pro/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/master-router-3d-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/master-router-3d-light.png">
+    <img alt="Interactive 3D skill graph preview for Master Router (808 nodes and 379 edges)" src="./assets/master-router-3d-light.png" width="100%">
+  </picture>
+</a>
+
+> Locally, the static HTML preview sits at [docs/index.html](./docs/index.html). Run `py -m http.server 41793 --bind 127.0.0.1 --directory docs` to open it in any browser, or regenerate it after catalog edits with `py catalogo/build_graph_html.py`.
 
 ---
 
@@ -113,16 +129,21 @@ Counts below are generated straight from disk by `catalogo/update_catalog.py`:
 master-router/
 ├── assets/
 │   ├── banner-dark.svg               # Visual identity (dark theme)
-│   └── banner-light.svg              # Visual identity (light theme)
+│   ├── banner-light.svg              # Visual identity (light theme)
+│   ├── master-router-3d-dark.png     # Interactive 3D graph preview (dark theme)
+│   └── master-router-3d-light.png    # Interactive 3D graph preview (light theme)
 ├── master-router/
 │   ├── SKILL.md                      # Router definition and 4-step execution protocol
 │   ├── scripts/route_lookup.py       # Deterministic graph lookup engine (CLI + JSON)
 │   └── references/                   # Tier rules, domain tie-breakers, and pressure scenarios
 ├── catalogo/
 │   ├── update_catalog.py             # Deterministic catalog, index, and graph generator
+│   ├── build_graph_html.py           # Three.js interactive 3D graph HTML generator
 │   ├── SKILL_GRAPH.json              # Live skill graph with edges and summary cards
 │   ├── CATALOGO_INDEX.json           # Machine-readable environment inventory
 │   └── CATALOGO_COMPLETO_SKILLS.md   # Full human-readable inventory
+├── docs/
+│   └── index.html                    # Local interactive 3D skill graph viewer
 ├── skills/
 │   ├── add-new-stuff/                # Guided workflow to install, index, rebuild graph, and push
 │   ├── godot-pro-stack/              # Advanced Godot 4 stack (terrain, voxel, physics, VFX)
