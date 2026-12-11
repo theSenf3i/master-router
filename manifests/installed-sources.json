@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-09",
-  "repo": "https://github.com/theSenf3i/my-skills",
+  "repo": "https://github.com/theSenf3i/master-router",
   "default_tools_dir": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas",
   "plugins": [
     {
@@ -111,9 +111,9 @@
       "install": "copy skills/cpp-gamedev-stack to ~/.gemini/config/skills/cpp-gamedev-stack"
     },
     {
-      "name": "add-coisa-top",
-      "source": "local authored skill (skills/add-coisa-top)",
-      "install": "copy skills/add-coisa-top to ~/.gemini/config/skills/add-coisa-top"
+      "name": "add-new-stuff",
+      "source": "local authored skill (skills/add-new-stuff)",
+      "install": "copy skills/add-new-stuff to ~/.gemini/config/skills/add-new-stuff"
     },
     {
       "name": "modular-3d-assets",

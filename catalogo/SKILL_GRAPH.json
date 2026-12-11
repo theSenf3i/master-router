@@ -1,10 +1,10 @@
 {
   "generated_at": "2026-12-09",
   "counts": {
-    "nodes": 798,
-    "edges": 380,
-    "card_mode": 289,
-    "full_mode": 509,
+    "nodes": 808,
+    "edges": 379,
+    "card_mode": 295,
+    "full_mode": 513,
     "agents": 84,
     "mcp_servers": 5
   },
@@ -57,13 +57,13 @@
       "line_count": 158,
       "card": "This skill should be used when the user asks to \"make a video ad\", \"create an animated ad\", \"build a performance/UGC-style ad\", \"batch-produ | Regras: One variable per variant; layout/motion/timing identical across a test.; Hook lands its trigger before 2s; hook and CTA are message-matched in every row.; Every animated value is a pure function of `useCurrentFrame()` — no CSS/library timers.; Dataset is a prop; nothin"
     },
-    "add-coisa-top": {
-      "name": "add-coisa-top",
+    "add-new-stuff": {
+      "name": "add-new-stuff",
       "kind": "skill",
       "source": "global",
       "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
-      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\add-coisa-top\\SKILL.md",
-      "description": "Ingests, classifies, installs, indexes, documents, and syncs any new skill, plugin, MCP server, CLI tool, program, or code library into Antigravity and the theSenf3i/my-skills GitHub repository. Uses C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas as default path for tools/libraries unless the user specifies another directory. Always inspects first and waits for confirmation before installing.",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\add-new-stuff\\SKILL.md",
+      "description": "Ingests, classifies, installs, indexes, documents, and syncs any new skill, plugin, MCP server, CLI tool, program, or code library into Antigravity and the theSenf3i/master-router GitHub repository. Uses C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas as default path for tools/libraries unless the user specifies another directory. Always inspects first and waits for confirmation before installing.",
       "manual_only": false,
       "read_mode": "full",
       "line_count": 83,
@@ -717,6 +717,18 @@
       "line_count": 136,
       "card": "Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with optional generated or  | Regras: User requests banner, cover, or header design; Social media cover/header creation; Ad banner or display ad design; Website hero section visual design"
     },
+    "be-like-pera": {
+      "name": "be-like-pera",
+      "kind": "skill",
+      "source": "global",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\be-like-pera\\SKILL.md",
+      "description": "Use when the user asks to write messages, explanations, docs, commits, or code in the Pera personal style, or invokes /be-like-pera to match their natural PT-BR voice and coding habits across any language.",
+      "manual_only": false,
+      "read_mode": "card",
+      "line_count": 47,
+      "card": "Use when the user asks to write messages, explanations, docs, commits, or code in the Pera personal style, or invokes /be-like-pera to match | Regras: Saudações:** `salve`, `fala`, `opa`, `eae`, `ou`, e `blz` / `beleza` pra puxar papo ou confirmar (no lugar de `tudo certo`).; Explicação técnica casual:** comprimida e prática, com parênteses curtos pra contexto em vez de aula em bullets.; Produção / corporativo:* mens"
+    },
     "beat-sync-editing": {
       "name": "beat-sync-editing",
       "kind": "skill",
@@ -993,24 +1005,48 @@
       "line_count": 102,
       "card": "Monitors and verifies deployed URLs after releases by checking HTTP endpoints, SSE streams, static assets, console errors, and performance r | Regras: Desktop notification (macOS/Linux); Optional: Slack/Discord webhook; Log to `~/.claude/canary-watch.log`; `/browser-qa` for pre-deploy verification"
     },
+    "canva-agent-guide": {
+      "name": "canva-agent-guide",
+      "kind": "skill",
+      "source": "canva",
+      "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-agent-guide\\SKILL.md",
+      "description": "Start here for any Canva task. Explains how to discover the Canva MCP tools and skills available in the current session, which tool to use for which design job, the shape every multi-step Canva workflow follows, and how to write a new Canva skill. Use whenever the user wants to create, edit, review, resize, brand-check, import, export, or bulk-produce a design, presentation, deck, slides, report, doc, poster, flyer, social post, image, or video, even when they do not name Canva; when it is unclear which Canva tool or skill applies; when no existing skill fits a multi-step Canva workflow; or when asked to build or update a Canva skill. For Canva product questions, use the Help Center or the connected help tool if available.",
+      "manual_only": false,
+      "read_mode": "full",
+      "line_count": 193,
+      "card": "Start here for any Canva task. Explains how to discover the Canva MCP tools and skills available in the current session, which tool to use f | Regras: Find the tools.** Look in your tool list for the Canva MCP server; Design or image.** If the user names an image, picture, photo, illustration,; Brand kit or brand template.** A brand kit is colours, fonts, and logos. A; Gather the content.** Collect the text, figures,"
+    },
+    "canva-autofill": {
+      "name": "canva-autofill",
+      "kind": "skill",
+      "source": "canva",
+      "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-autofill\\SKILL.md",
+      "description": "Populate Canva Brand Templates (or existing Canva designs) with structured data through the Canva MCP autofill flow - find a template with data fields, read its field schema, map the user's content to those fields, upload any media, call autofill-design, and hand back the finished design. Use this skill whenever the user wants on-brand Canva output from data rather than from a blank prompt - \"fill in our template\", \"autofill\", \"use the brand template\", \"make one of these for each row / product / store / event\", \"merge this spreadsheet into Canva\", \"personalise this design for each customer\", \"refresh this design with the new numbers\", or any request that pairs a Canva template or template ID with names, copy, images, video or chart data. Also use it when a user asks why a template can't be autofilled or how to set one up for autofill. Prefer this over generating a new design whenever a suitable Brand Template exists.",
+      "manual_only": false,
+      "read_mode": "full",
+      "line_count": 147,
+      "card": "Populate Canva Brand Templates (or existing Canva designs) with structured data through the Canva MCP autofill flow - find a template with d | Regras: Public URL: `upload-asset-from-url` with the URL and an asset name.; Already in Canva: use the supplied asset ID or one returned from inspecting a design. Use `get-assets` to verify known asset IDs.; Read the schema once and build the mapping once.; Upload shared media"
+    },
     "canva-brand-check": {
       "name": "canva-brand-check",
       "kind": "skill",
       "source": "canva",
       "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
-      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\brand-check\\SKILL.md",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-brand-check\\SKILL.md",
       "description": "Check a Canva design against a brand kit and report where it diverges — off-palette colors, non-brand fonts, logo misuse, and off-tone copy. Read-only; makes no changes. Use when the user asks \"is this on brand\", \"check this against our brand kit\", \"do a brand review\", \"does this match our brand guidelines\", or \"brand-check my design\".",
       "manual_only": false,
       "read_mode": "card",
-      "line_count": 74,
-      "card": "Check a Canva design against a brand kit and report where it diverges — off-palette colors, non-brand fonts, logo misuse, and off-tone copy. | Regras: If the kit exposes colors/fonts** → use those exact hex codes and font names as the rubric (precise check).; `Canva:list-brand-kits`. If several, ask which one (or infer from team/context).; Capture whatever the kit exposes (name, thumbnail, and colors/fonts if present"
+      "line_count": 68,
+      "card": "Check a Canva design against a brand kit and report where it diverges — off-palette colors, non-brand fonts, logo misuse, and off-tone copy. | Regras: If the kit exposes colors/fonts** → use those exact hex codes and font names as the rubric (precise check).; `list-brand-kits`. If several, ask which one (or infer from team/context).; Capture whatever the kit exposes (name, thumbnail, and colors/fonts if present).; Re"
     },
     "canva-bulk-create": {
       "name": "canva-bulk-create",
       "kind": "skill",
       "source": "canva",
       "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
-      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\bulk-create\\SKILL.md",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-bulk-create\\SKILL.md",
       "description": "Bulk-create Canva designs from tabular data using a brand template with autofill fields, producing one design per row. Use when users say \"bulk create designs from this CSV\", \"generate one design per row\", \"create a design for each product\", \"batch generate from a template\", or \"autofill a template from a spreadsheet\". Accepts any tabular data source — uploaded files, pasted tables, JSON, or URLs.",
       "manual_only": false,
       "read_mode": "card",
@@ -1022,60 +1058,132 @@
       "kind": "skill",
       "source": "canva",
       "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
-      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\cli\\SKILL.md",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-cli\\SKILL.md",
       "description": "Use the Canva CLI (`canva api`) for Canva REST API workflows with",
       "manual_only": false,
       "read_mode": "card",
       "line_count": 96,
       "card": "Use the Canva CLI (`canva api`) for Canva REST API workflows with | Regras: Start with `canva api --help`, then narrow by resource group.; Use `canva api <group> <command> --help` to inspect flags.; Use `canva api describe <group> <command>` when the command contract is; CLI commands follow REST API operation names, not URL paths."
     },
+    "canva-create-flyer": {
+      "name": "canva-create-flyer",
+      "kind": "skill",
+      "source": "canva",
+      "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-create-flyer\\SKILL.md",
+      "description": "Create a new single-page flyer in Canva from a brief. Collects the facts the flyer must carry, settles paper size and brand starting point, generates an editable design, checks every date, price and contact detail against the source, repairs defects, and returns the edit link plus a print-ready file when asked. Use when the user asks to \"make a flyer\", \"design a flier for our event\", \"create a leaflet or handout\", \"I need something to pin up or hand out\", or wants a printable promo for an event, sale, opening, class, service, job ad or community notice, even if they do not name Canva. Creates a new design; never changes existing ones. Not for many flyers from a spreadsheet (use canva-bulk-create or canva-autofill), changes to an existing flyer (canva-edit-design), social sizes of a flyer (canva-resize-for-social-media), or Instagram posts (canva-instagram-post).",
+      "manual_only": false,
+      "read_mode": "full",
+      "line_count": 163,
+      "card": "Create a new single-page flyer in Canva from a brief. Collects the facts the flyer must carry, settles paper size and brand starting point,  | Regras: Tool descriptions are the source of truth for parameters. Fill `user_intent` wherever the live schema accepts it.; What:** the event, offer or announcement, in the user's words; When:** date, start and end time, and the deadline or expiry of an offer; Where:** venue an"
+    },
     "canva-design-feedback": {
       "name": "canva-design-feedback",
       "kind": "skill",
       "source": "canva",
       "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
-      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\get-design-feedback\\SKILL.md",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-design-feedback\\SKILL.md",
       "description": "Read a Canva design and return structured, actionable design feedback — visual hierarchy, copy/messaging, layout & spacing, consistency, readability, and accessibility. Read-only; makes no changes to the design. Use when the user asks to \"review my design\", \"give me feedback on this\", \"critique my deck/poster/flyer\", \"how can I improve this design\", or \"what's wrong with this slide\".",
       "manual_only": false,
       "read_mode": "card",
-      "line_count": 64,
-      "card": "Read a Canva design and return structured, actionable design feedback — visual hierarchy, copy/messaging, layout & spacing, consistency, rea | Regras: `Canva:get-design` for title and page count.; `Canva:get-design-thumbnail` (and/or `Canva:get-design-pages`) to see each page.; `Canva:get-design-content` for the text.; Optional (typography/color detail): read-only transaction as described above, then cancel it."
+      "line_count": 56,
+      "card": "Read a Canva design and return structured, actionable design feedback — visual hierarchy, copy/messaging, layout & spacing, consistency, rea | Regras: For paginated designs, use `get-design-pages` if you need additional saved page previews.; Visual hierarchy** — does the eye land on the most important thing first? Title/subtitle/body contrast.; Layout & spacing** — alignment, balance, crowding, consistent margins/gut"
     },
     "canva-edit-design": {
       "name": "canva-edit-design",
       "kind": "skill",
       "source": "canva",
       "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
-      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\edit-design\\SKILL.md",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-edit-design\\SKILL.md",
       "description": "Make edits to an existing Canva design — change or fix text, replace/insert/delete images and videos, reformat text (size, weight, style, color, alignment, lists, line height), reposition or resize elements, and update the title. Use when the user wants to change, edit, update, fix, translate, replace, or reformat content in a specific Canva design. This is the safe edit engine that other Canva skills (e.g. implement-feedback) build on.",
       "manual_only": false,
       "read_mode": "card",
-      "line_count": 72,
-      "card": "Make edits to an existing Canva design — change or fix text, replace/insert/delete images and videos, reformat text (size, weight, style, co | Regras: Text content**: `replace_text` (whole element), `find_and_replace_text` (substring); Media**: `update_fill` (replace image/video), `insert_fill` (add image/video), `delete_element`; Layout**: `position_element`, `resize_element`; Metadata**: `update_title`"
+      "line_count": 18,
+      "card": "Make edits to an existing Canva design — change or fix text, replace/insert/delete images and videos, reformat text (size, weight, style, color, alignment, lists, line height), reposition or resize elements, and update the title. Use when the user wants to cha"
     },
     "canva-implement-feedback": {
       "name": "canva-implement-feedback",
       "kind": "skill",
       "source": "canva",
       "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
-      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\implement-feedback\\SKILL.md",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-implement-feedback\\SKILL.md",
       "description": "Implement reviewer feedback on a Canva design. Reads all comment threads, synthesises what reviewers want, makes the clear-cut changes directly, and flags anything that needs a human decision. Use when the user asks to \"implement feedback on my deck\", \"address comments on a design\", \"apply review feedback\", \"fix the comments on my presentation\", or \"implement the feedback\".",
       "manual_only": false,
       "read_mode": "card",
-      "line_count": 108,
-      "card": "Implement reviewer feedback on a Canva design. Reads all comment threads, synthesises what reviewers want, makes the clear-cut changes direc | Regras: Text content**: replace entire text elements (`replace_text`), find-and-replace substrings (`find_and_replace_text`); Media**: replace images/videos (`update_fill`), insert new images/videos (`insert_fill`), delete elements (`delete_element`); Layout**: reposition elem"
+      "line_count": 73,
+      "card": "Implement reviewer feedback on a Canva design. Reads all comment threads, synthesises what reviewers want, makes the clear-cut changes direc | Regras: If the user provides a short link (`canva.link`), call `resolve-shortlink` to get the design URL; If the user provides a full Canva URL, extract the design ID from the URL; Otherwise ask for the design ID or link; Call `list-comments` with the design ID and follow cont"
+    },
+    "canva-instagram-post": {
+      "name": "canva-instagram-post",
+      "kind": "skill",
+      "source": "canva",
+      "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-instagram-post\\SKILL.md",
+      "description": "Create one editable Instagram feed post, Story, or multi-page carousel in Canva from a brief or brand reference.",
+      "manual_only": false,
+      "read_mode": "card",
+      "line_count": 95,
+      "card": "Create one editable Instagram feed post, Story, or multi-page carousel in Canva from a brief or brand reference. | Regras: Format: `[skill:canva-instagram-post] <intent>`; Example: `[skill:canva-instagram-post] Create an Instagram post announcing the spring menu launch`; Only set `user_intent` on tools whose current schema accepts it. Do not add the parameter to tools that do not.; `search-designs`: Find an existing "
+    },
+    "canva-product-ad": {
+      "name": "canva-product-ad",
+      "kind": "skill",
+      "source": "canva",
+      "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-product-ad\\SKILL.md",
+      "description": "Create an editable ecommerce product ad in Canva from the user's own product image. Takes product details from a message, a CSV or spreadsheet, a product page URL, or a connected store such as Shopify; uploads the product photo; generates the ad with create-design using the photo as a reference; confirms the product shown in the ad is the same product as the source photo; checks the price and offer against the source; repairs defects; and returns the edit link. Use when the user asks to \"make an ad for this product\", \"create a product ad\", \"turn this product photo into an ad\", \"make ads for these products from my catalogue\", \"promo for our new sneaker / bottle / sofa\", \"sale ad\", \"launch ad\", or wants a shoppable-looking social or marketplace creative built around a product shot, even if they do not name Canva. Handles up to five products per run. Creates a new design; never changes existing ones. Not for filling a tagged brand template (canva-autofill), a printable flyer (canva-create-flyer), other sizes of a finished ad (canva-resize-for-social-media), or a general Instagram post with no product (canva-instagram-post).",
+      "manual_only": false,
+      "read_mode": "full",
+      "line_count": 221,
+      "card": "Create an editable ecommerce product ad in Canva from the user's own product image. Takes product details from a message, a CSV or spreadshe | Regras: Tool descriptions are the source of truth for parameters. Fill `user_intent` wherever the live schema accepts it.; Product image:** the photo to feature. This is required; a product ad without the real product is a different task.; Product name:** exactly as it should "
     },
     "canva-resize-for-social-media": {
       "name": "canva-resize-for-social-media",
       "kind": "skill",
       "source": "canva",
       "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
-      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\resize-for-social-media\\SKILL.md",
-      "description": "Create channel-ready variants of an existing Canva campaign design. Use when users ask to resize or adapt one campaign for multiple social platforms, produce variants for each channel, turn landscape creative into vertical or square formats, create platform-specific versions, or prepare TikTok, Instagram, LinkedIn, Facebook, YouTube, Pinterest, X, or custom-dimension variations. When they ask for each channel or platform-ready variants and do not name placements or dimensions, use the default channel set in references/channel-formats.md. A named platform plus placement uses that file's lookup table. This skill creates resized copies and returns edit links; use edit-design separately when the user asks to recompose, adjust crop or safe areas, change copy, or use generative fill.",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-resize-for-social-media\\SKILL.md",
+      "description": "Resize existing Canva artwork for TikTok, Instagram, LinkedIn, Facebook, YouTube, Pinterest, X or custom dimensions. Use when users ask for size variants by channel, platform-ready resized copies, or vertical, square and landscape versions of the same artwork. Use the default set in references/channel-formats.md when no placements or dimensions are given, and its lookup table when the user names a platform and placement.",
       "manual_only": false,
       "read_mode": "card",
-      "line_count": 113,
-      "card": "Create channel-ready variants of an existing Canva campaign design. Use when users ask to resize or adapt one campaign for multiple social p | Regras: Direct design ID**: User provides a design ID (starts with \"D\"); Example: \"resize design DABcd1234ef for all social media\"; Use the design ID directly with `get-design` tool to retrieve design information; Direct design URL**: User provides a Canva design link"
+      "line_count": 124,
+      "card": "Resize existing Canva artwork for TikTok, Instagram, LinkedIn, Facebook, YouTube, Pinterest, X or custom dimensions. Use when users ask for  | Regras: Direct design ID**: User provides a design ID (starts with \"D\"); Example: \"resize design DABcd1234ef for all social media\"; Use the design ID directly.; Direct design URL**: User provides a Canva design link"
+    },
+    "canva-social-media-campaign": {
+      "name": "canva-social-media-campaign",
+      "kind": "skill",
+      "source": "canva",
+      "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-social-media-campaign\\SKILL.md",
+      "description": "Create a coordinated, editable social campaign in Canva from a brief, website, product image, document or existing design. Use for a campaign or a set of assets whose copy, crop and layout need adapting across formats or placements. Confirm the plan and use the user's chosen formats. The default Instagram set is a portrait post, a three-page carousel and a 15-second vertical video with a logo end card. A single Instagram design uses canva-instagram-post, size variants use canva-resize-for-social-media, and product-photo ads use canva-product-ad.",
+      "manual_only": false,
+      "read_mode": "card",
+      "line_count": 106,
+      "card": "Create a coordinated, editable social campaign in Canva from a brief, website, product image, document or existing design. Use for a campaig | Regras: Format: `[skill:canva-social-media-campaign] <intent>`; Example: `[skill:canva-social-media-campaign] Create the portrait Instagram post for the spring sale campaign`; Keep this prefix when following guidance from another skill, such as `canva-edit-design`.; Only set `"
+    },
+    "canva-template-autofill-setup": {
+      "name": "canva-template-autofill-setup",
+      "kind": "skill",
+      "source": "canva",
+      "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-template-autofill-setup\\SKILL.md",
+      "description": "Turn a Canva design into a reusable, fillable template. Use when someone wants to reuse, repurpose, scale or bulk-generate from a template, fill a design from emails, CRM, sheets or other data, or prep a design for autofill (e.g. \"I'll use this deck every week with fresh data\", \"make this fillable\", \"tag this template\"). Maps every text, image and chart element to named data fields, shows the schema for approval including what stays fixed, tags a working copy, checks the layout against the original, and hands back a reusable design. Not for one-off designs, resizing across social formats (use canva-resize-for-social-media), or filling a design that is already tagged.",
+      "manual_only": false,
+      "read_mode": "card",
+      "line_count": 74,
+      "card": "Turn a Canva design into a reusable, fillable template. Use when someone wants to reuse, repurpose, scale or bulk-generate from a template,  | Regras: Propose the field schema. Do not tag yet.** Present one table with:; Field name in `snake_case` (e.g. `deck_title`, `problem_1_title`, `statistics_chart_1`); Where it appears (pages / elements); Current placeholder text"
+    },
+    "canva-thumbnail-maker": {
+      "name": "canva-thumbnail-maker",
+      "kind": "skill",
+      "source": "canva",
+      "category": "Frontend, Mobile, UI/UX, Design, Figma e Canva",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\canva\\skills\\canva-thumbnail-maker\\SKILL.md",
+      "description": "Create editable Canva YouTube thumbnails from a user's video or stills. When browser tools are available, research top thumbnails from the last 30 days in the video's category and use their design patterns to build a thumbnail with the user's real frames. Use whenever the user wants a YouTube thumbnail or thumbnail ideas, even if they only paste a video link.",
+      "manual_only": false,
+      "read_mode": "card",
+      "line_count": 47,
+      "card": "Create editable Canva YouTube thumbnails from a user's video or stills. When browser tools are available, research top thumbnails from the l | Regras: Capture the top 8-10 videos: title, views, age, thumbnail image, ID. Screenshot to actually see them.; Local file:** extract 40-80 frames with ffmpeg when available (denser at chapters).; Provided stills:** compare the images directly and use the best frame for the bri"
     },
     "caption-animation": {
       "name": "caption-animation",
@@ -1364,6 +1472,18 @@
       "read_mode": "full",
       "line_count": 545,
       "card": "Baseline cross-project coding conventions for naming, readability, immutability, and code-quality review. Use detailed frontend or backend s | Regras: Use `frontend-patterns` for React, state, forms, rendering, and UI architecture.; Use `backend-patterns` or `api-design` for repository/service layers, endpoint design, validation, and server-specific concerns.; Use `rules/common/coding-style.md` when you need the shor"
+    },
+    "colab-operator": {
+      "name": "colab-operator",
+      "kind": "skill",
+      "source": "global",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\colab-operator\\SKILL.md",
+      "description": "Operate Google Colab environments via the `colab` CLI. Use when asked to create or manage CPU, GPU or TPU sessions, run Python/shell on a remote Colab VM, sync files, automate environment setup (packages, auth, Drive), or export session history.",
+      "manual_only": false,
+      "read_mode": "card",
+      "line_count": 81,
+      "card": "Operate Google Colab environments via the `colab` CLI. Use when asked to create or manage CPU, GPU or TPU sessions, run Python/shell on a re | Regras: Creating or managing CPU, GPU or TPU sessions.; Running Python or shell on a remote Colab VM.; Syncing files between local and remote.; Automating environment setup (packages, auth, Drive)."
     },
     "color-motion": {
       "name": "color-motion",
@@ -9822,12 +9942,6 @@
       "weight": 12
     },
     {
-      "from": "canva-edit-design",
-      "to": "design",
-      "type": "references",
-      "weight": 12
-    },
-    {
       "from": "chief-of-staff",
       "to": "implement-spec",
       "type": "references",
@@ -10717,7 +10831,7 @@
     },
     {
       "from": "master-router",
-      "to": "add-coisa-top",
+      "to": "add-new-stuff",
       "type": "references",
       "weight": 12
     },

@@ -37,7 +37,7 @@ CARD_MODE_SKILLS = {
 }
 
 FULL_MODE_SKILLS = {
-    "add-coisa-top",
+    "add-new-stuff",
     "remotion-video",
     "manim",
     "fps-shooter",
@@ -281,7 +281,7 @@ def categorize(item: dict) -> str:
     # Explicit overrides for high-signal items
     explicit = {
         "master-router": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
-        "add-coisa-top": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
+        "add-new-stuff": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente",
         "godot-pro-stack": "GameDev e Roblox",
         "cpp-gamedev-stack": "GameDev e Roblox",
         "modular-3d-assets": "GameDev e Roblox",
@@ -1040,7 +1040,7 @@ def render_markdown(items: list[dict], agents: list[dict], mcps: list[dict], rul
     lines.append("| Animacao web, matematica (Manim) ou 3D WebGL | `/gsap-web`, `/svg-animation`, `/manim`, `/threejs-animation` | `/lottie-animation`, `/remotion-video`, `/shader-glsl`, `/generative-illustration` |")
     lines.append("| Design, UI, prototipos (Figma / Canva / Web) | `/figma-use` / `/canva-cli` | `/frontend-design-direction`, `/make-interfaces-feel-better`, `/generative_ui` |")
     lines.append("| Gerenciar plugins, skills e automacoes do Antigravity | `/plugin` / `/agy-customizations` | `/automation`, `/antigravity_guide`, `/writing-skills` |")
-    lines.append("| Instalar nova skill, plugin, MCP, ferramenta ou biblioteca e subir no GitHub | `/add-coisa-top` | `agy plugin install`, `npx skills add` |")
+    lines.append("| Instalar nova skill, plugin, MCP, ferramenta ou biblioteca e subir no GitHub | `/add-new-stuff` | `agy plugin install`, `npx skills add` |")
     lines.append("| Modo TDAH (somente quando pedido) | `/i-have-adhd` | Desligar com `stop adhd mode` |")
     lines.append("| Salvar ou retomar contexto entre sessoes | `/save-session` / `/resume-session` | `/checkpoint`, `/unified-memory` |")
     lines.append("")

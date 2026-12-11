@@ -11,7 +11,7 @@ Carregue esta referencia quando houver conflito entre skills semelhantes ou sobr
 - **Roblox / Luau / Studio:** use `/roblox-game` como primaria; complemente com `/roblox-*` apenas se precisar de um subtopico especifico.
 - **Reels/Shorts Animados por Estilo Pronto:** use `animation-skills` (`/zach-d-films`, `/stick-figure`, `/map-route`, `/breakdown`, `/graph`, `/low-poly`, `/minecraft`, `/kurzgesagt`, `/dan-koe`, `/minimalistic-graphics`).
 - **Motion Graphics, Explainers, Anuncios, Manim, Remotion, Web Motion & WebGL:** use os pacotes `iart-ai` (`/explainer-video`, `/short-form-video`, `/ad-creative-video`, `/kinetic-typography`, `/chart-animation`, `/manim`, `/remotion-video`, `/gsap-web`, `/svg-animation`, `/lottie-animation`, `/threejs-animation`, `/generative-illustration`).
-- **Adicionar Nova Skill / Plugin / Ferramenta / Repo:** delegue imediatamente para `/add-coisa-top`.
+- **Adicionar Nova Skill / Plugin / Ferramenta / Repo:** delegue imediatamente para `/add-new-stuff`.
 - **Design Visual & MCPs:** use `figma` (`/figma-use`, `/figma-design-to-code`) ou `canva` (`/canva-cli`) quando envolver arquivos nesses servicos; use `windows-mcp` apenas quando precisar interagir com janelas nativas do Windows.
 
 ## 2. Tabela de Desempate (Evitar Duplicidade)

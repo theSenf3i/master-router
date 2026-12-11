@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Master Router - Roteamento deterministico em grafo para agentes de IA">
+  <defs>
+    <pattern id="dot-grid-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#1e293b"/>
+    </pattern>
+    <radialGradient id="glow-dark" cx="76%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#0f172a" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0b0f17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-bar-dark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" fill="#0b0f17"/>
+  <rect x="12" y="12" width="1176" height="276" rx="16" fill="#0d131f" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="12" y="12" width="1176" height="276" rx="16" fill="url(#dot-grid-dark)" opacity="0.75"/>
+  <rect x="12" y="12" width="1176" height="276" rx="16" fill="url(#glow-dark)"/>
+  <rect x="56" y="42" width="128" height="3" rx="1.5" fill="url(#accent-bar-dark)"/>
+
+  <!-- Left copy -->
+  <text x="56" y="74" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.6" fill="#38bdf8">DETERMINISTIC SKILL GRAPH // PT-BR &amp; EN</text>
+  <text x="56" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2" fill="#f8fafc">Master Router</text>
+  <text x="56" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#cbd5e1">Roteamento deterministico em grafo para agentes de IA</text>
+  <text x="56" y="206" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#94a3b8">827 itens   |   808 nos   |   379 conexoes   |   84 agentes</text>
+
+  <!-- Feature pills -->
+  <rect x="56" y="226" width="154" height="28" rx="7" fill="#111827" stroke="#1e293b" stroke-width="1"/>
+  <text x="133" y="244" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#7dd3fc">Zero LLM no lookup</text>
+
+  <rect x="220" y="226" width="160" height="28" rx="7" fill="#111827" stroke="#1e293b" stroke-width="1"/>
+  <text x="300" y="244" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#86efac">Leitura em 2 niveis</text>
+
+  <rect x="390" y="226" width="118" height="28" rx="7" fill="#111827" stroke="#1e293b" stroke-width="1"/>
+  <text x="449" y="244" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#fcd34d">Tier 1 / 2 / 3</text>
+
+  <!-- Right directed graph -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 766 150 L 822 150" stroke="#475569" stroke-width="2"/>
+    <path d="M 942 150 C 974 150, 974 72, 1006 72" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M 942 150 L 1006 150" stroke="#22c55e" stroke-width="2"/>
+    <path d="M 942 150 C 974 150, 974 228, 1006 228" stroke="#f59e0b" stroke-width="2"/>
+  </g>
+
+  <circle cx="822" cy="150" r="3" fill="#64748b"/>
+  <circle cx="1006" cy="72" r="3" fill="#38bdf8"/>
+  <circle cx="1006" cy="150" r="3" fill="#22c55e"/>
+  <circle cx="1006" cy="228" r="3" fill="#f59e0b"/>
+
+  <!-- Node: Query -->
+  <rect x="668" y="126" width="98" height="48" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <text x="717" y="147" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#f1f5f9">Prompt</text>
+  <text x="717" y="164" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#94a3b8">PT / EN</text>
+
+  <!-- Node: Router -->
+  <rect x="824" y="119" width="118" height="62" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="883" y="145" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#38bdf8">route_lookup</text>
+  <text x="883" y="165" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#cbd5e1">SKILL_GRAPH</text>
+
+  <!-- Node: [card] -->
+  <rect x="1008" y="49" width="132" height="46" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="1074" y="69" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#7dd3fc">[card]</text>
+  <text x="1074" y="86" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#94a3b8">295 inline</text>
+
+  <!-- Node: [full-read] -->
+  <rect x="1008" y="127" width="132" height="46" rx="10" fill="#0f172a" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="1074" y="147" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#86efac">[full-read]</text>
+  <text x="1074" y="164" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#94a3b8">513 sob demanda</text>
+
+  <!-- Node: Verify -->
+  <rect x="1008" y="205" width="132" height="46" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="1074" y="225" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#fcd34d">Verify</text>
+  <text x="1074" y="242" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#94a3b8">prova real</text>
+</svg>

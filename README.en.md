@@ -1,99 +1,139 @@
 <p align="right">
-  <a href="./README.md">Português (Brasil)</a> |
+  <a href="./README.md">Portugues (Brasil)</a> |
   <a href="./README.en.md"><strong>English</strong></a>
 </p>
 
 <div align="center">
 
-# Pera's Skills
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+  <img alt="Master Router - Deterministic Skill Graph Routing for AI Agents" src="./assets/banner-light.svg" width="100%">
+</picture>
 
-**A graph-organized brain for Antigravity: 817 skills and commands, 84 specialized agents, and real token savings without sacrificing output quality.**
+<br/><br/>
 
-![Skills](https://img.shields.io/badge/Skills_and_Commands-817-0f172a?style=for-the-badge)
-![Graph](https://img.shields.io/badge/Graph-798_nodes_and_380_edges-0284c7?style=for-the-badge)
-![Agents](https://img.shields.io/badge/Agents-84-16a34a?style=for-the-badge)
-![Extensions](https://img.shields.io/badge/Extensions-31-7c3aed?style=for-the-badge)
-![Languages](https://img.shields.io/badge/Languages-Portuguese_and_English-ea580c?style=for-the-badge)
+**A deterministic graph router for AI agents: 827 skills and commands, 808 graph nodes, 84 specialized agents, and two-level loading with zero model calls during lookup.**
+
+![Catalog](https://img.shields.io/badge/Catalog_Entries-827-0f172a?style=flat-square)
+![Graph](https://img.shields.io/badge/Graph-808_nodes_%7C_379_edges-0284c7?style=flat-square)
+![Agents](https://img.shields.io/badge/Specialized_Agents-84-16a34a?style=flat-square)
+![Sources](https://img.shields.io/badge/Indexed_Sources-33-475569?style=flat-square)
+![Languages](https://img.shields.io/badge/Languages-PT--BR_%26_EN-d97706?style=flat-square)
+
+<br/>
+
+[For newcomers](#for-newcomers) · [Technical architecture](#for-engineers-technical-architecture) · [Inventory numbers](#live-inventory-numbers) · [Repository layout](#repository-layout) · [Daily usage](#daily-usage) · [`/add-new-stuff`](#adding-new-skills-and-tools-add-new-stuff)
 
 </div>
 
 ---
 
-## What lives in this repository
+## For newcomers
 
-Once you collect dozens or hundreds of artificial intelligence skills and extensions, a predictable problem shows up quickly: either the assistant forgets half of what is installed, or it burns through a huge chunk of your quota just reading giant manuals before writing a single line of code.
+When you collect dozens or hundreds of AI guides, commands, and plugins on your computer, two predictable issues show up right away: either the assistant forgets half of them exist and gives generic answers, or it wastes time reading huge manuals before handling a simple edit.
 
-This repository solves that in a direct, predictable, and easy-to-maintain way.
+**Master Router** works like a clean workshop map right at the entrance. You describe what you want in plain English or Portuguese without memorizing internal command names. In under a second, a local script checks the map on your machine and hands the AI only the exact guides needed for that task.
 
-- **In plain language:** think of this as a large workshop with a clear map right at the door. When you ask for a Roblox game with sound, a clean webpage, or a short video edit, nobody has to open eight hundred drawers in the dark. A fast local script checks the map in under a second and hands the assistant only the exact instructions needed for that job.
-- **From a technical perspective:** this is a versioned collection for **Antigravity** (both the desktop application and the `agy` command-line tool), backed by a **deterministic skill graph** (`SKILL_GRAPH.json`) generated locally in Python at zero language-model cost. The router (`/master-router`) extracts keywords in Portuguese and English, traverses relationships between complementary tools, and separates lightweight guidelines from dense technical manuals.
+### In practice: what you ask vs what reaches the AI
+
+| What you type | What the router assembles behind the scenes | Outcome for you |
+|---|---|---|
+| *"Build a clean responsive landing page for my app"* | Loads UI polish, anti-slop rules, and mobile layout (`[card]`) while blocking unrelated game or backend manuals | Product-grade page without visual clutter or bloated code |
+| *"Create a Roblox game with sound, saved player data, and UI"* | Pulls the full Roblox cluster (Luau, DataStore, networking, physics, UI) + audio guide + final verification | Multi-domain tasks get everything they need instead of half-baked output |
+| *"Trim this vertical clip and add top captions"* | Picks `ffmpeg-skill` + `shorts` + delivery check, leaving web and database rules out | Concrete commands and video formats right on the first pass |
 
 ---
 
-## How the architecture works
+## For engineers (technical architecture)
+
+Under the hood, this repository pairs a versioned collection of skills, agents, and rules with a **deterministic Python lookup engine** (`master-router/scripts/route_lookup.py`) backed by two generated artifacts: `catalogo/CATALOGO_INDEX.json` and `catalogo/SKILL_GRAPH.json`.
 
 ```mermaid
 flowchart LR
-    A["Request in Portuguese or English"] --> B["Keyword Extraction"]
-    B --> C["Deterministic Lookup (route_lookup.py)"]
-    C --> D["Skill Graph (798 nodes and 380 edges)"]
-    D --> E["Neighborhood Expansion and Duplicate Pruning"]
-    E --> F["Summary Cards (rules inline with zero extra reads)"]
-    E --> G["Full Reads (dense technical manuals on demand)"]
-    F --> H["Execution and Real Verification"]
-    G --> H
+    A["Prompt in EN or PT-BR"] --> B["Keyword Extraction"]
+    B --> C["route_lookup.py (Local Python, zero LLM)"]
+    C --> D["SKILL_GRAPH.json (808 nodes, 379 edges)"]
+    D --> E["1-Hop Expansion + Noise Filter + Supersedes Pruning"]
+    E --> F["Tier 1, 2, or 3 + Two-Level Read Mode"]
+    F --> G["[card] inline (295 nodes)"]
+    F --> H["[full-read] on demand (513 nodes)"]
+    G --> I["Execution + Mandatory Real Verification"]
+    H --> I
 ```
 
-### Two-level reading (high capability without wasting quota)
+### Engineering design choices
 
-Instead of choosing between reading everything at high cost or capping tools and losing quality, the graph classifies every skill into two clear tiers:
+- **Zero LLM calls for routing:** `route_lookup.py` scores bilingual domain signals (`DOMAIN_SIGNALS`), expands 1 hop across `composes_with` and `references` edges, demotes outdated entries marked with `supersedes`, and filters generic-word false positives. Runs locally and outputs clean JSON via `--json`.
+- **No artificial cap on cross-domain requests:** the router never drops required skills to hit an arbitrary count. If a task spans 3D physics, audio, networking, and UI, the whole relevant subgraph activates together.
+- **Complexity scaling (Tier 1, 2, and 3):**
 
-| Graph Mode | Current Count | Purpose | Read Cost |
+| Tier | Trigger profile | Pipeline behavior |
+|---|---|---|
+| **Tier 1** | Small tweaks, single-file edits, straightforward asks | Minimal pipeline (`/karpathy-guidelines` + `/verification-before-completion`), zero dead weight |
+| **Tier 2** | Standard features, multi-file fixes, API or UI builds | Adds `/code-review`, domain skills, and specialized reviewers |
+| **Tier 3** | Ground-up architecture, large cross-module changes | Enforces structured planning, `/council`, parallel execution, and strict verification gates |
+
+- **Two-level loading (`[card]` vs `[full-read]`):**
+
+| Graph Mode | Node Count | Role | Prompt Overhead |
 |---|---:|---|---|
-| **Summary card (`[card]`)** | 289 nodes | Coding discipline, review checklists, visual polish, audio hygiene, and concise rules | **Zero extra file reads**, because the actionable checklist is embedded straight into the lookup result |
-| **Full manual (`[full-read]`)** | 509 nodes | Dense technical playbooks covering code recipes, video pipelines, game engines, security audits, or strict workflows | **Targeted file reads**, loading the full document only when that skill enters the active subgraph |
+| **Summary card (`[card]`)** | 295 nodes | Engineering discipline, review rules, accessibility, style, and short checklists | Zero extra disk reads; concise rules ship inline inside the lookup output |
+| **Full manual (`[full-read]`)** | 513 nodes | Deep playbooks covering frameworks, game engines, video tooling, CLIs, and security audits | Loaded on demand only for skills that enter the active subgraph |
 
 > [!IMPORTANT]
-> **No artificial tool limit:** when a task spans multiple domains at once (for example, a Roblox game combining audio, data storage, physics, and interface layout), the graph activates the complete cluster without dropping essential pieces. Generic-word filtering also blocks false positives so a simple landing page never pulls in unrelated game-development manuals.
+> **Pipeline guardrails:** code graph indexing via `/graphify` never triggers on its own in regular workspaces (it appears solely as a one-line recommendation on medium/large repos). `manual_only` skills (such as `/i-have-adhd`) also stay off unless explicitly invoked.
 
 ---
 
-## Current inventory numbers
+## Live inventory numbers
+
+Counts below are generated straight from disk by `catalogo/update_catalog.py`:
 
 | Component | Count | Details |
 |---|---:|---|
-| **Invocable catalog entries** | **817** | 701 skills, 17 built-in Antigravity skills, and 99 commands ([CATALOGO_INDEX.json](./catalogo/CATALOGO_INDEX.json)) |
-| **Skill graph nodes** | **798** | 289 summary cards and 509 full-read technical skills ([SKILL_GRAPH.json](./catalogo/SKILL_GRAPH.json)) |
-| **Graph connections** | **380** | Composition links, cross-references, and priority rules |
-| **Specialized agents** | **84** | Reviewers, architects, and domain specialists across extensions |
-| **Installed extensions** | **31** | Tracked reproducibly in [installed-sources.json](./manifests/installed-sources.json) |
-| **Active rule files** | **123** | Engineering standards organized by language and stack |
-| **Local libraries and assets** | **10 repositories + 88 models** | Game libraries, modular three-dimensional assets, and local reference projects |
+| **Invocable catalog entries** | **827** | 711 skills, 17 built-in Antigravity skills, and 99 commands ([CATALOGO_INDEX.json](./catalogo/CATALOGO_INDEX.json)) |
+| **Skill graph nodes** | **808** | 295 summary cards (`[card]`) and 513 full-read guides (`[full-read]`) ([SKILL_GRAPH.json](./catalogo/SKILL_GRAPH.json)) |
+| **Graph edges** | **379** | `composes_with`, `references`, and `supersedes` relationships |
+| **Specialized agents** | **84** | Reviewers, architects, domain analysts, and stack specialists |
+| **Indexed sources** | **33** | 31 plugin/extension packs + global skills + built-ins ([installed-sources.json](./manifests/installed-sources.json)) |
+| **Active rule files** | **123** | Coding standards organized by language and stack |
+| **Registered MCP servers** | **5** | Design, task management, and desktop integrations tracked in the index |
+
+## Supported environments
+
+- **Antigravity (IDE and `agy` CLI):** works as the primary entry skill for any local project.
+- **Inside `gemini.google.com` via [Patchbay Pro](https://github.com/theSenf3i/Patchbay-pro):** free zero-API-key browser extension + local MCP daemon that runs `route_lookup.py` and reads `CATALOGO_INDEX.json` / `SKILL_GRAPH.json` directly from your machine.
 
 ---
 
-## Repository structure
+## Repository layout
 
 ```text
-my-skills/
+master-router/
+├── assets/
+│   ├── banner-dark.svg               # Visual identity (dark theme)
+│   └── banner-light.svg              # Visual identity (light theme)
 ├── master-router/
-│   ├── SKILL.md                     # Bilingual router skill (Portuguese and English)
-│   ├── scripts/route_lookup.py      # Graph search engine with noise filtering
-│   └── references/                  # Pressure scenarios, tier rules, and tie-breakers
+│   ├── SKILL.md                      # Router definition and 4-step execution protocol
+│   ├── scripts/route_lookup.py       # Deterministic graph lookup engine (CLI + JSON)
+│   └── references/                   # Tier rules, domain tie-breakers, and pressure scenarios
 ├── catalogo/
-│   ├── update_catalog.py            # Deterministic generator for catalog, index, and graph
-│   ├── SKILL_GRAPH.json             # Live skill graph with edges and summary cards
-│   ├── CATALOGO_INDEX.json          # Structured machine-readable inventory
-│   └── CATALOGO_COMPLETO_SKILLS.md  # Full human-readable inventory
+│   ├── update_catalog.py             # Deterministic catalog, index, and graph generator
+│   ├── SKILL_GRAPH.json              # Live skill graph with edges and summary cards
+│   ├── CATALOGO_INDEX.json           # Machine-readable environment inventory
+│   └── CATALOGO_COMPLETO_SKILLS.md   # Full human-readable inventory
 ├── skills/
-│   ├── add-coisa-top/               # Guided ingestion workflow (install, index, update graph, push)
-│   ├── godot-pro-stack/             # Advanced Godot 4 extensions (terrain, physics, effects)
-│   ├── cpp-gamedev-stack/           # Native C++ game libraries (physics, navigation, meshes, animation)
-│   └── modular-3d-assets/           # Organized reuse workflow for 88 modular three-dimensional assets
+│   ├── add-new-stuff/                # Guided workflow to install, index, rebuild graph, and push
+│   ├── godot-pro-stack/              # Advanced Godot 4 stack (terrain, voxel, physics, VFX)
+│   ├── cpp-gamedev-stack/            # Native C++ libraries for engines and simulation
+│   └── modular-3d-assets/            # Modular 3D scene and animation reuse guide
 ├── manifests/
-│   └── installed-sources.json       # Complete manifest of sources and install commands
-├── GUIA_SKILLS_COMANDOS.md          # Practical everyday command reference
-└── Ferramentas/                     # Local folder for heavy clones and tools (ignored by Git)
+│   └── installed-sources.json        # Reproducible manifest of plugins, skills, and CLI tools
+├── GUIA_SKILLS_COMANDOS.md           # Everyday command reference (PT-BR)
+├── README.md                         # Documentation in Portuguese (Brazil)
+├── README.en.md                      # Documentation in English
+└── Ferramentas/                      # Git-ignored local folder for heavy clones and binaries
 ```
 
 ---
@@ -101,28 +141,55 @@ my-skills/
 ## Integrated collections by area
 
 <details>
-<summary><strong>Expand full list of integrated collections</strong></summary>
+<summary><strong>Expand full list of indexed collections</strong></summary>
 
 - **Engineering, discipline, and verification:** `Superpowers`, `Everything Claude Code`, `Andrej Karpathy Skills`, `Ponytail`, and `Matt Pocock Skills`.
-- **Visual interfaces, web pages, and polish:** `Impeccable`, `Hallmark`, `UI/UX Pro Max`, `Anti-Slop`, `Figma`, `Canva`, and `Inkworks`.
-- **Game development and Roblox:** `awesome-gamedev-agent-skills` (eighty skills across twelve game engines), `roblox-game`, `pixelcore`, `godot-pro-stack`, `cpp-gamedev-stack`, and `modular-3d-assets`.
-- **Video, animation, editing, and audio:** `ffmpeg-skill`, `shorts`, `ghost-editor`, `make-the-film`, `repo-launch-video`, `claude-animation-skills`, and the `iart.ai` motion packs (Remotion, Manim, web animations, and vertical clips).
-- **Security and auditing:** `Cloudflare security-audit`, `Trail of Bits skills`, `Strix`, and dedicated security reviewers.
-- **Code graphs, planning, and command-line media tools:** `Graphify`, `Understand-Anything`, `Spec-Kit`, `Task Master`, `yt-dlp`, and `Whisper`.
-- **On-demand productivity:** `i-have-adhd` (strictly manual activation via `/i-have-adhd`).
+- **Visual interfaces, web, and design:** `Impeccable`, `Hallmark`, `UI/UX Pro Max`, `Anti-Slop`, `Figma`, `Canva`, and `Inkworks`.
+- **Game development and 3D:** `awesome-gamedev-agent-skills` (12 engines), `roblox-game`, `pixelcore`, `godot-pro-stack`, `cpp-gamedev-stack`, and `modular-3d-assets`.
+- **Video, motion graphics, editing, and audio:** `ffmpeg-skill`, `shorts`, `ghost-editor`, `make-the-film`, `repo-launch-video`, `claude-animation-skills`, and the `iart.ai` motion packs (Remotion, Manim, web motion, and vertical shorts).
+- **Security and code auditing:** `Cloudflare security-audit`, `Trail of Bits skills`, `Strix`, and dedicated security reviewers.
+- **Code graphs, specs, and CLI utilities:** `Graphify`, `Understand-Anything`, `Spec-Kit`, `Task Master`, `yt-dlp`, and `Whisper`.
+- **On-demand focus mode:** `i-have-adhd` (strictly manual activation via `/i-have-adhd`).
 
 </details>
 
 ---
 
-## Everyday commands
+## Daily usage
+
+### 1. Clone the repository
 
 ```powershell
-# Query the skill graph directly in Portuguese or English
-py master-router/scripts/route_lookup.py "build a python fastapi api with strict url validation security and pytest"
+git clone https://github.com/theSenf3i/master-router.git
+cd master-router
+```
 
-# Rebuild the full catalog and skill graph from disk (zero model token cost)
+### 2. Query the graph directly from your terminal
+
+```powershell
+# Portuguese example
+py master-router/scripts/route_lookup.py "jogo no roblox com sistema de audio, datastore, ui e fisica"
+
+# English JSON example (used by integrations such as Patchbay Pro)
+py master-router/scripts/route_lookup.py "build a python fastapi api with strict validation and pytest" --json
+```
+
+Useful `route_lookup.py` flags: `--cwd <path>`, `--category "<name>"`, `--min-score 28`, `--top 0`, and `--json`.
+
+### 3. Rebuild the catalog and graph after local changes
+
+```powershell
 py catalogo/update_catalog.py
 ```
 
-To add any new skill, extension, or tool without missing a step, invoke `/add-coisa-top`. It inspects the repository first, asks for confirmation before downloading anything, installs to the proper location, updates the manifest, rebuilds both the catalog and the skill graph, updates the command guide, and pushes clean commits to GitHub.
+The generator scans installed files on disk, rebuilds `CATALOGO_COMPLETO_SKILLS.md`, `CATALOGO_INDEX.json`, and `SKILL_GRAPH.json`, and validates every description locally in Python without hitting any model API.
+
+### Adding new skills and tools (`/add-new-stuff`)
+
+To add a new skill, plugin, MCP server, CLI tool, or repository without missing a single sync step, run `/add-new-stuff` with the repository URL or tool name:
+
+1. **Read-only inspection:** detects whether the target is a plugin, skill, MCP, CLI tool, or code library.
+2. **Confirmation gate:** displays the exact target path, install command, and doc updates before writing anything.
+3. **Install and optional code graph:** installs to the right place (and runs local `graphify` indexing for code libraries under `Ferramentas/`).
+4. **Re-indexing:** updates `manifests/installed-sources.json`, runs `update_catalog.py`, and syncs `GUIA_SKILLS_COMANDOS.md`.
+5. **Clean push:** checks `git status`, commits without emojis, and pushes straight to `theSenf3i/master-router`.

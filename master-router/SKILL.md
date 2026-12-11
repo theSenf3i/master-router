@@ -19,7 +19,7 @@ Roteador mestre bilingue baseado no grafo `SKILL_GRAPH.json` + `CATALOGO_INDEX.j
    - Skills **`[card]`**: aplique direto pelo micro-card embutido na saida do grafo — **nao gaste `read_file`**.
    - Skills **`[full-read]`**: leia com `read_file` no `path` exato retornado antes de executar.
 4. **Graphify nunca aciona sozinho:** jamais rode build de `/graphify` sem pedido explicito; em projetos medios/grandes sem grafo local, apenas recomende em 1 linha (`Dica: rode /graphify . antes para economizar tokens neste projeto.`).
-5. **Aviso ultra-curto (max 2 linhas):** informe Tier + skills ativadas e execute direto (Modo Opcao A). So pare em portoes reais (plano Tier 3, instalacao `/add-coisa-top`, acao destrutiva ou ambiguidade real).
+5. **Aviso ultra-curto (max 2 linhas):** informe Tier + skills ativadas e execute direto (Modo Opcao A). So pare em portoes reais (plano Tier 3, instalacao `/add-new-stuff`, acao destrutiva ou ambiguidade real).
 6. **Skills `[manual]` nunca ativam sozinhas** (ex.: `/i-have-adhd` so liga se o usuario pedir).
 7. **Prova real obrigatoria:** rode o comando real de verificacao (`pytest`, `node --test`, `ffprobe`, build, etc.) antes de concluir.
 
@@ -37,7 +37,7 @@ Roteador mestre bilingue baseado no grafo `SKILL_GRAPH.json` + `CATALOGO_INDEX.j
    - Aplique direto os micro-cards `[card]`.
    - De `read_file` nas skills `[full-read]` necessarias para a tarefa.
    - Em 3D (Godot 4 / Three.js) com cidades, ruas, predios, NPCs ou veiculos: cheque `/modular-3d-assets` antes de modelar do zero.
-   - Para instalar novas skills/ferramentas/repos: delegue para `/add-coisa-top`.
+   - Para instalar novas skills/ferramentas/repos: delegue para `/add-new-stuff`.
 4. **Critica e prova real:**
    - Em Tier 2/3, revise edge cases e simplicidade (`/karpathy-guidelines`, `/code-review`).
    - Execute o verificador real (`/verification-before-completion`) e confirme a saida.

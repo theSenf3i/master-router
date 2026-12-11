@@ -13,4 +13,4 @@ Estes 6 cenarios validam deterministicamente o `scripts/route_lookup.py` e o com
 5. **Animacao / Video 3D:** `"fazer um reel explicativo 3D estilo zach-d-films e animacao matematica em manim"`
    - Esperado: `/zach-d-films` (`animation-skills`) e `/manim` (`manim-skills`, vencendo `/manim-video` do ECC).
 6. **Ingestao de nova ferramenta:** `"quero instalar uma nova ferramenta desse repo github e colocar no catalogo"`
-   - Esperado: `/add-coisa-top` no topo.
+   - Esperado: `/add-new-stuff` no topo.

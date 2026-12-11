@@ -23,12 +23,12 @@ DOMAIN_SIGNALS: list[tuple[str, list[str], list[str], list[str]]] = [
     (
         "add-item",
         [
-            "add-coisa-top", "instalar skill", "baixar skill", "adicionar skill", "novo repo",
+            "add-new-stuff", "instalar skill", "baixar skill", "adicionar skill", "novo repo",
             "nova ferramenta", "instalar plugin", "colocar no catalogo", "adicionar ferramenta",
             "install skill", "add skill", "install plugin", "add tool", "add mcp", "register tool",
             "ingest repo", "add to catalog",
         ],
-        ["add-coisa-top"],
+        ["add-new-stuff"],
         [],
     ),
     (

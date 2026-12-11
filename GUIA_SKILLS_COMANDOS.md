@@ -386,15 +386,15 @@ Ultima atualizacao: 2026-12-08
 
 ---
 
-## 11. Ingestao Automatica (`/add-coisa-top`)
+## 11. Ingestao Automatica (`/add-new-stuff`)
 
-- **Instalacao:** `C:\Users\arthu\.gemini\config\skills\add-coisa-top\SKILL.md` (versionada em `C:\Users\arthu\Documents\.AI_skills_guide\skills\add-coisa-top\SKILL.md`)
+- **Instalacao:** `C:\Users\arthu\.gemini\config\skills\add-new-stuff\SKILL.md` (versionada em `C:\Users\arthu\Documents\.AI_skills_guide\skills\add-new-stuff\SKILL.md`)
 - **Pasta padrao de ferramentas/bibliotecas:** `C:\Users\arthu\Documents\.AI_skills_guide\Ferramentas` (a menos que voce informe outro caminho)
-- **Repositorio sincronizado:** `https://github.com/theSenf3i/my-skills`
+- **Repositorio sincronizado:** `https://github.com/theSenf3i/master-router`
 
-- **`/add-coisa-top <link ou nome> [caminho opcional]`**
-  - **O que faz:** inspeciona o link/ferramenta informado, identifica o tipo (plugin, skill, MCP, programa/CLI ou biblioteca de codigo), apresenta um resumo para sua confirmacao e, apos o ok, baixa/instala no destino certo, gera grafo AST com `graphify` quando for repo de codigo, regenera o catalogo e indice JSON (`update_catalog.py`), atualiza este guia e faz commit + push para `theSenf3i/my-skills`.
-  - **Exemplo:** `/add-coisa-top https://github.com/usuario/repo-novo`
+- **`/add-new-stuff <link ou nome> [caminho opcional]`**
+  - **O que faz:** inspeciona o link/ferramenta informado, identifica o tipo (plugin, skill, MCP, programa/CLI ou biblioteca de codigo), apresenta um resumo para sua confirmacao e, apos o ok, baixa/instala no destino certo, gera grafo AST com `graphify` quando for repo de codigo, regenera o catalogo e indice JSON (`update_catalog.py`), atualiza este guia e faz commit + push para `theSenf3i/master-router`.
+  - **Exemplo:** `/add-new-stuff https://github.com/usuario/repo-novo`
 
 ---
 
