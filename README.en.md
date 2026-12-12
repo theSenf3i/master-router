@@ -20,10 +20,11 @@
 ![Agents](https://img.shields.io/badge/Specialized_Agents-84-16a34a?style=flat-square)
 ![Sources](https://img.shields.io/badge/Indexed_Sources-33-475569?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-PT--BR_%26_EN-d97706?style=flat-square)
+![Godmode](https://img.shields.io/badge/Godmode-master--router--godmode-dc2626?style=flat-square)
 
 <br/>
 
-[For newcomers](#for-newcomers) · [Interactive 3D graph](#interactive-3d-graph) · [Technical architecture](#for-engineers-technical-architecture) · [Inventory numbers](#live-inventory-numbers) · [Repository layout](#repository-layout) · [Daily usage](#daily-usage) · [`/add-new-stuff`](#adding-new-skills-and-tools-add-new-stuff)
+[For newcomers](#for-newcomers) · [Interactive 3D graph](#interactive-3d-graph) · [Godmode (`/master-router-godmode`)](#godmode-master-router-godmode) · [Technical architecture](#for-engineers-technical-architecture) · [Inventory](#live-inventory-numbers) · [Daily usage](#daily-usage) · [`/add-new-stuff`](#adding-new-skills-and-tools-add-new-stuff)
 
 </div>
 
@@ -58,6 +59,35 @@ When you collect dozens or hundreds of AI guides, commands, and plugins on your 
 </a>
 
 > Locally, the static HTML preview sits at [docs/index.html](./docs/index.html). Run `py -m http.server 41793 --bind 127.0.0.1 --directory docs` to open it in any browser, or regenerate it after catalog edits with `py catalogo/build_graph_html.py`.
+
+---
+
+## Godmode (`/master-router-godmode`)
+
+> [!WARNING]
+> **Token economy intentionally disabled.** `/master-router-godmode` is strictly manual (`disable-model-invocation: true`) and built for moments where you do not want summaries or shortcuts — you want **100% potency, full manual depth, and heavy verification**.
+
+In standard mode, the router balances quality and quota using inline `[card]` summaries and 1-hop graph expansion. When a project is too critical or complex to cut corners, **Godmode** switches gears:
+
+| Behavior | Standard Mode (`/master-router`) | Godmode (`/master-router-godmode`) |
+|---|---|---|
+| **Priority** | High quality balanced with token economy | **100% potency and maximum quality** over token savings |
+| **Graph traversal** | 1 hop from anchor nodes | **2 full hops** (`Hop 0 -> Hop 1 -> Hop 2`) with path tracing |
+| **Skill loading** | Two-level (`[card]` inline + selective `[full-read]`) | **Full `[full-read]`** on every selected skill |
+| **Pipeline & agents** | Auto-scaled (Tier 1, 2, or 3) | **Always Tier 3** (Council, architecture, parallel execution, adversarial review, verification + up to 8 agents) |
+| **Approval gate** | Runs immediately (Option A) | **Mandatory gate:** displays warning, full skill list, and graph paths, waiting for your **explicit approval** before executing |
+
+### How `/master-router-godmode` works step by step
+
+1. **Deep request breakdown:** splits your goal into every involved subdomain (code, UI, audio, video, physics, security, tests) and extracts complete EN/PT-BR keywords.
+2. **Full 2-hop graph traversal (`--godmode`):** executes `route_lookup.py --godmode`, pulls every connected skill across 2 hops, and checks `CATALOGO_INDEX.json` for any remaining gap.
+3. **Warning + mandatory confirmation gate:** stops before heavy reads or edits, showing the full skill list, graph paths, and agents so you can approve, add, or drop anything first.
+4. **Max-potency execution:** after approval, loads every skill in full via `read_file`, runs Council/planning, builds cleanly without shortcuts, self-evaluates, and verifies with real commands.
+
+```powershell
+# Test the Godmode lookup engine directly in your terminal
+py master-router/scripts/route_lookup.py "build a roblox game with audio, datastores, ui, and physics" --godmode
+```
 
 ---
 
@@ -147,6 +177,7 @@ master-router/
 │   └── index.html                    # Local interactive 3D skill graph viewer
 ├── skills/
 │   ├── add-new-stuff/                # Guided workflow to install, index, rebuild graph, and push
+│   ├── master-router-godmode/        # Manual Godmode (2-hop graph traversal, full reads, mandatory approval gate)
 │   ├── godot-pro-stack/              # Advanced Godot 4 stack (terrain, voxel, physics, VFX)
 │   ├── cpp-gamedev-stack/            # Native C++ libraries for engines and simulation
 │   └── modular-3d-assets/            # Modular 3D scene and animation reuse guide
@@ -196,7 +227,7 @@ py master-router/scripts/route_lookup.py "jogo no roblox com sistema de audio, d
 py master-router/scripts/route_lookup.py "build a python fastapi api with strict validation and pytest" --json
 ```
 
-Useful `route_lookup.py` flags: `--cwd <path>`, `--category "<name>"`, `--min-score 28`, `--top 0`, and `--json`.
+Useful `route_lookup.py` flags: `--godmode`, `--cwd <path>`, `--category "<name>"`, `--min-score 28`, `--top 0`, and `--json`.
 
 ### 3. Rebuild the catalog and graph after local changes
 

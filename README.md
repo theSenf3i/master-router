@@ -20,10 +20,11 @@
 ![Agentes](https://img.shields.io/badge/Agentes_Especialistas-84-16a34a?style=flat-square)
 ![Origens](https://img.shields.io/badge/Origens_Indexadas-33-475569?style=flat-square)
 ![Idiomas](https://img.shields.io/badge/Idiomas-PT--BR_%26_EN-d97706?style=flat-square)
+![Godmode](https://img.shields.io/badge/Modo_Deus-master--router--godmode-dc2626?style=flat-square)
 
 <br/>
 
-[Para quem esta comecando](#para-quem-esta-comecando) · [Grafo 3D](#grafo-3d-interativo) · [Como funciona por dentro](#para-quem-trabalha-com-codigo-arquitetura-tecnica) · [Numeros do acervo](#numeros-reais-do-acervo) · [Estrutura](#organizacao-das-pastas) · [Como usar](#como-usar-no-dia-a-dia) · [`/add-new-stuff`](#adicionar-novas-habilidades-e-ferramentas-add-new-stuff)
+[Para quem esta comecando](#para-quem-esta-comecando) · [Grafo 3D](#grafo-3d-interativo) · [Modo Deus (`/master-router-godmode`)](#modo-deus-master-router-godmode) · [Arquitetura tecnica](#para-quem-trabalha-com-codigo-arquitetura-tecnica) · [Numeros](#numeros-reais-do-acervo) · [Como usar](#como-usar-no-dia-a-dia) · [`/add-new-stuff`](#adicionar-novas-habilidades-e-ferramentas-add-new-stuff)
 
 </div>
 
@@ -58,6 +59,35 @@ O **Master Router** resolve isso funcionando como um mapa rapido na entrada da o
 </a>
 
 > Localmente neste repo, o visualizador fica em [docs/index.html](./docs/index.html). Para abrir sem erro de `importmap`, suba `py -m http.server 41793 --bind 127.0.0.1 --directory docs` ou gere de novo com `py catalogo/build_graph_html.py`.
+
+---
+
+## Modo Deus (`/master-router-godmode`)
+
+> [!WARNING]
+> **Economia de tokens desligada por escolha propria.** O `/master-router-godmode` e de ativacao estritamente manual (`disable-model-invocation: true`) e existe para quando voce nao quer atalho nem resumo: quer **100% de potencia, profundidade maxima e revisao pesada**.
+
+No modo padrao, o roteador equilibra qualidade e cota usando cartoes resumidos (`[card]`) e expansao de 1 salto. Quando o projeto e critico ou complexo demais para economizar contexto, o **Modo Deus** muda completamente o comportamento:
+
+| Comportamento | Modo Padrao (`/master-router`) | Modo Deus (`/master-router-godmode`) |
+|---|---|---|
+| **Objetivo** | Equilibrio entre qualidade alta e economia de tokens | **100% potencia e qualidade maxima** acima de economia |
+| **Profundidade no grafo** | 1 salto a partir das ancoras | **2 saltos completos** (`Hop 0 -> Hop 1 -> Hop 2`) com rastreamento de caminho |
+| **Leitura das skills** | 2 niveis (`[card]` inline + `[full-read]` seletivo) | **Leitura integral (`[full-read]`)** em todas as skills selecionadas |
+| **Pipeline e agentes** | Calibrado automaticamente (Tier 1, 2 ou 3) | **Sempre Tier 3** (Conselho, arquitetura, time paralelo, critica adversarial e prova real + ate 8 agentes) |
+| **Confirmacao previa** | Executa direto em modo Opcao A | **Portao obrigatorio:** mostra aviso, plano e lista completa das skills e **so executa depois da sua aprovacao** |
+
+### Como o `/master-router-godmode` executa passo a passo
+
+1. **Analise profunda do pedido:** quebra o que voce pediu em objetivo principal, subdominios (codigo, UI, audio, video, fisica, seguranca, testes) e extrai keywords completas em PT-BR e EN.
+2. **Travessia completa do grafo (`--godmode`):** roda `route_lookup.py --godmode`, puxa todas as conexoes em 2 saltos e ainda checa o `CATALOGO_INDEX.json` caso falte alguma skill especifica.
+3. **Aviso e portao de confirmacao (para e espera):** lista tudo que vai ser carregado, os caminhos do grafo que levaram a cada skill e os agentes/MCPs envolvidos. Voce pode aprovar, adicionar ou remover qualquer item antes de gastar tokens lendo os manuais completos.
+4. **Execucao em potencia maxima:** apos o seu ok, faz `read_file` integral em cada skill aprovada, roda Conselho/arquitetura, implementa sem atalhos, passa por revisao critica e entrega com prova real executada.
+
+```powershell
+# Testar o motor do Modo Deus direto no terminal
+py master-router/scripts/route_lookup.py "criar jogo no roblox com sistema de audio, datastore, ui e fisica" --godmode
+```
 
 ---
 
@@ -147,6 +177,7 @@ master-router/
 │   └── index.html                    # Visualizador 3D interativo local do grafo
 ├── skills/
 │   ├── add-new-stuff/                # Fluxo guiado para instalar, catalogar, atualizar grafo e subir
+│   ├── master-router-godmode/        # Modo Deus manual (2 saltos no grafo, full-read total e confirmacao previa)
 │   ├── godot-pro-stack/              # Pilha avancada para Godot 4 (terreno, voxel, fisica, VFX)
 │   ├── cpp-gamedev-stack/            # Bibliotecas nativas em C++ para engine e simulacao
 │   └── modular-3d-assets/            # Guia de reuso modular de modelos 3D e animacoes
@@ -198,7 +229,7 @@ py master-router/scripts/route_lookup.py "jogo no roblox com sistema de audio, d
 py master-router/scripts/route_lookup.py "build a python fastapi api with strict validation and pytest" --json
 ```
 
-Parametros uteis do `route_lookup.py`: `--cwd <pasta>`, `--category "<categoria>"`, `--min-score 28`, `--top 0` e `--json`.
+Parametros uteis do `route_lookup.py`: `--godmode`, `--cwd <pasta>`, `--category "<categoria>"`, `--min-score 28`, `--top 0` e `--json`.
 
 ### 3. Atualizar catalogo e grafo depois de mexer nas skills
 
