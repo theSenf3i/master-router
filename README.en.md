@@ -13,10 +13,10 @@
 
 <br/><br/>
 
-**A deterministic graph router for AI agents: 827 skills and commands, 808 graph nodes, 84 specialized agents, and two-level loading with zero model calls during lookup.**
+**A deterministic graph router for AI agents: 830 skills and commands, 810 graph nodes, 84 specialized agents, and two-level loading with zero model calls during lookup.**
 
-![Catalog](https://img.shields.io/badge/Catalog_Entries-827-0f172a?style=flat-square)
-![Graph](https://img.shields.io/badge/Graph-808_nodes_%7C_379_edges-0284c7?style=flat-square)
+![Catalog](https://img.shields.io/badge/Catalog_Entries-830-0f172a?style=flat-square)
+![Graph](https://img.shields.io/badge/Graph-810_nodes_%7C_388_edges-0284c7?style=flat-square)
 ![Agents](https://img.shields.io/badge/Specialized_Agents-84-16a34a?style=flat-square)
 ![Sources](https://img.shields.io/badge/Indexed_Sources-33-475569?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-PT--BR_%26_EN-d97706?style=flat-square)
@@ -69,11 +69,11 @@ Under the hood, this repository pairs a versioned collection of skills, agents, 
 flowchart LR
     A["Prompt in EN or PT-BR"] --> B["Keyword Extraction"]
     B --> C["route_lookup.py (Local Python, zero LLM)"]
-    C --> D["SKILL_GRAPH.json (808 nodes, 379 edges)"]
-    D --> E["1-Hop Expansion + Noise Filter + Supersedes Pruning"]
+    C --> D["SKILL_GRAPH.json (810 nodes, 388 edges)"]
+    D --> E["1-Hop Expansion (or 2-Hop in Godmode) + Noise Filter + Supersedes Pruning"]
     E --> F["Tier 1, 2, or 3 + Two-Level Read Mode"]
-    F --> G["[card] inline (295 nodes)"]
-    F --> H["[full-read] on demand (513 nodes)"]
+    F --> G["[card] inline (296 nodes)"]
+    F --> H["[full-read] on demand (514 nodes)"]
     G --> I["Execution + Mandatory Real Verification"]
     H --> I
 ```
@@ -89,13 +89,14 @@ flowchart LR
 | **Tier 1** | Small tweaks, single-file edits, straightforward asks | Minimal pipeline (`/karpathy-guidelines` + `/verification-before-completion`), zero dead weight |
 | **Tier 2** | Standard features, multi-file fixes, API or UI builds | Adds `/code-review`, domain skills, and specialized reviewers |
 | **Tier 3** | Ground-up architecture, large cross-module changes | Enforces structured planning, `/council`, parallel execution, and strict verification gates |
+| **Godmode (`/master-router-godmode`)** | Strictly manual invocation when max quality overrides token economy | Disables token economy, traverses **2 full hops** across the graph (`--godmode`), forces `[full-read]` on every matched skill, and **requires explicit user confirmation** before execution |
 
 - **Two-level loading (`[card]` vs `[full-read]`):**
 
 | Graph Mode | Node Count | Role | Prompt Overhead |
 |---|---:|---|---|
-| **Summary card (`[card]`)** | 295 nodes | Engineering discipline, review rules, accessibility, style, and short checklists | Zero extra disk reads; concise rules ship inline inside the lookup output |
-| **Full manual (`[full-read]`)** | 513 nodes | Deep playbooks covering frameworks, game engines, video tooling, CLIs, and security audits | Loaded on demand only for skills that enter the active subgraph |
+| **Summary card (`[card]`)** | 296 nodes | Engineering discipline, review rules, accessibility, style, and short checklists | Zero extra disk reads; concise rules ship inline inside the lookup output |
+| **Full manual (`[full-read]`)** | 514 nodes | Deep playbooks covering frameworks, game engines, video tooling, CLIs, and security audits | Loaded on demand only for skills that enter the active subgraph |
 
 > [!IMPORTANT]
 > **Pipeline guardrails:** code graph indexing via `/graphify` never triggers on its own in regular workspaces (it appears solely as a one-line recommendation on medium/large repos). `manual_only` skills (such as `/i-have-adhd`) also stay off unless explicitly invoked.
@@ -108,9 +109,9 @@ Counts below are generated straight from disk by `catalogo/update_catalog.py`:
 
 | Component | Count | Details |
 |---|---:|---|
-| **Invocable catalog entries** | **827** | 711 skills, 17 built-in Antigravity skills, and 99 commands ([CATALOGO_INDEX.json](./catalogo/CATALOGO_INDEX.json)) |
-| **Skill graph nodes** | **808** | 295 summary cards (`[card]`) and 513 full-read guides (`[full-read]`) ([SKILL_GRAPH.json](./catalogo/SKILL_GRAPH.json)) |
-| **Graph edges** | **379** | `composes_with`, `references`, and `supersedes` relationships |
+| **Invocable catalog entries** | **830** | 713 skills, 18 built-in Antigravity skills, and 99 commands ([CATALOGO_INDEX.json](./catalogo/CATALOGO_INDEX.json)) |
+| **Skill graph nodes** | **810** | 296 summary cards (`[card]`) and 514 full-read guides (`[full-read]`) ([SKILL_GRAPH.json](./catalogo/SKILL_GRAPH.json)) |
+| **Graph edges** | **388** | `composes_with`, `references`, and `supersedes` relationships |
 | **Specialized agents** | **84** | Reviewers, architects, domain analysts, and stack specialists |
 | **Indexed sources** | **33** | 31 plugin/extension packs + global skills + built-ins ([installed-sources.json](./manifests/installed-sources.json)) |
 | **Active rule files** | **123** | Coding standards organized by language and stack |

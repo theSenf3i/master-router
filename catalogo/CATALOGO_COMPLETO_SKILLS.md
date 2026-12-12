@@ -9,7 +9,7 @@ Gerado em: 2026-12-07
 
 ## 1. Resumo Quantitativo
 
-- **Entradas invocaveis (`/comando`):** 827 (711 skills de usuario/plugins + 17 skills built-in do Antigravity + 99 comandos convertidos do ECC)
+- **Entradas invocaveis (`/comando`):** 830 (713 skills de usuario/plugins + 18 skills built-in do Antigravity + 99 comandos convertidos do ECC)
 - **Agentes especializados (`plugins/*/agents/`):** 84
 - **Servidores MCP encontrados:** 5
 - **Regras por linguagem/stack (`ecc/rules/`):** 123 arquivos
@@ -18,9 +18,9 @@ Gerado em: 2026-12-07
 | Origem | Quantidade |
 |---|---:|
 | `ecc` | 427 |
-| `global` | 236 |
+| `global` | 237 |
+| `antigravity-builtin` | 18 |
 | `figma` | 18 |
-| `antigravity-builtin` | 17 |
 | `canva` | 15 |
 | `superpowers` | 15 |
 | `animation-skills` | 11 |
@@ -41,6 +41,7 @@ Gerado em: 2026-12-07
 | `youtube-video-skills` | 2 |
 | `andrej-karpathy-skills` | 1 |
 | `b-roll-skills` | 1 |
+| `gdrive` | 1 |
 | `hallmark` | 1 |
 | `i-have-adhd` | 1 |
 | `impeccable` | 1 |
@@ -59,7 +60,7 @@ Gerado em: 2026-12-07
 - [4. Matriz de Decisao Rapida](#4-matriz-de-decisao-rapida)
 - [5. Catalogo Completo por Dominio](#5-catalogo-completo-por-dominio)
   - [Planejamento, Escopo, Conselho e Arquitetura](#planejamento-escopo-conselho-e-arquitetura) (56)
-  - [Execucao, Times, Fluxos e Orquestracao](#execucao-times-fluxos-e-orquestracao) (48)
+  - [Execucao, Times, Fluxos e Orquestracao](#execucao-times-fluxos-e-orquestracao) (49)
   - [Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao](#disciplina-de-codigo-refatoracao-testes-debug-e-verificacao) (73)
   - [Git, PRs, Code Review e Seguranca](#git-prs-code-review-e-seguranca) (85)
   - [GameDev e Roblox](#gamedev-e-roblox) (83)
@@ -67,7 +68,7 @@ Gerado em: 2026-12-07
   - [Frontend, Mobile, UI/UX, Design, Figma e Canva](#frontend-mobile-uiux-design-figma-e-canva) (78)
   - [Backend, Linguagens, Dados, Cloud, Redes e Terminal](#backend-linguagens-dados-cloud-redes-e-terminal) (73)
   - [IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente](#ia-agentes-memoria-pesquisa-e-configuracao-do-ambiente) (90)
-  - [Estilo de Resposta, Produtividade, Conteudo e Negocios](#estilo-de-resposta-produtividade-conteudo-e-negocios) (165)
+  - [Estilo de Resposta, Produtividade, Conteudo e Negocios](#estilo-de-resposta-produtividade-conteudo-e-negocios) (167)
 - [6. Agentes Especializados (84)](#6-agentes-especializados-84)
 - [7. Servidores MCP Configurados (5)](#7-servidores-mcp-configurados-5)
 - [Apendice A - Regras Ativas](#apendice-a---regras-ativas)
@@ -241,9 +242,9 @@ Total nesta categoria: 56
 
 ### Execucao, Times, Fluxos e Orquestracao
 
-Total nesta categoria: 48
+Total nesta categoria: 49
 
-- `/automation` [built-in] | **Origem:** `antigravity-builtin` | **O que faz:** Interactive guide to design and create a scheduled background automation. Use this skill when the user wants to create an automated or recurring scheduled task (e.g. "summarize my emails every morning", "every Monday send me a to-do list"). Also triggered by the /automation slash command. | **Arquivo:** `C:\Users\arthu\.gemini\antigravity\builtin\skills\automation\SKILL.md`
+- `/automation` [built-in] | **Origem:** `antigravity-builtin` | **O que faz:** Interactive guide to design, create, verify, and troubleshoot scheduled background automations. Use this skill when the user wants to create an automated or recurring scheduled task (e.g. "summarize my emails every morning", "every Monday send me a to-do list") or diagnose why an existing scheduled automation missed or failed to deliver. Also triggered by the /automation slash command. | **Arquivo:** `C:\Users\arthu\.gemini\antigravity\builtin\skills\automation\SKILL.md`
 - `/automation-audit-ops` | **Origem:** `ecc` | **O que faz:** Evidence-first automation inventory and overlap audit workflow for ECC. Use when the user wants to know which jobs, hooks, connectors, MCP servers, or wrappers are live, broken, redundant, or missing before fixing anything. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\skills\automation-audit-ops\SKILL.md`
 - `/autonomous-agent-harness` | **Origem:** `ecc` | **O que faz:** Transform Claude Code into a fully autonomous agent system with persistent memory, scheduled operations, computer use, and task queuing. Replaces standalone agent frameworks (Hermes, AutoGPT) by leveraging Claude Code's native crons, dispatch, MCP tools, and memory. Use when the user wants continuous autonomous operation, scheduled tasks, or a self-directing agent loop. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\skills\autonomous-agent-harness\SKILL.md`
 - `/autonomous-loops` | **Origem:** `ecc` | **O que faz:** Patterns and architectures for autonomous Claude Code loops — from simple sequential pipelines to RFC-driven multi-agent DAG systems. Retained for compatibility only: when new autonomous loop guidance is needed, use continuous-agent-loop instead. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\skills\autonomous-loops\SKILL.md`
@@ -286,6 +287,7 @@ Total nesta categoria: 48
 - `/subagent-driven-development` | **Origem:** `superpowers` | **O que faz:** Use when executing implementation plans with independent tasks in the current session | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\superpowers\skills\subagent-driven-development\SKILL.md`
 - `/swarm` [built-in, manual, nome compartilhado] | **Origem:** `antigravity-builtin` | **O que faz:** (Preview & Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at the same time, or when a second pair of eyes should check the first pair's work. | **Arquivo:** `C:\Users\arthu\.gemini\antigravity\builtin\skills\native_swarm\SKILL.md`
 - `/swarm` [built-in, manual, nome compartilhado] | **Origem:** `antigravity-builtin` | **O que faz:** (Preview & Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at the same time, or when a second pair of eyes should check the first pair's work. | **Arquivo:** `C:\Users\arthu\.gemini\antigravity\builtin\skills\native_swarm_coordination\SKILL.md`
+- `/swarm` [built-in, manual, nome compartilhado] | **Origem:** `antigravity-builtin` | **O que faz:** (Preview & Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at the same time, or when a second pair of eyes should check the first pair's work. | **Arquivo:** `C:\Users\arthu\.gemini\antigravity\builtin\skills\native_swarm_sizing\SKILL.md`
 - `/swarm_monitor` [built-in] | **Origem:** `antigravity-builtin` | **O que faz:** ONLY for the native-swarm worker whose brief says it is the monitor. On a timer, it checks whether the whole swarm has stalled and calls on the one member who can unstick it. Coordinators and other workers: do not load this. | **Arquivo:** `C:\Users\arthu\.gemini\antigravity\builtin\skills\swarm_monitor\SKILL.md`
 - `/swarm_narrator` [built-in] | **Origem:** `antigravity-builtin` | **O que faz:** ONLY for the native-swarm worker whose brief says it is the narrator. It watches the board and keeps the facts behind the user's Overview (view.json) current. Coordinators and other workers: do not load this. | **Arquivo:** `C:\Users\arthu\.gemini\antigravity\builtin\skills\swarm_narrator\SKILL.md`
 - `/swarm_pane` [built-in] | **Origem:** `antigravity-builtin` | **O que faz:** ONLY for the coordinator of an active /swarm session. What the coordinator writes so the Swarm UI's Overview can show the swarm's goal, its groups of work and a screenshot timeline; load it before you brief and add the first workers. Outside /swarm, do not load this. | **Arquivo:** `C:\Users\arthu\.gemini\antigravity\builtin\skills\swarm_pane\SKILL.md`
@@ -887,7 +889,7 @@ Total nesta categoria: 90
 
 ### Estilo de Resposta, Produtividade, Conteudo e Negocios
 
-Total nesta categoria: 165
+Total nesta categoria: 167
 
 - `/address-sanitizer` | **Origem:** `global` | **O que faz:** Builds and runs code under AddressSanitizer to catch buffer overflows, use-after-free, and other memory errors during fuzzing or tests. Covers -fsanitize=address builds, ASAN_OPTIONS, reading the crash report, LeakSanitizer, and the overhead and platform trade-offs. Use when fuzzing C/C++ or Rust that has unsafe blocks or FFI, when debugging a memory corruption crash, or when reading an ASan stack trace. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\address-sanitizer\SKILL.md`
 - `/adjudicate-regression` | **Origem:** `global` | **O que faz:** Use when deciding whether source and live reproduction evidence establish a new regression or an exclusion. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\adjudicate-regression\SKILL.md`
@@ -939,6 +941,7 @@ Total nesta categoria: 165
 - `/fp-check` | **Origem:** `global` | **O que faz:** Systematically verifies suspected security bugs to eliminate false positives, producing a TRUE POSITIVE or FALSE POSITIVE verdict with documented evidence for each. Use when asked whether a specific finding is real, exploitable, or a false positive, or to verify or validate a suspected vulnerability — not for hunting or discovering new bugs. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\fp-check\SKILL.md`
 - `/fuzzing-dictionary` | **Origem:** `global` | **O que faz:** Builds and applies fuzzing dictionaries so a fuzzer can produce the keywords, magic bytes, and tokens a target expects. Covers extracting tokens from source, headers, binaries, and specifications, dictionary syntax, and wiring one into libFuzzer or AFL++. Use when fuzzing a parser, protocol, or file format, when coverage stalls at input validation, or when a target compares against fixed strings. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\fuzzing-dictionary\SKILL.md`
 - `/fuzzing-obstacles` | **Origem:** `global` | **O que faz:** Patches past the barriers that stop a fuzzer making progress — checksum and hash verification, magic-value validation, time-based seeds, and other non-deterministic global state. Covers locating the blocking check, neutering it behind a fuzzing build flag, and avoiding the false positives a patch can introduce. Use when a fuzzer is stuck at validation, when coverage shows large regions behind a checksum, or when valid inputs are impractical to generate. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\fuzzing-obstacles\SKILL.md`
+- `/gdrive` | **Origem:** `gdrive` | **O que faz:** Browse, search, and manage Google Drive files and folders. Use when the user shares a drive.google.com URL, asks what is in a folder, wants a file found, downloaded, uploaded, updated in place, moved, copied, or renamed, wants a Google file exported to PDF, Markdown, or CSV, wants comments read or added, or wants sharing and permissions checked or changed. Don't use for editing the contents of a Doc, Sheet, or Slides deck. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\gdrive\skills\gdrive\SKILL.md`
 - `/genotoxic` | **Origem:** `global` | **O que faz:** Graph-informed mutation testing triage. Parses codebases with Trailmark, runs mutation testing and necessist, then uses survived mutants, unnecessary test statements, and call graph data to identify false positives, missing test coverage, and fuzzing targets. Use when triaging survived mutants, analyzing mutation testing results, identifying test gaps, finding fuzzing targets from weak tests, running mutation frameworks (including circomvent and cairo-mutants), or using necessist. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\genotoxic\SKILL.md`
 - `/gh-cli` | **Origem:** `global` | **O que faz:** Enforces authenticated gh CLI workflows over unauthenticated curl, WebFetch, and MCP fetch patterns. Use when working with GitHub URLs, API access, pull requests, or issues. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\gh-cli\SKILL.md`
 - `/ghost-editor` | **Origem:** `global` | **O que faz:** Open-source AI video editor for Claude Code. Turns a raw talking-head phone recording (retakes, pauses, false starts) into a finished vertical 1080x1920 reel for Instagram, TikTok or Shorts: the best take of each sentence, pause trimming, word-timed captions that never cover the face, motion scenes on the spoken word, sound effects mixed against the voice and checked B-roll. Use when the user hands over a talking-head video and says "edit this", "make a reel", "make it look like this video", "add captions/sound effects", "pick the best takes", "remove the pauses", asks for a re-cut, or names a style. 19 named styles (recipes/, docs/PLAYBOOK.md): Clean OS, Seoul list, RESULT, Face RESULT, stan style, vector explainer, POV montage, Whiteboard, Kinetic doc, Step Deck, Product page, Tactile paper, Caption News, News Package, Telestrator, Halftone Dossier, Swiss Grid, Data Story, Hologram HUD. One-word presets: clean, editorial, meme, cinematic, launch, kinetic, pop. Not for landscape screen recordings. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\ghost-editor\SKILL.md`
@@ -972,6 +975,7 @@ Total nesta categoria: 165
 - `/marketing-campaign` [nome compartilhado] | **Origem:** `ecc` | **O que faz:** End-to-end marketing campaign planning and execution. Covers audience research, positioning, campaign angle definition, landing page copy, email sequences, social posts, ad copy, short-form video scripts, and content calendars. Use as the orchestration layer for multi-channel product launches. Use when planning or executing a multi-channel product launch, or producing landing page, email, social, or ad copy. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\skills\marketing-campaign\SKILL.md`
 - `/marketing-campaign` [comando, nome compartilhado] | **Origem:** `ecc` | **O que faz:** Plan and execute a full marketing campaign. Accepts a product brief and returns positioning, landing page copy, email sequence, social posts, ad variants, video scripts, and a content calendar. Can also review existing copy for conversion quality. This is the slash-command entrypoint that delegates to the marketing-agent; prefer the marketing-campaign skill for the same end-to-end workflow in conversation. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\commands\marketing-campaign.md`
 - `/master-agreement-generator` | **Origem:** `ecc` | **O que faz:** Generate review drafts of counterparty master agreements from one template plus a JSON spec, with role-selected clauses and a Schedule A workflow limited to the executed agreement's notice authority. Use when you need reproducible drafting and separately reviewed execution preparation. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\skills\master-agreement-generator\SKILL.md`
+- `/master-router-godmode` [manual] | **Origem:** `global` | **O que faz:** Maximum-potency Godmode for /master-router (manual invocation only). Disables token economy, deeply analyzes the user request, traverses SKILL_GRAPH.json across 2 hops to pull every connected skill, agent, and MCP, requires full-read of all chosen skills, and ALWAYS presents a warning + confirmation gate before executing anything. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\master-router-godmode\SKILL.md`
 - `/messages-ops` | **Origem:** `ecc` | **O que faz:** Evidence-first live messaging workflow for ECC. Use when the user wants to read texts or DMs, recover a recent one-time code, inspect a thread before replying, or prove which message source was actually checked. | **Arquivo:** `C:\Users\arthu\.gemini\config\plugins\ecc\skills\messages-ops\SKILL.md`
 - `/migrate-to-shoehorn` | **Origem:** `global` | **O que faz:** Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\migrate-to-shoehorn\SKILL.md`
 - `/open-sourcing` | **Origem:** `global` | **O que faz:** This skill should be used when the user asks to "open source this project", "prepare this repository for public release", "make this repo public", "check open-source readiness", "choose a license for this project", or "set up release automation" ahead of a public launch. Provides a release-readiness workflow covering secrets hygiene, licensing, documentation, CI, and language-specific packaging. | **Arquivo:** `C:\Users\arthu\.gemini\config\skills\open-sourcing\SKILL.md`

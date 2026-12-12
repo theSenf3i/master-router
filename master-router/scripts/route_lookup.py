@@ -310,9 +310,10 @@ def score_entries(
     category_filter: str | None = None,
     top_n: int = 0,
     min_score: int = 28,
+    godmode: bool = False,
 ) -> dict:
-    # Strip references to master-router itself so 'router' never falsely triggers GameDev /router
-    clean_query = re.sub(r"/?master[-_\s]?router", " ", query, flags=re.IGNORECASE)
+    # Strip references to master-router / godmode itself so 'router' never falsely triggers GameDev /router
+    clean_query = re.sub(r"/?m?a?s?ter[-_\s]?router(?:[-_\s]?godmode)?", " ", query, flags=re.IGNORECASE)
     q_norm = normalize(clean_query)
     q_tokens = set(tokenize(clean_query))
 
@@ -320,7 +321,10 @@ def score_entries(
     boosted_skills: dict[str, int] = {}
     boosted_agents: dict[str, int] = {}
 
-    tier, tier_reason = detect_tier(query)
+    if godmode:
+        tier, tier_reason = 3, "GODMODE (100% potencia, economia desligada)"
+    else:
+        tier, tier_reason = detect_tier(query)
 
     for label, kws, sks, ags in DOMAIN_SIGNALS:
         if tier == 1 and label == "debug-fix":
@@ -368,10 +372,8 @@ def score_entries(
         name = entry["name"]
         name_norm = normalize(name)
 
-        # Never auto-recommend manual_only skills (like i-have-adhd) or graphify (never auto-triggered) or master-router itself
-        if name_norm == "master-router":
-            continue
-        if name_norm == "graphify":
+        # Never auto-recommend manual_only skills (like i-have-adhd), graphify, or master-router/godmode
+        if name_norm in ("master-router", "master-router-godmode", "graphify"):
             continue
         if name_norm == "router" and not ({"gamedev", "godot", "godot-pro", "fps-shooter"} & set(matched_domains)):
             continue
@@ -424,38 +426,63 @@ def score_entries(
             score_map[nm] = sc
             entry_map[nm] = entry
 
-    # Expand 1 hop from top 5 anchors via graph edges (full domain cluster potency)
-    anchors = [nm for nm, sc in sorted(score_map.items(), key=lambda x: -x[1])[:5] if sc >= min_score]
+    # Graph expansion: 1 hop in normal mode, 2 full hops with path tracing in --godmode
+    effective_min = 18 if godmode else min_score
+    anchor_limit = 15 if godmode else 5
+    anchors = [nm for nm, sc in sorted(score_map.items(), key=lambda x: -x[1])[:anchor_limit] if sc >= effective_min]
     superseded: set[str] = set()
     graph_added: dict[str, str] = {}
+    hop1_nodes: list[str] = []
+
     for edge in graph_edges:
         src, dst, etype, weight = edge["from"], edge["to"], edge["type"], edge["weight"]
         if src in anchors:
             if etype == "supersedes":
                 superseded.add(dst)
             elif etype in ("composes_with", "references") and dst in graph_nodes:
+                if dst in ("master-router", "master-router-godmode", "graphify"):
+                    continue
                 if graph_nodes[dst].get("manual_only") and normalize(dst) not in q_norm:
                     continue
                 if dst == "router" and not ({"gamedev", "godot", "godot-pro", "fps-shooter"} & set(matched_domains)):
                     continue
-                boost = weight if etype == "composes_with" else max(weight // 2, 4)
+                boost = weight if etype == "composes_with" else (weight if godmode else max(weight // 2, 4))
                 if dst not in score_map:
                     score_map[dst] = boost
                     entry_map[dst] = graph_nodes[dst]
-                    graph_added[dst] = f"{src}->{etype}"
+                    graph_added[dst] = f"hop1:{src}->{etype}"
+                    hop1_nodes.append(dst)
                 else:
                     score_map[dst] += boost
+
+    # Hop 2 (GODMODE only): expand composes_with from hop-1 neighbors to pull every connected skill
+    if godmode and hop1_nodes:
+        for edge in graph_edges:
+            src, dst, etype, weight = edge["from"], edge["to"], edge["type"], edge["weight"]
+            if src in hop1_nodes and etype == "composes_with" and dst in graph_nodes:
+                if dst in ("master-router", "master-router-godmode", "graphify") or dst in superseded:
+                    continue
+                if graph_nodes[dst].get("manual_only") and normalize(dst) not in q_norm:
+                    continue
+                if dst == "router" and not ({"gamedev", "godot", "godot-pro", "fps-shooter"} & set(matched_domains)):
+                    continue
+                boost = max(weight, effective_min)
+                if dst not in score_map:
+                    score_map[dst] = boost
+                    entry_map[dst] = graph_nodes[dst]
+                    parent_path = graph_added.get(src, src)
+                    graph_added[dst] = f"hop2:{parent_path}->{dst}"
 
     for sname in superseded:
         if sname in score_map:
             score_map[sname] -= 40
 
     ranked = sorted(
-        ((sc, entry_map[nm]) for nm, sc in score_map.items() if sc >= min_score),
+        ((sc, entry_map[nm]) for nm, sc in score_map.items() if sc >= effective_min),
         key=lambda x: (-x[0], x[1]["name"]),
     )
 
-    max_results = top_n if top_n > 0 else 18
+    max_results = top_n if top_n > 0 else (30 if godmode else 18)
     top_skills: list[dict] = []
     for sc, entry in ranked:
         nm = entry["name"]
@@ -471,7 +498,7 @@ def score_entries(
                 "kind": entry["kind"],
                 "category": entry["category"],
                 "path": entry["path"],
-                "read_mode": gnode.get("read_mode", "full"),
+                "read_mode": "full" if godmode else gnode.get("read_mode", "full"),
                 "card": gnode.get("card", entry.get("description", "")[:260]),
                 "via_graph": graph_added.get(nm, ""),
             }
@@ -494,7 +521,7 @@ def score_entries(
                     "name": pname,
                     "source": by_name[pname]["source"],
                     "path": by_name[pname]["path"],
-                    "read_mode": gnode.get("read_mode", "card"),
+                    "read_mode": "full" if godmode else gnode.get("read_mode", "card"),
                     "card": gnode.get("card", by_name[pname].get("description", "")[:240]),
                 }
             )
@@ -541,8 +568,9 @@ def main() -> None:
     parser.add_argument("query", help="User task description")
     parser.add_argument("--cwd", default="", help="Optional active workspace path to check graphify-out/graph.json")
     parser.add_argument("--category", default=None, help="Optional category substring filter")
-    parser.add_argument("--top", type=int, default=0, help="Max domain skills (0 = all relevant above min-score, up to 18)")
+    parser.add_argument("--top", type=int, default=0, help="Max domain skills (0 = all relevant above min-score, up to 18 or 30 in godmode)")
     parser.add_argument("--min-score", type=int, default=28, help="Minimum score threshold to avoid false positives")
+    parser.add_argument("--godmode", action="store_true", help="100%% potency mode: 2-hop graph traversal, all skills full-read, full Tier 3 council+team")
     parser.add_argument("--json", action="store_true", help="Emit JSON output")
     args = parser.parse_args()
 
@@ -551,8 +579,16 @@ def main() -> None:
         sys.exit(1)
 
     data = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
-    result = score_entries(args.query, data, category_filter=args.category, top_n=args.top, min_score=args.min_score)
+    result = score_entries(
+        args.query,
+        data,
+        category_filter=args.category,
+        top_n=args.top,
+        min_score=args.min_score,
+        godmode=args.godmode,
+    )
     result["graphify_status"] = detect_workspace_graphify(Path(args.cwd) if args.cwd else None)
+    result["godmode"] = args.godmode
 
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
@@ -576,7 +612,8 @@ def main() -> None:
             print(f"  - /{item['name']} [{item['score']}|full-read{via}] -> {item['path']}")
     if result["agents"] and result["tier"] >= 2:
         print("AGENTS:")
-        for ag in result["agents"][:2 if result["tier"] == 2 else 5]:
+        limit = 8 if args.godmode else (2 if result["tier"] == 2 else 5)
+        for ag in result["agents"][:limit]:
             print(f"  - {ag['name']} [{ag['score']}] -> {ag['path']}")
     if result["mcps"]:
         print("MCPS:")

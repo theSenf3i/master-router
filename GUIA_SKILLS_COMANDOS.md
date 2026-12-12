@@ -625,3 +625,11 @@ Ultima atualizacao: 2026-12-08
 
 - **`Ferramentas/MotionClone`** (`LPengYang/MotionClone`) — implementacao ICLR 2025 em PyTorch para clonagem de movimento em geracao de video (indexado localmente com grafo AST em `graphify-out/graph.json`).
 - **`Ferramentas/awesome-claude-code`** (`hesreallyhim/awesome-claude-code`) — catalogo de referencia local de skills, plugins e ferramentas da comunidade.
+
+---
+
+## 23. Modo Deus do Roteador (`/master-router-godmode`)
+
+- **Instalacao:** `C:\Users\arthu\.gemini\config\skills\master-router-godmode` (espelhado em `skills/master-router-godmode` no repositorio `my-skills`).
+- **Ativacao:** estritamente manual (`disable-model-invocation: true`) — so liga quando voce chama `/master-router-godmode`.
+- **O que faz:** desliga a economia de tokens e foca 100% em potencia. Analisa o pedido em profundidade, executa `route_lookup.py --godmode` percorrendo **2 saltos completos** no grafo `SKILL_GRAPH.json`, puxa todas as skills conectadas, agentes especializados e servidores MCP em modo `full-read` integral, e **sempre exibe um aviso com a lista completa e pede confirmacao explicita** antes de comecar a executar.

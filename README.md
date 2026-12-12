@@ -13,10 +13,10 @@
 
 <br/><br/>
 
-**O cerebro de roteamento do seu ambiente de IA: 827 habilidades e comandos, 808 nos no grafo, 84 agentes especialistas e leitura em 2 niveis sem gastar chamada de modelo para decidir o que carregar.**
+**O cerebro de roteamento do seu ambiente de IA: 830 habilidades e comandos, 810 nos no grafo, 84 agentes especialistas e leitura em 2 niveis sem gastar chamada de modelo para decidir o que carregar.**
 
-![Catalogo](https://img.shields.io/badge/Itens_no_Catalogo-827-0f172a?style=flat-square)
-![Grafo](https://img.shields.io/badge/Grafo-808_nos_%7C_379_conexoes-0284c7?style=flat-square)
+![Catalogo](https://img.shields.io/badge/Itens_no_Catalogo-830-0f172a?style=flat-square)
+![Grafo](https://img.shields.io/badge/Grafo-810_nos_%7C_388_conexoes-0284c7?style=flat-square)
 ![Agentes](https://img.shields.io/badge/Agentes_Especialistas-84-16a34a?style=flat-square)
 ![Origens](https://img.shields.io/badge/Origens_Indexadas-33-475569?style=flat-square)
 ![Idiomas](https://img.shields.io/badge/Idiomas-PT--BR_%26_EN-d97706?style=flat-square)
@@ -69,11 +69,11 @@ Por baixo do capot, este repositorio junta um acervo versionado de skills, agent
 flowchart LR
     A["Pedido em PT-BR ou EN"] --> B["Extracao de palavras-chave"]
     B --> C["route_lookup.py (Python local, zero LLM)"]
-    C --> D["SKILL_GRAPH.json (808 nos, 379 conexoes)"]
-    D --> E["Expansao 1-salto + filtro de ruido + supersedes"]
+    C --> D["SKILL_GRAPH.json (810 nos, 388 conexoes)"]
+    D --> E["Expansao 1-salto (ou 2 saltos no Modo Deus) + filtro de ruido + supersedes"]
     E --> F["Tier 1, 2 ou 3 + leitura em 2 niveis"]
-    F --> G["[card] inline (295 nos)"]
-    F --> H["[full-read] sob demanda (513 nos)"]
+    F --> G["[card] inline (296 nos)"]
+    F --> H["[full-read] sob demanda (514 nos)"]
     G --> I["Execucao + prova real obrigatoria"]
     H --> I
 ```
@@ -89,13 +89,14 @@ flowchart LR
 | **Tier 1** | Ajustes curtos, correcoes pontuais, tarefas simples | Pipeline enxuto (`/karpathy-guidelines` + `/verification-before-completion`), sem peso morto |
 | **Tier 2** | Features medias, bugs com multiplos arquivos, criacao de UI/API | Soma `/code-review`, skills especificas do dominio e agentes revisores |
 | **Tier 3** | Arquitetura do zero, refatoracoes grandes, multi-modulo | Sobe `/council`, orquestracao paralela, critica rigorosa e plano estruturado antes de editar |
+| **Modo Deus (`/master-router-godmode`)** | Invocacao manual quando qualidade vence qualquer economia de tokens | Desliga a economia de cota, percorre **2 saltos completos** no grafo (`--godmode`), coloca todas as skills conectadas em `[full-read]` integral e **exige confirmacao explicita** antes de executar |
 
 - **Leitura em 2 niveis (`[card]` vs `[full-read]`):**
 
 | Nivel no Grafo | Quantidade | Papel pratico | Custo no prompt |
 |---|---:|---|---|
-| **Cartao resumido (`[card]`)** | 295 nos | Regras de disciplina, revisao, acessibilidade, estilo e checklists curtos | Zero leitura extra de disco; a regra ja vem resumida no resultado da busca |
-| **Leitura completa (`[full-read]`)** | 513 nos | Manuais tecnicos densos de frameworks, engines, video, CLI e auditoria | Leitura sob demanda apenas das skills que realmente entraram no subgrafo ativo |
+| **Cartao resumido (`[card]`)** | 296 nos | Regras de disciplina, revisao, acessibilidade, estilo e checklists curtos | Zero leitura extra de disco; a regra ja vem resumida no resultado da busca |
+| **Leitura completa (`[full-read]`)** | 514 nos | Manuais tecnicos densos de frameworks, engines, video, CLI e auditoria | Leitura sob demanda apenas das skills que realmente entraram no subgrafo ativo |
 
 > [!IMPORTANT]
 > **Travas de seguranca do fluxo:** o mapeamento de codigo com `/graphify` nunca roda sozinho em projetos comuns (aparece apenas como sugestao de uma linha quando o repositorio e medio ou grande). Skills marcadas como `manual_only` (como `/i-have-adhd`) tambem nunca disparam sem pedido explicito.
@@ -108,9 +109,9 @@ Estes numeros sao gerados direto do disco pelo script `catalogo/update_catalog.p
 
 | Componente | Quantidade | Detalhes |
 |---|---:|---|
-| **Itens invocaveis no catalogo** | **827** | 711 habilidades, 17 nativas do Antigravity e 99 comandos ([CATALOGO_INDEX.json](./catalogo/CATALOGO_INDEX.json)) |
-| **Nos no grafo de habilidades** | **808** | 295 em cartao resumido (`[card]`) e 513 em leitura completa (`[full-read]`) ([SKILL_GRAPH.json](./catalogo/SKILL_GRAPH.json)) |
-| **Conexoes no grafo** | **379** | Arestas `composes_with`, `references` e `supersedes` |
+| **Itens invocaveis no catalogo** | **830** | 713 habilidades, 18 nativas do Antigravity e 99 comandos ([CATALOGO_INDEX.json](./catalogo/CATALOGO_INDEX.json)) |
+| **Nos no grafo de habilidades** | **810** | 296 em cartao resumido (`[card]`) e 514 em leitura completa (`[full-read]`) ([SKILL_GRAPH.json](./catalogo/SKILL_GRAPH.json)) |
+| **Conexoes no grafo** | **388** | Arestas `composes_with`, `references` e `supersedes` |
 | **Agentes especializados** | **84** | Revisores, arquitetos, analistas de dominio e especialistas de stack |
 | **Origens indexadas** | **33** | 31 pacotes e extensoes + skills globais + built-ins ([installed-sources.json](./manifests/installed-sources.json)) |
 | **Arquivos de regras ativas** | **123** | Padroes organizados por linguagem e pilha tecnologica |

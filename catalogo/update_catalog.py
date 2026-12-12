@@ -1227,7 +1227,7 @@ def build_skill_graph(items: list[dict], agents: list[dict], mcps: list[dict]) -
     ]
 
     return {
-        "generated_at": "2026-12-09",
+        "generated_at": "2026-12-12",
         "counts": {
             "nodes": len(nodes),
             "edges": len(edges),
@@ -1255,7 +1255,7 @@ def main() -> None:
         rules_by_stack[r["stack"]].append(r["file"])
 
     index_payload = {
-        "generated_at": "2026-12-09",
+        "generated_at": "2026-12-12",
         "catalog_markdown": str(OUTPUT_MD),
         "counts": {
             "total_invocable": len(items),

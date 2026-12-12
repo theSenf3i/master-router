@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-09",
+  "generated_at": "2026-12-12",
   "catalog_markdown": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\catalogo\\CATALOGO_COMPLETO_SKILLS.md",
   "counts": {
-    "total_invocable": 827,
+    "total_invocable": 830,
     "by_kind": {
-      "skill": 711,
-      "builtin-skill": 17,
+      "skill": 713,
+      "builtin-skill": 18,
       "command": 99
     },
     "by_source": {
-      "global": 236,
-      "antigravity-builtin": 17,
+      "global": 237,
+      "antigravity-builtin": 18,
       "ad-video-skills": 3,
       "andrej-karpathy-skills": 1,
       "animation-skills": 11,
@@ -23,6 +23,7 @@
       "explainer-video-skills": 5,
       "figma": 18,
       "freelance-motion-skills": 5,
+      "gdrive": 1,
       "hallmark": 1,
       "i-have-adhd": 1,
       "impeccable": 1,
@@ -45,7 +46,7 @@
     },
     "by_category": {
       "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente": 90,
-      "Estilo de Resposta, Produtividade, Conteudo e Negocios": 165,
+      "Estilo de Resposta, Produtividade, Conteudo e Negocios": 167,
       "GameDev e Roblox": 83,
       "Disciplina de Codigo, Refatoracao, Testes, Debug e Verificacao": 73,
       "Git, PRs, Code Review e Seguranca": 85,
@@ -53,7 +54,7 @@
       "Planejamento, Escopo, Conselho e Arquitetura": 56,
       "Frontend, Mobile, UI/UX, Design, Figma e Canva": 78,
       "Animacao, Motion Graphics, Video e Reels": 76,
-      "Execucao, Times, Fluxos e Orquestracao": 48
+      "Execucao, Times, Fluxos e Orquestracao": 49
     },
     "agents": 84,
     "mcp_servers": 5,
@@ -1218,6 +1219,16 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\master-router\\SKILL.md",
       "category": "IA, Agentes, Memoria, Pesquisa e Configuracao do Ambiente"
+    },
+    {
+      "name": "master-router-godmode",
+      "kind": "skill",
+      "source": "global",
+      "description": "Maximum-potency Godmode for /master-router (manual invocation only). Disables token economy, deeply analyzes the user request, traverses SKILL_GRAPH.json across 2 hops to pull every connected skill, agent, and MCP, requires full-read of all chosen skills, and ALWAYS presents a warning + confirmation gate before executing anything.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\master-router-godmode\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "mermaid-to-proverif",
@@ -2513,7 +2524,7 @@
       "name": "automation",
       "kind": "builtin-skill",
       "source": "antigravity-builtin",
-      "description": "Interactive guide to design and create a scheduled background automation. Use this skill when the user wants to create an automated or recurring scheduled task (e.g. \"summarize my emails every morning\", \"every Monday send me a to-do list\"). Also triggered by the /automation slash command.",
+      "description": "Interactive guide to design, create, verify, and troubleshoot scheduled background automations. Use this skill when the user wants to create an automated or recurring scheduled task (e.g. \"summarize my emails every morning\", \"every Monday send me a to-do list\") or diagnose why an existing scheduled automation missed or failed to deliver. Also triggered by the /automation slash command.",
       "manual_only": false,
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\antigravity\\builtin\\skills\\automation\\SKILL.md",
@@ -2587,6 +2598,16 @@
       "manual_only": true,
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\antigravity\\builtin\\skills\\native_swarm_coordination\\SKILL.md",
+      "category": "Execucao, Times, Fluxos e Orquestracao"
+    },
+    {
+      "name": "swarm",
+      "kind": "builtin-skill",
+      "source": "antigravity-builtin",
+      "description": "(Preview & Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at the same time, or when a second pair of eyes should check the first pair's work.",
+      "manual_only": true,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\antigravity\\builtin\\skills\\native_swarm_sizing\\SKILL.md",
       "category": "Execucao, Times, Fluxos e Orquestracao"
     },
     {
@@ -7648,6 +7669,16 @@
       "arg_hint": "",
       "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\freelance-motion-skills\\skills\\video-delivery-specs\\SKILL.md",
       "category": "Animacao, Motion Graphics, Video e Reels"
+    },
+    {
+      "name": "gdrive",
+      "kind": "skill",
+      "source": "gdrive",
+      "description": "Browse, search, and manage Google Drive files and folders. Use when the user shares a drive.google.com URL, asks what is in a folder, wants a file found, downloaded, uploaded, updated in place, moved, copied, or renamed, wants a Google file exported to PDF, Markdown, or CSV, wants comments read or added, or wants sharing and permissions checked or changed. Don't use for editing the contents of a Doc, Sheet, or Slides deck.",
+      "manual_only": false,
+      "arg_hint": "",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\gdrive\\skills\\gdrive\\SKILL.md",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios"
     },
     {
       "name": "hallmark",

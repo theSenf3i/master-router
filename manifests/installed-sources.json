@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-12",
   "repo": "https://github.com/theSenf3i/master-router",
   "default_tools_dir": "C:\\Users\\arthu\\Documents\\.AI_skills_guide\\Ferramentas",
   "plugins": [
@@ -124,6 +124,12 @@
       "name": "master-router",
       "source": "local authored skill (master-router/)",
       "install": "copy master-router to ~/.gemini/config/skills/master-router"
+    },
+    {
+      "name": "master-router-godmode",
+      "source": "local authored skill (skills/master-router-godmode)",
+      "install": "copy skills/master-router-godmode to ~/.gemini/config/skills/master-router-godmode",
+      "note": "Ativacao manual apenas. Desliga economia de tokens, percorre 2 saltos no grafo, le tudo integralmente e pede confirmacao antes de executar."
     },
     {
       "name": "mattpocock-skills",

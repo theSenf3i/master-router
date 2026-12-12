@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-09",
+  "generated_at": "2026-12-12",
   "counts": {
-    "nodes": 808,
-    "edges": 379,
-    "card_mode": 295,
-    "full_mode": 513,
+    "nodes": 810,
+    "edges": 388,
+    "card_mode": 296,
+    "full_mode": 514,
     "agents": 84,
     "mcp_servers": 5
   },
@@ -651,11 +651,11 @@
       "source": "antigravity-builtin",
       "category": "Execucao, Times, Fluxos e Orquestracao",
       "path": "C:\\Users\\arthu\\.gemini\\antigravity\\builtin\\skills\\automation\\SKILL.md",
-      "description": "Interactive guide to design and create a scheduled background automation. Use this skill when the user wants to create an automated or recurring scheduled task (e.g. \"summarize my emails every morning\", \"every Monday send me a to-do list\"). Also triggered by the /automation slash command.",
+      "description": "Interactive guide to design, create, verify, and troubleshoot scheduled background automations. Use this skill when the user wants to create an automated or recurring scheduled task (e.g. \"summarize my emails every morning\", \"every Monday send me a to-do list\") or diagnose why an existing scheduled automation missed or failed to deliver. Also triggered by the /automation slash command.",
       "manual_only": false,
       "read_mode": "full",
-      "line_count": 262,
-      "card": "Interactive guide to design and create a scheduled background automation. Use this skill when the user wants to create an automated or recur | Regras: Turn 1 — Cadence**: Ask via `ask_question` (`Hourly`, `Daily`, `Weekly`,; Turn 2 — Time / Day**: Ask for the specific time or day of week; Turn 3 — Task Prompt**: Ask what the agent should do on each run and; Turn 4 — Write `sidecar.json`**: Create"
+      "line_count": 311,
+      "card": "Interactive guide to design, create, verify, and troubleshoot scheduled background automations. Use this skill when the user wants to create | Regras: Turn 1 — Cadence**: Ask via `ask_question` (`Hourly`, `Daily`, `Weekly`,; Turn 2 — Time / Day**: Ask for the specific time or day of week; Turn 3 — Task Prompt**: Ask what the agent should do on each run and; Turn 4 — Write `sidecar.json`**: Create"
     },
     "automation-audit-ops": {
       "name": "automation-audit-ops",
@@ -3357,6 +3357,18 @@
       "line_count": 718,
       "card": "PreToolUse fact-forcing gate that denies the first Edit/Write/Bash (including MultiEdit and NotebookEdit) attempt until the agent presents c | Regras: Working on any codebase where file edits affect multiple modules; Projects with data files that have specific schemas or date formats; Teams where AI-generated code must match existing patterns; Any workflow where Claude tends to guess instead of investigating"
     },
+    "gdrive": {
+      "name": "gdrive",
+      "kind": "skill",
+      "source": "gdrive",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\plugins\\gdrive\\skills\\gdrive\\SKILL.md",
+      "description": "Browse, search, and manage Google Drive files and folders. Use when the user shares a drive.google.com URL, asks what is in a folder, wants a file found, downloaded, uploaded, updated in place, moved, copied, or renamed, wants a Google file exported to PDF, Markdown, or CSV, wants comments read or added, or wants sharing and permissions checked or changed. Don't use for editing the contents of a Doc, Sheet, or Slides deck.",
+      "manual_only": false,
+      "read_mode": "full",
+      "line_count": 247,
+      "card": "Browse, search, and manage Google Drive files and folders. Use when the user shares a drive.google.com URL, asks what is in a folder, wants  | Regras: Antigravity manages sign-in** when a command fails with Antigravity's; The CLI manages sign-in** when it says; A 403 that names a missing permission or scope is not a sign-in problem.; First ask for that action on every resource: call the"
+    },
     "generating-python-installer": {
       "name": "generating-python-installer",
       "kind": "skill",
@@ -5193,6 +5205,18 @@
       "line_count": 45,
       "card": "Bilingual (PT-BR / EN) graph-powered master router for Antigravity. Extracts technical keywords from any non-trivial request, traverses SKIL | Regras: Leitura em 2 niveis (economia + potencia):**; Skills **`[card]`**: aplique direto pelo micro-card embutido na saida do grafo — **nao gaste `read_file`**.; Skills **`[full-read]`**: leia com `read_file` no `path` exato retornado antes de executar.; Extrair keywords + co"
     },
+    "master-router-godmode": {
+      "name": "master-router-godmode",
+      "kind": "skill",
+      "source": "global",
+      "category": "Estilo de Resposta, Produtividade, Conteudo e Negocios",
+      "path": "C:\\Users\\arthu\\.gemini\\config\\skills\\master-router-godmode\\SKILL.md",
+      "description": "Maximum-potency Godmode for /master-router (manual invocation only). Disables token economy, deeply analyzes the user request, traverses SKILL_GRAPH.json across 2 hops to pull every connected skill, agent, and MCP, requires full-read of all chosen skills, and ALWAYS presents a warning + confirmation gate before executing anything.",
+      "manual_only": true,
+      "read_mode": "card",
+      "line_count": 82,
+      "card": "Maximum-potency Godmode for /master-router (manual invocation only). Disables token economy, deeply analyzes the user request, traverses SKI | Regras: Leia o pedido completo do usuario e decomponha em:; Objetivo principal e entregavel final esperado.; Restricoes, edge cases e criterios de qualidade.; Monte uma lista abrangente de palavras-chave tecnicas em PT-BR e EN cobrindo TODOS os subdominios detectados."
+    },
     "mcp-app-development": {
       "name": "mcp-app-development",
       "kind": "builtin-skill",
@@ -5202,7 +5226,7 @@
       "description": "Build, package, and debug MCP Apps for Antigravity: MCP server tools whose results render as interactive UI in the conversation, in the side pane, or full-page from the sidebar. Use when adding a UI to an MCP tool, building or theming the app itself, packaging it as a plugin, or debugging an app that doesn't render or behave as expected.",
       "manual_only": false,
       "read_mode": "full",
-      "line_count": 269,
+      "line_count": 274,
       "card": "Build, package, and debug MCP Apps for Antigravity: MCP server tools whose results render as interactive UI in the conversation, in the side | Regras: `csp`: `connectDomains`, `resourceDomains`, `frameDomains`, `baseUriDomains`; `prefersBorder` (bool): whether the host draws a border around the frame.; `resourceUri` must start with `ui://`, or the tool's UI metadata is dropped.; `visibility` is a list of `\"model\"` an"
     },
     "mcp-dependency-review": {
@@ -7362,7 +7386,7 @@
       "description": "How to write and run a dynamic workflow script with the `run_workflow` tool: a Python script that orchestrates many agents with `agent`, `parallel`, `pipeline`, and `phase`. Use when a task splits into many independent or staged pieces of agent work (fan out over files, modules, bugs, or review angles, then aggregate), or when the user asks for a workflow. Don't use for a single delegated task (use a subagent) or for legacy workflow files (see migrate-workflows).",
       "manual_only": false,
       "read_mode": "full",
-      "line_count": 187,
+      "line_count": 191,
       "card": "How to write and run a dynamic workflow script with the `run_workflow` tool: a Python script that orchestrates many agents with `agent`, `pa | Regras: Pass the script inline as `Script`, or write it to a file (for example in; Call `run_workflow(Script=\"...\", Description=\"...\")` or; Read the tool result: it contains the `log()` output (`Logs:`) and what the; If the tool returns an error, fix the script at the reported"
     },
     "rust-build": {
@@ -8214,7 +8238,7 @@
       "description": "(Preview & Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at the same time, or when a second pair of eyes should check the first pair's work.",
       "manual_only": true,
       "read_mode": "full",
-      "line_count": 363,
+      "line_count": 365,
       "card": "(Preview & Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a s | Regras: Size the swarm, then split the task** into pieces that do not collide.; Name the swarm** as soon as you know what the work is:; Add a worker per piece**, named for its job:; Add a narrator, but only if the `swarm_narrator` skill is in your skill"
     },
     "swarm_monitor": {
@@ -10861,6 +10885,60 @@
     },
     {
       "from": "master-router",
+      "to": "verification-before-completion",
+      "type": "references",
+      "weight": 12
+    },
+    {
+      "from": "master-router-godmode",
+      "to": "agent-self-evaluation",
+      "type": "references",
+      "weight": 12
+    },
+    {
+      "from": "master-router-godmode",
+      "to": "blueprint",
+      "type": "references",
+      "weight": 12
+    },
+    {
+      "from": "master-router-godmode",
+      "to": "code-review",
+      "type": "references",
+      "weight": 12
+    },
+    {
+      "from": "master-router-godmode",
+      "to": "council",
+      "type": "references",
+      "weight": 12
+    },
+    {
+      "from": "master-router-godmode",
+      "to": "i-have-adhd",
+      "type": "references",
+      "weight": 12
+    },
+    {
+      "from": "master-router-godmode",
+      "to": "karpathy-guidelines",
+      "type": "references",
+      "weight": 12
+    },
+    {
+      "from": "master-router-godmode",
+      "to": "plan-prd",
+      "type": "references",
+      "weight": 12
+    },
+    {
+      "from": "master-router-godmode",
+      "to": "refactor-clean",
+      "type": "references",
+      "weight": 12
+    },
+    {
+      "from": "master-router-godmode",
       "to": "verification-before-completion",
       "type": "references",
       "weight": 12
