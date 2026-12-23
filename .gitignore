@@ -1,0 +1,22 @@
+# Ignora ferramentas/binarios/repos pesados baixados localmente em Ferramentas/
+Ferramentas/*
+!Ferramentas/README.md
+
+# Ignora lista local de skills/plugins/MCPs privados excluidos do catalogo publico
+catalogo/.local-exclude.json
+
+# Ignora caches, ambientes virtuais e arquivos temporarios
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+graphify-out/
+*.log

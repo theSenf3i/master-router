@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile Python modules
+        run: python -m compileall -q master-router catalogo tests
+
+      - name: Run deterministic routing, parity, and zero-PII test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Smoke-test CLI lookup (standard and godmode JSON)
+        run: |
+          python master-router/scripts/route_lookup.py "jogo no roblox com audio, datastore, ui e fisica"
+          python master-router/scripts/route_lookup.py "build a python fastapi api with strict validation and pytest" --godmode --json > /dev/null

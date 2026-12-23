@@ -1,0 +1,15 @@
+[project]
+name = "master-router"
+version = "2.1.0"
+description = "Deterministic bilingual (PT-BR / EN) skill graph router and 3D visualizer for AI coding agents."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

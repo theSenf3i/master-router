@@ -1,0 +1,414 @@
+{
+  "updated_at": "2026-12-23",
+  "repo": "https://github.com/theSenf3i/master-router",
+  "default_tools_dir": "./Ferramentas",
+  "plugins": [
+    {
+      "name": "superpowers",
+      "source": "https://github.com/obra/superpowers",
+      "pinned_ref": "22f0b463e7a5",
+      "install": "agy plugin install https://github.com/obra/superpowers"
+    },
+    {
+      "name": "andrej-karpathy-skills",
+      "source": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "pinned_ref": "2c606141936f",
+      "install": "agy plugin install https://github.com/multica-ai/andrej-karpathy-skills"
+    },
+    {
+      "name": "i-have-adhd",
+      "source": "installed via agy CLI",
+      "pinned_ref": "cac5dd3efd9e",
+      "install": "agy plugin list"
+    },
+    {
+      "name": "ecc",
+      "source": "https://github.com/affaan-m/ECC",
+      "pinned_ref": "4adeee6732a1",
+      "install": "agy plugin install https://github.com/affaan-m/ECC"
+    },
+    {
+      "name": "animation-skills",
+      "source": "https://github.com/artemnovitckii/claude-animation-skills",
+      "pinned_ref": "53f914f7c694",
+      "install": "agy plugin install https://github.com/artemnovitckii/claude-animation-skills"
+    },
+    {
+      "name": "iart-ai-motion-packs",
+      "source": "https://www.iart.ai/skills",
+      "packs": [
+        "iart-ai/ad-video-skills@cc8071678f42",
+        "iart-ai/b-roll-skills@bcd56742a8a9",
+        "iart-ai/data-animation-skills@6570c0c4fbc9",
+        "iart-ai/ecommerce-video-skills@a430fbbb7660",
+        "iart-ai/explainer-video-skills@3c13a1bc360c",
+        "iart-ai/freelance-motion-skills@9f294eb6df73",
+        "iart-ai/javascript-animation-skills@060f7467a6e5",
+        "iart-ai/kinetic-typography-skills@2b79c81230c6",
+        "iart-ai/lower-thirds-skills@58d3623da95a",
+        "iart-ai/manim-skills@3e989cb044f6",
+        "iart-ai/map-animation-skills@c8ef8463f5a4",
+        "iart-ai/motion-design-skills@b85e50c4cef5",
+        "iart-ai/talking-head-skills@eac1f6b01467",
+        "iart-ai/text-message-video-skills@10ae6bb32e89",
+        "iart-ai/tiktok-video-skills@88e7152fc271",
+        "iart-ai/web-animation-skills@ed3a04519267",
+        "iart-ai/webgl-animation-skills@004193381368",
+        "iart-ai/youtube-video-skills@7838388571a3"
+      ]
+    },
+    {
+      "name": "impeccable",
+      "source": "https://github.com/pbakaus/impeccable",
+      "pinned_ref": "9a3b10596d59",
+      "install": "agy plugin install https://github.com/pbakaus/impeccable"
+    },
+    {
+      "name": "hallmark",
+      "source": "https://github.com/nutlope/hallmark",
+      "pinned_ref": "04977e15f3df",
+      "install": "agy plugin install https://github.com/nutlope/hallmark"
+    },
+    {
+      "name": "ponytail",
+      "source": "https://github.com/dietrichgebert/ponytail",
+      "pinned_ref": "ebd8654c2c62",
+      "install": "agy plugin install https://github.com/dietrichgebert/ponytail"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "pinned_ref": "ad81b313fe97",
+      "install": "agy plugin install https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    {
+      "name": "understand-anything",
+      "source": "https://github.com/Egonex-AI/Understand-Anything",
+      "version": "2.9.8",
+      "install": "git clone --depth 1 https://github.com/Egonex-AI/Understand-Anything && agy plugin install ./Understand-Anything/understand-anything-plugin"
+    },
+    {
+      "name": "antislop",
+      "source": "https://github.com/miqdadbadjuber/anti-slop",
+      "pinned_ref": "aff9f88931fd",
+      "install": "agy plugin install https://github.com/miqdadbadjuber/anti-slop"
+    },
+    {
+      "name": "unslop-anything",
+      "source": "https://github.com/erkamyaman/unslop-anything",
+      "pinned_ref": "04f98ea61f9b",
+      "install": "agy plugin install https://github.com/erkamyaman/unslop-anything"
+    },
+    {
+      "name": "blender-skills",
+      "source": "https://github.com/arjun988/blender-skills",
+      "pinned_ref": "7b6c2b12b00c",
+      "install": "agy plugin install https://github.com/arjun988/blender-skills",
+      "note": "95 skills especializadas de Blender + servidor MCP blender (localhost:9876) registrado automaticamente em plugins/blender-skills/mcp_config.json."
+    },
+    {
+      "name": "emil",
+      "source": "https://github.com/emilkowalski/skills",
+      "pinned_ref": "82d613b20ae1",
+      "install": "agy plugin install https://github.com/emilkowalski/skills",
+      "note": "23 skills de design engineering, animacao, gestos, performance e revisao de UI (Emil Kowalski)."
+    },
+    {
+      "name": "figma",
+      "source": "Antigravity Marketplace (official Figma plugin)",
+      "install": "Install via Antigravity Plugins Manager"
+    },
+    {
+      "name": "canva",
+      "source": "Antigravity Marketplace (official Canva plugin)",
+      "install": "Install via Antigravity Plugins Manager"
+    },
+    {
+      "name": "gdrive",
+      "source": "Antigravity Marketplace (official Google Drive plugin)",
+      "install": "Install via Antigravity Plugins Manager"
+    }
+  ],
+  "global_skills": [
+    {
+      "name": "graphify",
+      "source": "https://github.com/Graphify-Labs/graphify",
+      "version": "0.9.127",
+      "install": "uv tool install graphifyy && graphify install --platform antigravity"
+    },
+    {
+      "name": "generative-illustration",
+      "source": "https://github.com/iart-ai/generative-illustration-skills",
+      "install": "npx -y skills add iart-ai/generative-illustration-skills -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "awesome-gamedev-agent-skills",
+      "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "install": "npx -y skills add gamedev-skills/awesome-gamedev-agent-skills -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "roblox-game",
+      "source": "https://github.com/brockmartin/roblox-game-skill",
+      "install": "npx -y skills add brockmartin/roblox-game-skill -g -a antigravity --copy -y"
+    },
+    {
+      "name": "godot-pro-stack",
+      "source": "local authored skill (skills/godot-pro-stack)",
+      "install": "copy skills/godot-pro-stack to ~/.gemini/config/skills/godot-pro-stack"
+    },
+    {
+      "name": "cpp-gamedev-stack",
+      "source": "local authored skill (skills/cpp-gamedev-stack)",
+      "install": "copy skills/cpp-gamedev-stack to ~/.gemini/config/skills/cpp-gamedev-stack"
+    },
+    {
+      "name": "add-new-stuff",
+      "source": "local authored skill (skills/add-new-stuff)",
+      "install": "copy skills/add-new-stuff to ~/.gemini/config/skills/add-new-stuff"
+    },
+    {
+      "name": "modular-3d-assets",
+      "source": "local authored skill (skills/modular-3d-assets)",
+      "install": "copy skills/modular-3d-assets to ~/.gemini/config/skills/modular-3d-assets"
+    },
+    {
+      "name": "master-router",
+      "source": "local authored skill (master-router/)",
+      "install": "copy master-router to ~/.gemini/config/skills/master-router"
+    },
+    {
+      "name": "master-router-godmode",
+      "source": "local authored skill (skills/master-router-godmode)",
+      "install": "copy skills/master-router-godmode to ~/.gemini/config/skills/master-router-godmode",
+      "note": "Ativacao manual apenas. Desliga economia de tokens, percorre 2 saltos no grafo, le tudo integralmente e pede confirmacao antes de executar."
+    },
+    {
+      "name": "mattpocock-skills",
+      "source": "https://github.com/mattpocock/skills",
+      "install": "npx -y skills add mattpocock/skills -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "security-audit",
+      "source": "https://github.com/cloudflare/security-audit-skill",
+      "install": "npx -y skills add cloudflare/security-audit-skill -g -a antigravity -s '*' --copy -y",
+      "note": "Altamente recomendada em tudo que envolver mais de um usuario ou risco/exposicao na internet."
+    },
+    {
+      "name": "trailofbits-skills",
+      "source": "https://github.com/trailofbits/skills",
+      "install": "npx -y skills add trailofbits/skills -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "ffmpeg-skill",
+      "source": "https://github.com/kajisho5/ffmpeg-skill",
+      "install": "npx -y skills add kajisho5/ffmpeg-skill -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "shorts",
+      "source": "https://github.com/agricidaniel/claude-shorts",
+      "install": "npx -y skills add agricidaniel/claude-shorts -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "ghost-editor",
+      "source": "https://github.com/kurbaitaev/ghost-editor",
+      "install": "npx -y skills add kurbaitaev/ghost-editor -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "pixelcore",
+      "source": "https://github.com/xikhar/pixelcore",
+      "install": "npx -y skills add xikhar/pixelcore -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "make-the-film",
+      "source": "https://github.com/JamesDimachkie/make-the-film",
+      "install": "npx -y skills add JamesDimachkie/make-the-film -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "inkworks",
+      "source": "https://github.com/Moh4696/inkworks-skill",
+      "install": "npx -y skills add Moh4696/inkworks-skill -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "repo-launch-video",
+      "source": "https://github.com/iart-ai/motion-skills",
+      "install": "npx -y skills add iart-ai/motion-skills -g -a antigravity -s repo-launch-video --copy -y"
+    },
+    {
+      "name": "sigmund-freud-skill",
+      "source": "https://github.com/huangmingche/sigmund-freud-skill",
+      "install": "npx -y skills add huangmingche/sigmund-freud-skill -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "soulcraft",
+      "source": "https://github.com/kesslerio/soulcraft-skill",
+      "install": "npx -y skills add kesslerio/soulcraft-skill -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "persona-compass",
+      "source": "https://github.com/snowyowlmia/persona-compass",
+      "install": "npx -y skills add snowyowlmia/persona-compass -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "mapeamento-persona",
+      "source": "https://github.com/joaoalexsandroed/skill-mapeamento-persona",
+      "install": "npx -y skills add joaoalexsandroed/skill-mapeamento-persona -g -a antigravity -s '*' --copy -y"
+    },
+    {
+      "name": "mktbsh-agent-skills-persona-pack",
+      "source": "https://github.com/mktbsh/agent-skills",
+      "install": "npx -y skills add mktbsh/agent-skills -g -a antigravity -s personality-analyzer -s cognitive-rhythm-writing -s deepen --copy -y",
+      "skills": [
+        "personality-analyzer",
+        "cognitive-rhythm-writing",
+        "deepen"
+      ]
+    },
+    {
+      "name": "personanexus",
+      "source": "https://github.com/PersonaNexus/personanexus",
+      "install": "npx -y skills add PersonaNexus/personanexus -g -a antigravity -s personanexus --copy -y"
+    },
+    {
+      "name": "scientific-agent-skills-psych-neuro-pack",
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "install": "npx -y skills add K-Dense-AI/scientific-agent-skills -g -a antigravity -s dhdna-profiler -s neurokit2 -s clinical-reports --copy -y",
+      "skills": [
+        "dhdna-profiler",
+        "neurokit2",
+        "clinical-reports"
+      ]
+    },
+    {
+      "name": "amplihack-human-analysts-pack",
+      "source": "https://github.com/rysweet/amplihack",
+      "install": "gh api selective extract from .claude/skills/ (Windows-safe bypass for repo ':memory:' path)",
+      "skills": [
+        "psychologist-analyst",
+        "sociologist-analyst",
+        "anthropologist-analyst",
+        "philosopher-analyst",
+        "novelist-analyst",
+        "analyzing-deeply"
+      ]
+    },
+    {
+      "name": "jungian-soul-agent-skills",
+      "source": "https://github.com/zhwenchao/jungian-soul-agent-skills",
+      "install": "copy skills/jungian-soul-agent-skills to ~/.gemini/config/skills/jungian-soul-agent-skills (backed by ./Ferramentas/jungian-soul-agent-skills)"
+    },
+    {
+      "name": "video-use",
+      "source": "https://github.com/browser-use/video-use",
+      "install": "git clone https://github.com/browser-use/video-use ./Ferramentas/video-use && uv sync && New-Item -ItemType Junction ~/.gemini/config/skills/video-use -> ./Ferramentas/video-use"
+    },
+    {
+      "name": "camera-techniques",
+      "source": "https://skilldb.dev/skills/video-production-skills/camera-techniques",
+      "install": "copy skills/camera-techniques to ~/.gemini/config/skills/camera-techniques"
+    },
+    {
+      "name": "audio-for-video",
+      "source": "https://skilldb.dev/skills/video-production-skills/audio-for-video",
+      "install": "copy skills/audio-for-video to ~/.gemini/config/skills/audio-for-video"
+    }
+  ],
+  "mcp_servers": [
+    {
+      "name": "task-master-ai",
+      "source": "https://github.com/eyaltoledano/claude-task-master",
+      "version": "0.43.1",
+      "config": "~/.gemini/config/mcp_config.json",
+      "command": "npx -y task-master-ai@0.43.1"
+    },
+    {
+      "name": "blender",
+      "source": "https://github.com/arjun988/blender-skills",
+      "pinned_ref": "7b6c2b12b00c",
+      "config": "~/.gemini/config/plugins/blender-skills/mcp_config.json",
+      "command": "cmd /c uvx --python 3.11 blender-mcp"
+    }
+  ],
+  "cli_tools": [
+    {
+      "name": "specify-cli",
+      "source": "https://github.com/github/spec-kit",
+      "version": "1.4.9",
+      "install": "uv tool install specify-cli --from git+https://github.com/github/spec-kit.git",
+      "executable": "specify"
+    },
+    {
+      "name": "strix-agent",
+      "source": "https://github.com/usestrix/strix",
+      "version": "1.8.0",
+      "install": "uv tool install strix-agent==1.8.0",
+      "executable": "strix",
+      "prerequisites": "Docker rodando + LLM_API_KEY"
+    },
+    {
+      "name": "yt-dlp",
+      "source": "https://github.com/yt-dlp/yt-dlp",
+      "install": "uv tool install yt-dlp",
+      "executable": "yt-dlp"
+    },
+    {
+      "name": "openai-whisper",
+      "source": "https://github.com/openai/whisper",
+      "install": "uv tool install openai-whisper",
+      "executable": "whisper"
+    }
+  ],
+  "reference_tools": [
+    {
+      "group": "gamedev-libs",
+      "local_dir": "~/Documents/gamedev-libs",
+      "repos": [
+        "https://github.com/jrouwe/JoltPhysics",
+        "https://github.com/TokisanGames/Terrain3D",
+        "https://github.com/effekseer/Effekseer",
+        "https://github.com/Zylann/godot_voxel",
+        "https://github.com/recastnavigation/recastnavigation",
+        "https://github.com/RodZill4/material-maker",
+        "https://github.com/guillaumeblanc/ozz-animation",
+        "https://github.com/zeux/meshoptimizer",
+        "https://github.com/Auburn/FastNoiseLite",
+        "https://github.com/bkaradzic/bgfx"
+      ]
+    },
+    {
+      "group": "Godot models base",
+      "local_dir": "./Ferramentas/Godot models base",
+      "optional_local": true,
+      "description": "Optional local 88-item modular 3D library (11 NPCs on shared skeleton, 20 animations, 57 modular scenery blocks with tiling roads and setProgress construction animations)."
+    },
+    {
+      "group": "MotionClone",
+      "source": "https://github.com/LPengYang/MotionClone",
+      "local_dir": "./Ferramentas/MotionClone",
+      "description": "ICLR 2025 training-free motion cloning for controllable video generation (PyTorch). Indexed locally with graphify AST graph."
+    },
+    {
+      "group": "awesome-claude-code",
+      "source": "https://github.com/hesreallyhim/awesome-claude-code",
+      "local_dir": "./Ferramentas/awesome-claude-code",
+      "description": "Curated directory of Claude Code skills, plugins, workflows, and tooling kept locally as reference."
+    },
+    {
+      "group": "jungian-soul-agent-skills",
+      "source": "https://github.com/zhwenchao/jungian-soul-agent-skills",
+      "local_dir": "./Ferramentas/jungian-soul-agent-skills",
+      "description": "Psychological Digital Twin framework based on Jungian analytical psychology (6-step pipeline, prompts/text_style_extract.md, core/runtime.py). Indexed locally with graphify AST graph."
+    },
+    {
+      "group": "personanexus",
+      "source": "https://github.com/PersonaNexus/personanexus",
+      "local_dir": "./Ferramentas/personanexus",
+      "description": "Declarative YAML persona engine mapping OCEAN, DISC, and Jungian types into SOUL.md / system prompts with CLI validation and simulation. Indexed locally with graphify AST graph."
+    },
+    {
+      "group": "video-use",
+      "source": "https://github.com/browser-use/video-use",
+      "local_dir": "./Ferramentas/video-use",
+      "description": "Conversation-driven local video editing pipeline (Python helpers + FFmpeg + optional ElevenLabs Scribe transcription). Virtualenv synced via uv and indexed locally with graphify AST graph."
+    }
+  ]
+}
